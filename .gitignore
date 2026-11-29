@@ -9,3 +9,8 @@ references/
 .DS_Store
 Thumbs.db
 ~$*
+# EXIOBASE-derived coefficients and data points: rebuilt locally by run_all.py, never redistributed
+# (see data/EXIOBASE_v3_11_2_LICENSE.txt, part (b))
+data/exiobase_2024_*.csv
+data/exiobase_2024_*.json
+figures/fig1_rec20_audit_and_exiobase_space.*

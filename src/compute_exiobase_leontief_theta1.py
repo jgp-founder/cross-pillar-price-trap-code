@@ -2,8 +2,9 @@
 and direct tier-1 supplier shares theta_1 = d_k / m_k^total for GHG emissions, total working
 hours, and low-wage social risk hours.
 
-If `data/exiobase_2024_leontief_theta1.csv` is already present on disk (the repository default),
-this script validates its schema and summary statistics in <1 second without network access.
+The output table is not distributed with this repository (EXIOBASE licence). If a locally built
+`data/exiobase_2024_leontief_theta1.csv` is already present, this script validates its schema and
+summary statistics in <1 second without network access.
 If absent (or `--recompute` is passed), it streams `Z.txt` from Zenodo record 23039074
 (`IOT_2024_pxp.zip`) in parallel HTTP Range chunks, decompresses row-by-row in memory without
 writing a 702 MB intermediate file, solves `(I - A^T) m = d` across all 9,800 sectors, and

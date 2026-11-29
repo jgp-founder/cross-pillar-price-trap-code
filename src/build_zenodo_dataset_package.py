@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DP = ROOT / "datapackage.json"
 DIST_DIR = ROOT / "dist"
 OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.0.1.zip"
-OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.1.0.zip"
+OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.1.1.zip"
 ZENODO_META = ROOT / ".zenodo.dataset.json"
 ZENODO_SW_META = ROOT / ".zenodo.json"
 
@@ -309,7 +309,7 @@ def main() -> None:
             digest = hashlib.sha256(zf.read(res["path"])).hexdigest()
             assert f"sha256:{digest}" == res["hash"], f"Hash mismatch in ZIP for {res['path']}"
 
-    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.1.0.zip`) from tracked git files
+    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.1.1.zip`) from tracked git files
     sw_meta = {
         "upload_type": "software",
         "title": (
@@ -317,8 +317,8 @@ def main() -> None:
             "'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based "
             "Life Cycle Sustainability Assessment'"
         ),
-        "version": "1.1.0",
-        "publication_date": "2026-11-29",
+        "version": "1.1.1",
+        "publication_date": "2026-11-30",
         "creators": zenodo_meta["creators"],
         "license": "MIT",
         "keywords": datapackage["keywords"] + ["EXIOBASE 3", "SMAA"],
@@ -350,6 +350,12 @@ def main() -> None:
         "VENUE_SPEC.md",
         "TEAM_CHARTER.md",
     }
+    # EXIOBASE licence: no original or derived coefficients or data points may be redistributed.
+    redistributed = [
+        rel for rel in sw_paths
+        if rel.startswith(("data/exiobase_2024_", "figures/fig1_"))
+    ]
+    assert not redistributed, f"EXIOBASE-derived files must not be tracked: {redistributed}"
     for rel in sw_paths:
         assert rel in allowed_root_files or rel.startswith(allowed_dirs), f"Not needed for reproduction: {rel}"
         assert (

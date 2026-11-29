@@ -5,7 +5,7 @@
 
 - **Collection:** *Transitions from Life Cycle Assessment (LCA) to Life Cycle Sustainability Assessment (LCSA) – Definitions, Implementations and Applications* (`https://link.springer.com/collections/aafeeghgff`)
 - **Journal:** *Journal of Industrial Ecology* (Springer Nature `44498`)
-- **Software Repository & DOI:** `https://github.com/jgp-founder/ubl-lcsa-pricetrap` · `https://doi.org/10.5281/zenodo.24648168` (version 1.1.0)
+- **Software Repository & DOI:** `https://github.com/jgp-founder/ubl-lcsa-pricetrap` · `https://doi.org/10.5281/zenodo.24648167` (all versions; current version 1.1.1)
 - **Standalone Dataset DOI (CC-BY-4.0):** `https://doi.org/10.5281/zenodo.24575849` (all versions; current version 1.0.1)
 - **Submission Deadline:** 15 December 2026
 - **Article Type:** Methodology Paper (`3,500–6,000` words; abstract `150–250` words; `<= 8` combined figures & tables; 4–6 keywords).
@@ -17,7 +17,7 @@ python -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt
 .\.venv\Scripts\python run_all.py
 ```
 
-`run_all.py` is path-independent. It downloads EXIOBASE only if `data/exiobase_2024_pxp/` is missing (large; git-ignored), then runs:
+`run_all.py` is path-independent. It downloads EXIOBASE only if `data/exiobase_2024_pxp/` is missing (large; git-ignored); a fresh clone also streams the EXIOBASE `Z.txt` matrix and solves a dense 9,800 x 9,800 system, which needs several GB of memory. It then runs:
 1. Symbolic proofs of Propositions 1–3, Lemma 1, Corollary 1, $K$-indicator rank-1 collapse, PROMETHEE II entering-flow collapse, and Leontief / physical-anchor hybrid upstream invariance (`src/prove_propositions.py`)
 2. OpenPeppol `2,162`-code UN/ECE Rec 20/21 semantic classification (`src/classify_rec20_units.py`)
 3. Empirical `30,323`-item OCDS public-procurement unit audit across ASEAN (`TH`), EU (`DE`), and `US` (`src/audit_ocds_procurement_units.py`; pass `--refresh` to re-stream live `.jsonl.gz` archives from `data.open-contracting.org`)
@@ -35,8 +35,12 @@ Audit any UBL 2.1 XML invoice or directory of invoices for 3-pillar LCSA readine
 
 ## Repository Layout
 - `schemas/` — Official OASIS `UBL 2.1` XSDs, OpenPeppol Rec 20/21 codelist, and generated `peppol_lcsa_tier3_rules.sch` ISO Schematron profile
-- `data/` — Processed `EXIOBASE 3.11.2` extracts, empirical OCDS unit breakdown, simulation & sensitivity CSV/JSON outputs, and validation reports
+- `data/` — Empirical OCDS unit breakdown, simulation & sensitivity CSV/JSON outputs, and validation reports
 - `src/` — Symbolic proofs, OCDS empirical audit, UBL parser, Schematron builder/tests, reusable `ubl_lcsa_cli.py` diagnostic CLI, 5-tier LCSA + SMAA engine, sensitivity suites, and figure builder
-- `figures/` — Vector PDF and 600-DPI PNG figures
+- `figures/` — Vector PDF and 600-DPI PNG figures (Figure 1 is built locally; see below)
+
+## EXIOBASE data and licence
+
+This work uses EXIOBASE 3.11.2 (Wood et al., 2026; `https://doi.org/10.5281/zenodo.23039074`), which has its own licence (`data/EXIOBASE_v3_11_2_LICENSE.txt`). The MIT licence of this repository covers the code only and grants no rights to EXIOBASE. EXIOBASE coefficients, multipliers and data points are not redistributed here: `run_all.py` rebuilds `data/exiobase_2024_*` and Figure 1 on your machine from your own download. Check that your use is permitted under the EXIOBASE terms before running it, and do not republish those local files.
 
 This repository contains only what is needed to reproduce the results: code, inputs, official schemas, reference outputs to compare against, and licences. `src/build_zenodo_dataset_package.py` checks the software archive against that allowlist and stops if anything else is tracked.

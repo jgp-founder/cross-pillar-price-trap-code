@@ -294,8 +294,6 @@ def run_hybrid_upstream_theta1_check(theta_df: pd.DataFrame) -> pd.DataFrame:
                 win_m = sim.evaluate_smaa_winners(Em, C_ctg, Sm, w)
                 rows.append({
                     "archetype": arch_key,
-                    "theta1_ghg": round(th_e, 4),
-                    "theta1_slca": round(th_s, 4),
                     "regime": regime,
                     "accounting_mode": mode_name,
                     "s1_chosen_pct": round(float(np.mean(win_m == 0) * 100.0), 2),
