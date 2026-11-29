@@ -5,10 +5,10 @@
 
 - **Collection:** *Transitions from Life Cycle Assessment (LCA) to Life Cycle Sustainability Assessment (LCSA) – Definitions, Implementations and Applications* (`https://link.springer.com/collections/aafeeghgff`)
 - **Journal:** *Journal of Industrial Ecology* (Springer Nature `44498`)
-- **Software Repository & DOI:** `https://github.com/jgp-founder/ubl-lcsa-pricetrap` · `https://doi.org/10.5281/zenodo.24592082`
-- **Standalone Dataset DOI (CC-BY-4.0):** `https://doi.org/10.5281/zenodo.24575850`
+- **Software Repository & DOI:** `https://github.com/jgp-founder/ubl-lcsa-pricetrap` · `https://doi.org/10.5281/zenodo.24648168` (version 1.1.0)
+- **Standalone Dataset DOI (CC-BY-4.0):** `https://doi.org/10.5281/zenodo.24575849` (all versions; current version 1.0.1)
 - **Submission Deadline:** 15 December 2026
-- **Article Type:** Methodology Paper (`3,500–6,000` words; abstract `150–250` words; `<= 8` combined figures & tables; 6 keywords incl. `industrial ecology`).
+- **Article Type:** Methodology Paper (`3,500–6,000` words; abstract `150–250` words; `<= 8` combined figures & tables; 4–6 keywords).
 
 ## Reproduce End-to-End
 
@@ -22,7 +22,7 @@ python -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt
 2. OpenPeppol `2,162`-code UN/ECE Rec 20/21 semantic classification (`src/classify_rec20_units.py`)
 3. Empirical `30,323`-item OCDS public-procurement unit audit across ASEAN (`TH`), EU (`DE`), and `US` (`src/audit_ocds_procurement_units.py`; pass `--refresh` to re-stream live `.jsonl.gz` archives from `data.open-contracting.org`)
 4. OASIS `UBL 2.1` XSD validation, ISO Schematron `LCSA-R0..R4b` verification (`src/validate_schematron.py`), official OpenPeppol BIS Billing `3.0.22` (`CEN-EN16931-UBL` + `PEPPOL-EN16931-UBL`) Saxon-HE validation (`src/validate_peppol_bis.py`), and the reusable CLI diagnostic self-test (`src/ubl_lcsa_cli.py`)
-5. 2024 EXIOBASE v3.11.2 `9,800`-sector multi-pillar LCSA table (`src/build_exiobase_2024_lcsa_table.py`) and exact `9,800 x 9,800` Leontief $(\mathbf{I}-\mathbf{A})^{-1}$ direct tier-1 shares $\theta_1$ (`src/compute_exiobase_leontief_theta1.py`), seed-locked (`20261126`) SMAA simulation, multi-indicator ($K=5$) + parameter sensitivity suites (`src/run_sensitivity.py`), two published peer-reviewed three-pillar LCSA benchmarks encoded as Peppol-valid UBL 2.1 invoices (`src/run_published_empirical_cases.py`), non-compensatory PROMETHEE II outranking + hybrid upstream $\theta_1$ + Tier 3 misreporting tolerance checks (`src/run_strengthening_upgrades.py`), and the standalone Frictionless Data Package (`datapackage.json`, regenerated on each run) + Zenodo Dataset and Software archives in `dist/` (`src/build_zenodo_dataset_package.py`)
+5. 2024 EXIOBASE v3.11.2 `9,800`-sector multi-pillar LCSA table (`src/build_exiobase_2024_lcsa_table.py`) and exact `9,800 x 9,800` Leontief $(\mathbf{I}-\mathbf{A})^{-1}$ direct tier-1 shares $\theta_1$ (`src/compute_exiobase_leontief_theta1.py`), seed-locked (`20261126`) SMAA simulation, multi-indicator ($K=5$) + parameter sensitivity suites (`src/run_sensitivity.py`), two published peer-reviewed three-pillar LCSA benchmarks encoded as Peppol-valid UBL 2.1 invoices (`src/run_published_empirical_cases.py`), non-compensatory PROMETHEE II outranking + hybrid upstream $\theta_1$ + Tier 3 misreporting tolerance checks (`src/run_strengthening_upgrades.py`), review robustness tests: correlated classifier errors, mass over-statement and collusion, reporting error in the published cases, and alternative EXIOBASE social factors (`src/run_review_robustness.py`), and the standalone Frictionless Data Package (`datapackage.json`, regenerated on each run) + Zenodo Dataset and Software archives in `dist/` (`src/build_zenodo_dataset_package.py`)
 6. Accessible publication Figures 1–4 (`src/generate_jie_figures_and_tables.py`).
 
 ## Reusable UBL 2.1 / Peppol PINT Diagnostic CLI

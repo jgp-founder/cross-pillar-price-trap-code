@@ -1,10 +1,10 @@
-# Peppol / UN/ECE Rec 20–21 LCSA Unit Concordance, 30,323-Item OCDS Procurement Audit, and Validated UBL 2.1 Benchmark Dataset (`v1.0.0`)
+# Peppol / UN/ECE Rec 20–21 LCSA Unit Concordance, 30,323-Item OCDS Procurement Audit, and Validated UBL 2.1 Benchmark Dataset (`v1.0.1`)
 
 **Author:** John Goyena Pardiñas (ORCID: https://orcid.org/0009-0004-1092-671X)  
 **Affiliation:** Independent Researcher, Daraga, Albay, Philippines  
 **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`) for data tables and documentation; `MIT` for ISO Schematron rules and XML templates  
-**Dataset DOI:** https://doi.org/10.5281/zenodo.24575850  
-**Companion Software Repository & DOI:** https://github.com/jgp-founder/ubl-lcsa-pricetrap · https://doi.org/10.5281/zenodo.24592082  
+**Dataset DOI (all versions):** https://doi.org/10.5281/zenodo.24575849 · version 1.0.0: https://doi.org/10.5281/zenodo.24575850  
+**Companion Software Repository & DOI:** https://github.com/jgp-founder/ubl-lcsa-pricetrap · https://doi.org/10.5281/zenodo.24648168  
 **Descriptor:** `datapackage.json` (Frictionless Data Package v1.0 with SHA-256 checksums, byte sizes, row counts, and column schemas)
 
 ## Overview
