@@ -217,7 +217,7 @@ def main() -> None:
         "version": "1.0.1",
         "created": "2026-11-27",
         "id": "https://doi.org/10.5281/zenodo.24575849",
-        "homepage": "https://github.com/jgp-founder/ubl-lcsa-pricetrap",
+        "homepage": "https://github.com/jgp-founder/cross-pillar-price-trap-code",
         "licenses": [
             {
                 "name": "CC-BY-4.0",
@@ -247,8 +247,8 @@ def main() -> None:
             {
                 "relation": "isSupplementedBy",
                 "scheme": "doi",
-                "identifier": "10.5281/zenodo.24648168",
-                "note": "Companion replication software repository ubl-lcsa-pricetrap (https://github.com/jgp-founder/ubl-lcsa-pricetrap)",
+                "identifier": "10.5281/zenodo.24648167",
+                "note": "Companion replication software repository ubl-lcsa-pricetrap (https://github.com/jgp-founder/cross-pillar-price-trap-code)",
             },
             {
                 "relation": "isSupplementTo",

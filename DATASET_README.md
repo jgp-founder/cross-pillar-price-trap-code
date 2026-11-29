@@ -4,7 +4,7 @@
 **Affiliation:** Independent Researcher, Daraga, Albay, Philippines  
 **License:** Creative Commons Attribution 4.0 International (`CC-BY-4.0`) for data tables and documentation; `MIT` for ISO Schematron rules and XML templates  
 **Dataset DOI (all versions):** https://doi.org/10.5281/zenodo.24575849 · version 1.0.0: https://doi.org/10.5281/zenodo.24575850  
-**Companion Software Repository & DOI:** https://github.com/jgp-founder/ubl-lcsa-pricetrap · https://doi.org/10.5281/zenodo.24648168  
+**Companion Software Repository & DOI:** https://github.com/jgp-founder/cross-pillar-price-trap-code · https://doi.org/10.5281/zenodo.24648167  
 **Descriptor:** `datapackage.json` (Frictionless Data Package v1.0 with SHA-256 checksums, byte sizes, row counts, and column schemas)
 
 ## Overview

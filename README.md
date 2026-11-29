@@ -5,7 +5,7 @@
 
 - **Collection:** *Transitions from Life Cycle Assessment (LCA) to Life Cycle Sustainability Assessment (LCSA) – Definitions, Implementations and Applications* (`https://link.springer.com/collections/aafeeghgff`)
 - **Journal:** *Journal of Industrial Ecology* (Springer Nature `44498`)
-- **Software Repository & DOI:** `https://github.com/jgp-founder/ubl-lcsa-pricetrap` · `https://doi.org/10.5281/zenodo.24648167` (all versions; current version 1.1.1)
+- **Software Repository & DOI:** `https://github.com/jgp-founder/cross-pillar-price-trap-code` · `https://doi.org/10.5281/zenodo.24648167` (all versions; current version 1.1.1)
 - **Standalone Dataset DOI (CC-BY-4.0):** `https://doi.org/10.5281/zenodo.24575849` (all versions; current version 1.0.1)
 - **Submission Deadline:** 15 December 2026
 - **Article Type:** Methodology Paper (`3,500–6,000` words; abstract `150–250` words; `<= 8` combined figures & tables; 4–6 keywords).
