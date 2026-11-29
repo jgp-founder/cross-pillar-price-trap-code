@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, schema concordance, or simulation benchmark, please cite them as below."
 type: software
-title: "ubl-lcsa-pricetrap: Code, schema concordance, and EXIOBASE 3.11.2 benchmark for 'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap and a Data-Requirements Standard for Decision-Grade Life Cycle Sustainability Assessment'"
+title: "ubl-lcsa-pricetrap: Code, schema concordance, and EXIOBASE 3.11.2 benchmark for 'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based Life Cycle Sustainability Assessment'"
 authors:
   - family-names: "Pardiñas"
     given-names: "John Goyena"

@@ -9,7 +9,7 @@
 
 ## Overview
 
-This standalone dataset accompanies the *Journal of Industrial Ecology* Methodology Paper *"When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap and a Data-Requirements Standard for Decision-Grade Life Cycle Sustainability Assessment"*. It provides reusable reference tables and validation artefacts for researchers, e-invoicing authorities, ERP developers, and sustainable-procurement practitioners implementing physical environmental LCA (E-LCA), Life Cycle Costing (LCC), and Social LCA (S-LCA) on OASIS UBL 2.1 / Peppol electronic-invoicing networks.
+This standalone dataset accompanies the *Journal of Industrial Ecology* Methodology Paper *"When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based Life Cycle Sustainability Assessment"*. It provides reusable reference tables and validation artefacts for researchers, e-invoicing authorities, ERP developers, and sustainable-procurement practitioners implementing physical environmental LCA (E-LCA), Life Cycle Costing (LCC), and Social LCA (S-LCA) on OASIS UBL 2.1 / Peppol electronic-invoicing networks.
 
 ## Included Resources
 

@@ -1,6 +1,6 @@
 # Study Paper 3 — Journal of Industrial Ecology (JIE) LCSA Special Issue
 
-**Paper:** *When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap and a Data-Requirements Standard for Decision-Grade Life Cycle Sustainability Assessment*
+**Paper:** *When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based Life Cycle Sustainability Assessment*
 **Author:** John Goyena Pardiñas, Independent Researcher, Daraga, Albay, Philippines
 
 - **Collection:** *Transitions from Life Cycle Assessment (LCA) to Life Cycle Sustainability Assessment (LCSA) – Definitions, Implementations and Applications* (`https://link.springer.com/collections/aafeeghgff`)

@@ -277,7 +277,7 @@ def main() -> None:
         "keywords": datapackage["keywords"],
         "description": (
             "Standalone versioned dataset accompanying 'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap "
-            "and a Data-Requirements Standard for Decision-Grade Life Cycle Sustainability Assessment'. Includes the "
+            "in Spend-Based Life Cycle Sustainability Assessment'. Includes the "
             "2,162-code UN/ECE Rec 20/21 LCSA usability concordance, the 30,323-item OCDS public-procurement unit audit "
             "(Germany, Thailand, United States), executable ISO Schematron rules (LCSA-R0..R4b), and 13 OASIS UBL 2.1 / "
             "Peppol BIS Billing 3.0.22 benchmark invoices."
@@ -314,8 +314,8 @@ def main() -> None:
         "upload_type": "software",
         "title": (
             "ubl-lcsa-pricetrap: Code, schema validation, and EXIOBASE 3.11.2 simulation benchmark for "
-            "'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap and a Data-Requirements "
-            "Standard for Decision-Grade Life Cycle Sustainability Assessment'"
+            "'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based "
+            "Life Cycle Sustainability Assessment'"
         ),
         "version": "1.1.0",
         "publication_date": "2026-11-29",
