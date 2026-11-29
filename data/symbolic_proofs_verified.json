@@ -1,0 +1,59 @@
+{
+  "proposition_1": {
+    "tier1_ratios_fair_over_base": {
+      "E_hat_ratio": "pi + 1",
+      "C_hat_ratio": "pi + 1",
+      "S_hat_ratio": "pi + 1"
+    },
+    "tier0_ratio_with_tax_freight_wedges": "(pi + tau_f + 1)/(tau_b + 1)",
+    "relative_bias_multiplier_E": "(-pi - 1)/(alpha - 1)",
+    "relative_bias_multiplier_S": "(-pi - 1)/(beta - 1)",
+    "weighted_disutility_gap_tier1": "pi*(w_C + w_E + w_S)",
+    "true_max_premium_pi_star": "(alpha*w_E + beta*w_S)/w_C",
+    "latex_true_pi_star": "\\frac{\\alpha w_{E} + \\beta w_{S}}{w_{C}}"
+  },
+  "proposition_2": {
+    "tier2_weighted_disutility_gap": "-alpha*w_E + pi*w_C + pi*w_S",
+    "tier2_max_premium_pi_star": "alpha*w_E/(w_C + w_S)",
+    "false_rejection_premium_band_width": "w_S*(alpha*w_E + beta*w_C + beta*w_S)/(w_C*(w_C + w_S))",
+    "corollary_1_dpi_t2_dwS": "alpha*k_ec*(-k_ec*w_S + k_ec*(w_S - 1) - 1)/(k_ec*w_S + 1)**2",
+    "latex_tier2_pi_star": "\\frac{\\alpha w_{E}}{w_{C} + w_{S}}",
+    "latex_false_rejection_width": "\\frac{w_{S} \\left(\\alpha w_{E} + \\beta w_{C} + \\beta w_{S}\\right)}{w_{C} \\left(w_{C} + w_{S}\\right)}",
+    "latex_corollary_1_dpi_dwS": "\\frac{\\alpha k_{ec} \\left(- k_{ec} w_{S} + k_{ec} \\left(w_{S} - 1\\right) - 1\\right)}{\\left(k_{ec} w_{S} + 1\\right)^{2}}"
+  },
+  "proposition_3": {
+    "partial_E_ratio": "-alpha*p_Q - p_Q*pi + pi + 1",
+    "partial_S_ratio": "-beta*p_L - p_L*pi + pi + 1",
+    "min_pQ_for_E_sign_flip": "pi/(alpha + pi)",
+    "min_pL_for_S_sign_flip": "pi/(beta + pi)",
+    "min_symmetric_completeness_p_star": "pi/(alpha*w_E + beta*w_S + pi*w_E + pi*w_S)",
+    "min_pL_given_full_pQ": "(-alpha*w_E + pi*w_C + pi*w_S)/(w_S*(beta + pi))",
+    "latex_p_star_sym": "\\frac{\\pi}{\\alpha w_{E} + \\beta w_{S} + \\pi w_{E} + \\pi w_{S}}",
+    "latex_pQ_flip_E": "\\frac{\\pi}{\\alpha + \\pi}"
+  },
+  "analytical_extensions": {
+    "tier1_rank_ratio_norm": 1,
+    "tier1_rank_minmax_norm": 1,
+    "tier1_rank_vector_norm": 1,
+    "tier1_K6_multi_indicator_rank_ratio": 1,
+    "tier1_K6_multi_indicator_rank_minmax": 1,
+    "tier1_K6_multi_indicator_rank_vector": 1,
+    "leontief_cradle_to_gate_E_ratio": "pi + 1",
+    "leontief_cradle_to_gate_S_ratio": "pi + 1",
+    "hybrid_upstream_cutoff_min_theta1_pQ": "pi/(alpha + pi)",
+    "true_cradle_to_gate_ratio": "-alpha_dir*theta_1 + 1",
+    "naive_spend_upstream_hybrid_ratio": "-alpha_dir*theta_1 - pi*theta_1 + pi + 1",
+    "min_theta1_under_naive_spend_upstream": "pi/(alpha_dir + pi)",
+    "physical_anchor_hybrid_ratio": "-alpha_dir*theta_1 + 1",
+    "physical_anchor_price_derivative": 0,
+    "promethee_cheapest_entering_flow_tier1": 0,
+    "tier1_exact_smaa_inversion_identity": "1 - b1_true_cheapest",
+    "tier0_masking_threshold_lhs": "rho_base*(tau_base + 1)/(rho_fair*(tau_fair + 1))",
+    "tier0_masking_condition": "rho_base*(tau_base + 1)/(rho_fair*(tau_fair + 1)) > 1 + pi",
+    "ai_discordant_upper_bound": "1 - a**2",
+    "ai_discordant_derivative_wrt_a": "-2*a",
+    "ai_discordant_limit_a_to_1": 0,
+    "cross_sector_sign_reversal_bound": "1/(pi + 1)",
+    "cross_sector_no_distortion_bound": "(1 - alpha)/(pi + 1)"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "registry": "Open Contracting Partnership Data Registry (https://data.open-contracting.org)",
+  "total_item_unit_records_audited": 30323,
+  "pooled_elca_ready_items": 281,
+  "pooled_slca_ready_items": 56,
+  "pooled_unusable_items": 29986,
+  "pooled_observed_p_Q_pct": 0.93,
+  "pooled_observed_p_L_pct": 0.18,
+  "pooled_unusable_pct": 98.89,
+  "note": "OCDS items are tender/award/contract line items, not e-invoice lines; they evidence the unit conventions buyers use in structured procurement, which carry through to invoicing. Line-count shares and expenditure-weighted shares (quantity x unit price, where published) are both reported.",
+  "by_jurisdiction": {
+    "DE_BMI_2026": {
+      "region_group": "EU (Germany BMI eForms 2026)",
+      "total_item_records": 1366,
+      "observed_p_Q_pct": 18.96,
+      "observed_p_L_pct": 4.03,
+      "count_or_monetary_trap_pct": 77.01,
+      "total_lcsa_unusable_pct": 77.01,
+      "elca_ready_items": 259,
+      "slca_ready_items": 55,
+      "unusable_items": 1052,
+      "top_3_units": [
+        "H87 (1,049)",
+        "TNE (106)",
+        "KTM (62)"
+      ],
+      "spend_weighted_available": true,
+      "valued_line_coverage_pct": 38.95,
+      "spend_weighted_p_Q_pct": 9.99,
+      "spend_weighted_p_L_pct": 5.06,
+      "spend_weighted_unusable_pct": 84.95
+    },
+    "TH_BMA_2026": {
+      "region_group": "ASEAN (Thailand BMA 2026)",
+      "total_item_records": 6248,
+      "observed_p_Q_pct": 0.35,
+      "observed_p_L_pct": 0.02,
+      "count_or_monetary_trap_pct": 99.26,
+      "total_lcsa_unusable_pct": 99.63,
+      "elca_ready_items": 22,
+      "slca_ready_items": 1,
+      "unusable_items": 6225,
+      "top_3_units": [
+        "742 (2,682)",
+        "132 (1,045)",
+        "212 (469)"
+      ],
+      "spend_weighted_available": true,
+      "valued_line_coverage_pct": 57.38,
+      "spend_weighted_p_Q_pct": 0.03,
+      "spend_weighted_p_L_pct": 0.0,
+      "spend_weighted_unusable_pct": 99.97
+    },
+    "US_PDX_2025_2026": {
+      "region_group": "US (Portland 2025-2026)",
+      "total_item_records": 22709,
+      "observed_p_Q_pct": 0.0,
+      "observed_p_L_pct": 0.0,
+      "count_or_monetary_trap_pct": 100.0,
+      "total_lcsa_unusable_pct": 100.0,
+      "elca_ready_items": 0,
+      "slca_ready_items": 0,
+      "unusable_items": 22709,
+      "top_3_units": [
+        "M4 (17,336)",
+        "NAR (5,373)"
+      ],
+      "spend_weighted_available": true,
+      "valued_line_coverage_pct": 100.0,
+      "spend_weighted_p_Q_pct": 0.0,
+      "spend_weighted_p_L_pct": 0.0,
+      "spend_weighted_unusable_pct": 100.0
+    }
+  },
+  "upstream_provenance": [
+    {
+      "jurisdiction_key": "DE_BMI_2026",
+      "country": "Germany",
+      "publisher": "Procurement Office of the Federal Ministry of the Interior (BMI)",
+      "ocds_pub_id": 136,
+      "year_slice": "2026",
+      "url": "https://data.open-contracting.org/en/publication/136/download?name=2026.jsonl.gz",
+      "compressed_bytes": 132128819,
+      "sha256": "7df152c2888326308b4678dbd540252d7a3aada2eeec91e4b838580c6b64cdc7",
+      "releases_scanned": 199019,
+      "item_unit_records": 1366,
+      "line_value_currencies": {
+        "EUR": 532
+      }
+    },
+    {
+      "jurisdiction_key": "TH_BMA_2026",
+      "country": "Thailand",
+      "publisher": "Bangkok Metropolitan Administration (BMA)",
+      "ocds_pub_id": 158,
+      "year_slice": "2026",
+      "url": "https://data.open-contracting.org/en/publication/158/download?name=2026.jsonl.gz",
+      "compressed_bytes": 6978682,
+      "sha256": "bc8a9b5dcb2c38512d712ecacfc5e87e668dcdbf43a56a3738288bb8676630c3",
+      "releases_scanned": 208218,
+      "item_unit_records": 6248,
+      "line_value_currencies": {
+        "THB": 3585
+      }
+    },
+    {
+      "jurisdiction_key": "US_PDX_2025_2026",
+      "country": "United States",
+      "publisher": "Procurement Services of the City of Portland",
+      "ocds_pub_id": 155,
+      "year_slice": "2025",
+      "url": "https://data.open-contracting.org/en/publication/155/download?name=2025.jsonl.gz",
+      "compressed_bytes": 1536159,
+      "sha256": "61de5c8ae9eba1d3f34f777eb1b20861956fae9394796fff23f0ddacb365ee17",
+      "releases_scanned": 1127,
+      "item_unit_records": 21707,
+      "line_value_currencies": {
+        "USD": 22709
+      }
+    },
+    {
+      "jurisdiction_key": "US_PDX_2025_2026",
+      "country": "United States",
+      "publisher": "Procurement Services of the City of Portland",
+      "ocds_pub_id": 155,
+      "year_slice": "2026",
+      "url": "https://data.open-contracting.org/en/publication/155/download?name=2026.jsonl.gz",
+      "compressed_bytes": 88358,
+      "sha256": "2e0a46ea28143ab33506ed921372b6db8f89c471dac31d786fca89d49b39c863",
+      "releases_scanned": 172,
+      "item_unit_records": 1002,
+      "line_value_currencies": {
+        "USD": 22709
+      }
+    }
+  ]
+}

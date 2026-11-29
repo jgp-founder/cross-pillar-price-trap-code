@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, schema concordance, or simulation benchmark, please cite them as below."
+type: software
+title: "ubl-lcsa-pricetrap: Code, schema concordance, and EXIOBASE 3.11.2 benchmark for 'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap and a Data-Requirements Standard for Decision-Grade Life Cycle Sustainability Assessment'"
+authors:
+  - family-names: "Pardiñas"
+    given-names: "John Goyena"
+    affiliation: "Independent Researcher, Daraga, Albay, Philippines"
+    email: "pardinasjohnjohn@gmail.com"
+    orcid: "https://orcid.org/0009-0004-1092-671X"
+version: "1.1.0"
+doi: "10.5281/zenodo.24592082"
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/jgp-founder/ubl-lcsa-pricetrap"
+keywords:
+  - industrial ecology
+  - life cycle sustainability assessment
+  - social life cycle assessment
+  - life cycle costing
+  - e-invoicing
+  - OASIS UBL 2.1
+  - stochastic multi-criteria acceptability analysis
+  - EXIOBASE 3

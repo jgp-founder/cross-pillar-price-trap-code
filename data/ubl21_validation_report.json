@@ -1,0 +1,14 @@
+{
+  "xsd_validated": true,
+  "xsd_file": "schemas/ubl21_xsd/maindoc/UBL-Invoice-2.1.xsd",
+  "sample_xml": "data/sample_tier3_lcsa_ubl21_invoice.xml",
+  "xpath_audit_rows": 8,
+  "tier0_gross_payable_eur": 2637.8,
+  "tier1_net_lines_eur": 2300.0,
+  "tier1_unbundled_freight_eur": 120.0,
+  "tier1_stripped_tax_eur": 217.8,
+  "line1_billed_unit_trap": "H87 (5000 pieces)",
+  "line1_tier3_remediated_mass": "1250.0 KGM",
+  "line1_tier3_remediated_hours": "38.5 HUR (living-wage ratio 1.22)",
+  "line2_native_slca_hours": "40.0 HUR"
+}

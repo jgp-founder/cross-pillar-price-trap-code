@@ -1,0 +1,13 @@
+weight_regime,tier,b1_S1_sweatshop,b1_S5_integrated,b1_pro_sustainability_sum,decision_inversion_rate_k5
+Global_5Simplex,Truth,0.0103,0.7491,0.9852,0.0
+Global_5Simplex,Tier0_GL_Gross,0.4317,0.0758,0.2729,0.9078
+Global_5Simplex,Tier05_AI_GL,0.7853,0.0308,0.0971,0.9584
+Global_5Simplex,Tier1_UBL_Monetary,0.9998,0.0,0.0,0.9898
+Global_5Simplex,Tier2_UBL_Quantity,0.7422,0.0402,0.226,0.8999
+Global_5Simplex,Tier3_UBL_ItemProp,0.0118,0.7158,0.9823,0.0905
+Balanced_K5_ESG,Truth,0.0,0.9396,0.9998,0.0
+Balanced_K5_ESG,Tier0_GL_Gross,0.4518,0.0653,0.2404,0.9315
+Balanced_K5_ESG,Tier05_AI_GL,0.7983,0.027,0.0838,0.9726
+Balanced_K5_ESG,Tier1_UBL_Monetary,0.9999,0.0,0.0,1.0
+Balanced_K5_ESG,Tier2_UBL_Quantity,0.85,0.0129,0.0951,0.9827
+Balanced_K5_ESG,Tier3_UBL_ItemProp,0.0002,0.901,0.999,0.058

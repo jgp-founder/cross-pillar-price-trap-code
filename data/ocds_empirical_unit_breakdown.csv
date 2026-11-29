@@ -1,0 +1,97 @@
+jurisdiction_key,region_group,unit_scheme,unit_id,unit_name,item_count,valued_item_count,line_value_sum,lcsa_usability_class,elca_extensive_ready,slca_hours_ready,mapping_note
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,H87,,1049,464,601031287.22,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,UN/ECE Rec 20 H87 (piece)
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,TNE,,106,21,12079659.0,PHYSICAL_MASS,1,0,UN/ECE Rec 20 TNE (tonne (metric ton))
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,KTM,,62,9,25819075.0,PHYSICAL_EXTENT_TRANSPORT,1,0,Legacy UN/ECE Rec 20 code for kilometre (KMT in Rev 11e)
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,HUR,,55,12,35798733.0,LABOR_TIME_DURATION,0,1,UN/ECE Rec 20 HUR (hour)
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,MTK,,55,18,19851670.49,PHYSICAL_EXTENT_TRANSPORT,1,0,UN/ECE Rec 20 MTK (square metre)
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,MTR,,19,1,778799.0,PHYSICAL_EXTENT_TRANSPORT,1,0,UN/ECE Rec 20 MTR (metre)
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,LTR,,7,3,10286000.0,PHYSICAL_VOLUME,1,0,UN/ECE Rec 20 LTR (litre)
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,KGM,,4,3,1516198.0,PHYSICAL_MASS,1,0,UN/ECE Rec 20 KGM (kilogram)
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,BIT,,3,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (BIT)"
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,GWH,,3,0,0.0,PHYSICAL_ENERGY,1,0,UN/ECE Rec 20 GWH (gigawatt hour)
+DE_BMI_2026,EU (Germany BMI eForms 2026),UNCEFACT,KMK,,3,1,351000.0,PHYSICAL_EXTENT_TRANSPORT,1,0,UN/ECE Rec 20 KMK (square kilometre)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,742,รายการ,2682,2672,2655001621.77,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (รายการ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,132,เครื่อง,1045,256,35165918.45,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (เครื่อง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,212,ชุด,469,169,72813589.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ชุด)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,รายการ,325,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (รายการ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,236,ตัว,315,25,3079053.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ตัว)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,252,อัน,312,30,1153371.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (อัน)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,721,โครงการ,153,153,689397802.99,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (โครงการ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,249,หลัง,80,2,369000.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (หลัง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,207,Roll,76,4,118885.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (Roll)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,248,หลอด,67,32,4946108.4,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (หลอด)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,206,รีม,56,33,2726489.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (รีม)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,722,ม้วน,45,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ม้วน)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,240,ใบ,44,15,1767214.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ใบ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,220,ครั้ง,38,38,4333917.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ครั้ง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,230,ซอง,36,8,3167872.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ซอง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,209,ผืน,30,3,92768.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ผืน)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,192,คู่,27,1,9295.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (คู่)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,753,ด้าม,26,1,1000.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ด้าม)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,หลอด,25,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (หลอด)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,200,งวด,24,24,5063559.85,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (งวด)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,อัน,22,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (อัน)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,166,เดือน,20,20,26371755.0,NON_LABOUR_TIME_DURATION,0,0,MON (month; calendar period)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,234,ตลับ,19,2,34625.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ตลับ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,246,เส้น,19,3,40680.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (เส้น)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,247,ลูก,19,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ลูก)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,201,คน,18,18,3630160.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,Person count (headcount without hours)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,258,ก้อน,17,1,16500.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ก้อน)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,193,แพค/ห่อ,16,4,15044.05,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (แพค/ห่อ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,231,ดวง,16,6,1685920.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ดวง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,ชุด,12,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ชุด)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,225,แท่ง,12,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (แท่ง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,122,เมตร,10,1,54245.0,PHYSICAL_EXTENT_TRANSPORT,1,0,MTR (metre)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,724,รายการ,10,10,1435607.5,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (รายการ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,ใบ,9,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ใบ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,769,กล่องเล็ก,9,1,90950.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (กล่องเล็ก)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,224,ท่อ,8,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ท่อ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,227,โคม,8,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (โคม)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,767,แกลลอน,8,7,652931.0,PHYSICAL_VOLUME,1,0,GLL (gallon)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,731,กล้อง,7,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (กล้อง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,770,กระปุก,7,3,270398.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (กระปุก)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,เครื่อง,6,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (เครื่อง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,แพค/ห่อ,6,1,1412.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (แพค/ห่อ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,260,หน่วย,6,6,2541083.4,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (หน่วย)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,757,จอ,6,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (จอ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,786,แอมพูล,6,1,23200.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (แอมพูล)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,251,กระสอบ,5,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (กระสอบ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,ครั้ง,4,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ครั้ง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,745,สาย,4,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (สาย)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,749,ชั้น,4,4,25454175.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ชั้น)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,758,ฝา,4,4,1771020.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ฝา)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,774,ป้าย,4,4,25148.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ป้าย)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,ซอง,3,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ซอง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,ด้าม,3,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ด้าม)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,แอมพูล,3,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (แอมพูล)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,238,แท่น,3,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (แท่น)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,743,หัว,3,3,69900.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (หัว)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,792,กำ,3,1,216000.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (กำ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,797,หน้า,3,3,21200.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (หน้า)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,โครงการ,2,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (โครงการ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,215,ระบบ,2,1,8720500.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ระบบ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,235,เที่ยว,2,2,224000.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (เที่ยว)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,751,โปรแกรม,2,1,18190.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (โปรแกรม)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,759,แกลลอนต่อหน่วย,2,0,0.0,INTENSIVE_RATE_OR_TECHNICAL,0,0,Gallon per unit (intensive ratio)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,760,ตัวอย่าง,2,2,51769.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ตัวอย่าง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,Kilogramm,1,1,185250.0,PHYSICAL_MASS,1,0,KGM (kilogram)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,Roll,1,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (Roll)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,กระปุก,1,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (กระปุก)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,ผืน,1,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ผืน)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,ม้วน,1,1,79000.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ม้วน)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,เส้น,1,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (เส้น)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,,แกลลอน,1,1,7678.0,PHYSICAL_VOLUME,1,0,GLL (gallon)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,135,มัด,1,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (มัด)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,210,ลำ,1,1,466588.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ลำ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,213,ชั่วโมง,1,1,99000.0,LABOR_TIME_DURATION,0,1,HUR (hour)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,216,วัน,1,1,11400.0,NON_LABOUR_TIME_DURATION,0,0,DAY (day; calendar period)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,226,ขด,1,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ขด)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,228,คิว,1,0,0.0,PHYSICAL_VOLUME,1,0,MTQ (cubic metre / 'cue')
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,257,กระบอก,1,1,49950.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (กระบอก)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,358,Kilogramm,1,1,53500.0,PHYSICAL_MASS,1,0,KGM (kilogram)
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,732,เตียง,1,1,63430.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (เตียง)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,736,เหรียญ,1,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (เหรียญ)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,737,Test,1,1,449000.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (Test)"
+TH_BMA_2026,ASEAN (Thailand BMA 2026),,791,ถาด,1,0,0.0,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,"Discrete count, lot, or packaging unit (ถาด)"
+US_PDX_2025_2026,US (Portland 2025-2026),UNCEFACT,M4,monetary value,17336,17336,367127522.23,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,UN/ECE Rec 20 M4 (monetary value)
+US_PDX_2025_2026,US (Portland 2025-2026),UNCEFACT,NAR,number of articles,5373,5373,19830318.76,SYNTACTIC_COUNT_PACKAGING_TRAP,0,0,UN/ECE Rec 20 NAR (number of articles)

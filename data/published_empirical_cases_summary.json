@@ -1,0 +1,905 @@
+{
+  "seed": 20261126,
+  "smaa_weight_draws": 10000,
+  "xml_validation": {
+    "count_trap_invoices_audited": 6,
+    "count_trap_native_p_Q": 0.0,
+    "count_trap_native_p_L": 0.0,
+    "count_trap_rejected_by_LCSA_R1": true,
+    "tier3_invoices_audited": 6,
+    "tier3_remediated_p_Q": 1.0,
+    "tier3_remediated_p_L": 1.0,
+    "peppol_bis_3_0_22_checks": {
+      "h2_de_count_trap.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "h2_at_count_trap.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "h2_es_count_trap.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "cocoa_cm_count_trap.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "cocoa_ici_count_trap.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "cocoa_icii_count_trap.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "h2_de_tier3.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "h2_at_tier3.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "h2_es_tier3.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "cocoa_cm_tier3.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "cocoa_ici_tier3.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      },
+      "cocoa_icii_tier3.xml": {
+        "xsd_valid": true,
+        "fatal_count": 0,
+        "warning_count": 0
+      }
+    }
+  },
+  "benchmark_1_european_hydrogen": {
+    "sources": [
+      "Wulf, Zapp, Schreiber, & Kuckshinrichs (2022), https://doi.org/10.1007/978-3-030-77127-0_9",
+      "Kuckshinrichs, Ketelaer, & Koj (2017), https://doi.org/10.3389/fenrg.2017.00001"
+    ],
+    "batch_kg_h2": 1000.0,
+    "electricity_kwh_per_kg": 53.9,
+    "plant_hours_per_batch": 8.46,
+    "lcoh_eur_per_kg": {
+      "DE": 3.64,
+      "AT": 4.22,
+      "ES": 4.31
+    },
+    "ilcd_14_env_index_vs_DE": {
+      "DE": 1.0,
+      "AT": 0.5889,
+      "ES": 0.9814
+    },
+    "fair_salary_med_rh_per_kg": {
+      "DE": 5.46,
+      "AT": 7.73,
+      "ES": 2.3
+    },
+    "all23_psilca_med_rh_per_kg": {
+      "DE": 99.43,
+      "AT": 144.22,
+      "ES": 159.67
+    },
+    "results_fair_salary": {
+      "normalized_pillars": {
+        "Germany (3.64 EUR/kg)": {
+          "E_rel": 1.0,
+          "C_rel": 1.0,
+          "S_rel": 1.0
+        },
+        "Austria (4.22 EUR/kg)": {
+          "E_rel": 0.5889,
+          "C_rel": 1.1593,
+          "S_rel": 1.4158
+        },
+        "Spain (4.31 EUR/kg)": {
+          "E_rel": 0.9814,
+          "C_rel": 1.1841,
+          "S_rel": 0.4212
+        }
+      },
+      "by_regime": {
+        "Global_Simplex": {
+          "Truth": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 13.05,
+              "Austria (4.22 EUR/kg)": 24.89,
+              "Spain (4.31 EUR/kg)": 62.06
+            },
+            "pro_sustainability_b1_pct": 86.95,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 100.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 86.95,
+            "wrong_choice_topsis_pct": 91.51
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 48.3,
+              "Austria (4.22 EUR/kg)": 51.7,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 51.7,
+            "wrong_choice_wsm_pct": 63.27,
+            "wrong_choice_topsis_pct": 62.53
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 13.05,
+              "Austria (4.22 EUR/kg)": 24.89,
+              "Spain (4.31 EUR/kg)": 62.06
+            },
+            "pro_sustainability_b1_pct": 86.95,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Balanced_ESG": {
+          "Truth": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 0.0,
+              "Austria (4.22 EUR/kg)": 1.82,
+              "Spain (4.31 EUR/kg)": 98.18
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 100.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 100.0,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 36.62,
+              "Austria (4.22 EUR/kg)": 63.38,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 63.38,
+            "wrong_choice_wsm_pct": 98.18,
+            "wrong_choice_topsis_pct": 94.54
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 0.0,
+              "Austria (4.22 EUR/kg)": 1.82,
+              "Spain (4.31 EUR/kg)": 98.18
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Climate_Regulator": {
+          "Truth": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 0.0,
+              "Austria (4.22 EUR/kg)": 59.54,
+              "Spain (4.31 EUR/kg)": 40.46
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 100.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 100.0,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 0.0,
+              "Austria (4.22 EUR/kg)": 100.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 40.46,
+            "wrong_choice_topsis_pct": 32.02
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 0.0,
+              "Austria (4.22 EUR/kg)": 59.54,
+              "Spain (4.31 EUR/kg)": 40.46
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Worker_MSME_Advocate": {
+          "Truth": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 0.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 100.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 100.0,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 70.19,
+              "Austria (4.22 EUR/kg)": 29.81,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 29.81,
+            "wrong_choice_wsm_pct": 100.0,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 0.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        }
+      },
+      "prop1_eq3_predicted_inv_pct": 86.95,
+      "prop1_eq3_observed_inv_pct": 86.95
+    },
+    "results_all23_psilca": {
+      "normalized_pillars": {
+        "Germany (3.64 EUR/kg)": {
+          "E_rel": 1.0,
+          "C_rel": 1.0,
+          "S_rel": 1.0
+        },
+        "Austria (4.22 EUR/kg)": {
+          "E_rel": 0.5889,
+          "C_rel": 1.1593,
+          "S_rel": 1.4505
+        },
+        "Spain (4.31 EUR/kg)": {
+          "E_rel": 0.9814,
+          "C_rel": 1.1841,
+          "S_rel": 1.6059
+        }
+      },
+      "by_regime": {
+        "Global_Simplex": {
+          "Truth": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 65.63,
+              "Austria (4.22 EUR/kg)": 34.37,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 34.37,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 100.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 34.37,
+            "wrong_choice_topsis_pct": 47.79
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 48.3,
+              "Austria (4.22 EUR/kg)": 51.7,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 51.7,
+            "wrong_choice_wsm_pct": 17.33,
+            "wrong_choice_topsis_pct": 14.93
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 65.63,
+              "Austria (4.22 EUR/kg)": 34.37,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 34.37,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Balanced_ESG": {
+          "Truth": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 81.53,
+              "Austria (4.22 EUR/kg)": 18.47,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 18.47,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 100.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 18.47,
+            "wrong_choice_topsis_pct": 57.85
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 36.62,
+              "Austria (4.22 EUR/kg)": 63.38,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 63.38,
+            "wrong_choice_wsm_pct": 44.91,
+            "wrong_choice_topsis_pct": 42.02
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 81.53,
+              "Austria (4.22 EUR/kg)": 18.47,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 18.47,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Climate_Regulator": {
+          "Truth": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 6.18,
+              "Austria (4.22 EUR/kg)": 93.82,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 93.82,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 100.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 93.82,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 0.0,
+              "Austria (4.22 EUR/kg)": 100.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 6.18,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 6.18,
+              "Austria (4.22 EUR/kg)": 93.82,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 93.82,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Worker_MSME_Advocate": {
+          "Truth": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 99.38,
+              "Austria (4.22 EUR/kg)": 0.62,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.62,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 100.0,
+              "Austria (4.22 EUR/kg)": 0.0,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 0.62,
+            "wrong_choice_topsis_pct": 8.33
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 70.19,
+              "Austria (4.22 EUR/kg)": 29.81,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 29.81,
+            "wrong_choice_wsm_pct": 29.18,
+            "wrong_choice_topsis_pct": 39.55
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Germany (3.64 EUR/kg)": 99.38,
+              "Austria (4.22 EUR/kg)": 0.62,
+              "Spain (4.31 EUR/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.62,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        }
+      },
+      "prop1_eq3_predicted_inv_pct": 34.37,
+      "prop1_eq3_observed_inv_pct": 34.37
+    }
+  },
+  "benchmark_2_indonesian_cocoa_msme": {
+    "sources": [
+      "Rahmah et al. (2024), Heliyon 10(19), e38630, https://doi.org/10.1016/j.heliyon.2024.e38630"
+    ],
+    "batch_kg_cocoa": 1000.0,
+    "direct_labor_hr_per_kg": {
+      "CM": 0.02898,
+      "IC_I": 0.15466,
+      "IC_II": 0.08164
+    },
+    "lcc_expenditure_usd_per_kg": {
+      "CM": 0.186,
+      "IC_I": 0.336,
+      "IC_II": 0.256
+    },
+    "ecoeff_gwp_kg_co2e": {
+      "CM": 1.25355,
+      "IC_I": 1.73295,
+      "IC_II": 0.52665
+    },
+    "unalloc_gwp_kg_co2e": {
+      "CM": 0.22,
+      "IC_I": 0.34,
+      "IC_II": 0.26
+    },
+    "social_deficit_1_minus_ssi": {
+      "CM": 0.3943,
+      "IC_I": 0.2444,
+      "IC_II": 0.2053
+    },
+    "ic_ii_vs_cm_parameters": {
+      "pi_premium": 0.3763,
+      "alpha_ecoeff_abatement": 0.5799,
+      "beta_social_reduction": 0.4793,
+      "prop3_p_star_equal_weights": 0.6231
+    },
+    "results_ecoefficiency_gwp": {
+      "normalized_pillars": {
+        "Monocropping CM ($0.186/kg)": {
+          "E_rel": 1.0,
+          "C_rel": 1.0,
+          "S_rel": 1.0
+        },
+        "Intercropping I ($0.336/kg)": {
+          "E_rel": 1.3824,
+          "C_rel": 1.8065,
+          "S_rel": 0.6198
+        },
+        "Intercropping II ($0.256/kg)": {
+          "E_rel": 0.4201,
+          "C_rel": 1.3763,
+          "S_rel": 0.5207
+        }
+      },
+      "by_regime": {
+        "Global_Simplex": {
+          "Truth": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 17.65,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 82.35
+            },
+            "pro_sustainability_b1_pct": 82.35,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 82.35,
+            "wrong_choice_topsis_pct": 84.88
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 63.56,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 36.44
+            },
+            "pro_sustainability_b1_pct": 36.44,
+            "wrong_choice_wsm_pct": 45.91,
+            "wrong_choice_topsis_pct": 33.85
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 17.65,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 82.35
+            },
+            "pro_sustainability_b1_pct": 82.35,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Balanced_ESG": {
+          "Truth": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.06,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 99.94
+            },
+            "pro_sustainability_b1_pct": 99.94,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 99.94,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 73.74,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 26.26
+            },
+            "pro_sustainability_b1_pct": 26.26,
+            "wrong_choice_wsm_pct": 73.68,
+            "wrong_choice_topsis_pct": 30.34
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.06,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 99.94
+            },
+            "pro_sustainability_b1_pct": 99.94,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Climate_Regulator": {
+          "Truth": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 100.0,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Worker_MSME_Advocate": {
+          "Truth": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 100.0,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 90.01,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 9.99
+            },
+            "pro_sustainability_b1_pct": 9.99,
+            "wrong_choice_wsm_pct": 90.01,
+            "wrong_choice_topsis_pct": 73.11
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        }
+      },
+      "prop1_eq3_predicted_inv_pct": 82.35,
+      "prop1_eq3_observed_inv_pct": 82.35
+    },
+    "results_unallocated_gwp": {
+      "normalized_pillars": {
+        "Monocropping CM ($0.186/kg)": {
+          "E_rel": 1.0,
+          "C_rel": 1.0,
+          "S_rel": 1.0
+        },
+        "Intercropping I ($0.336/kg)": {
+          "E_rel": 1.5455,
+          "C_rel": 1.8065,
+          "S_rel": 0.6198
+        },
+        "Intercropping II ($0.256/kg)": {
+          "E_rel": 1.1818,
+          "C_rel": 1.3763,
+          "S_rel": 0.5207
+        }
+      },
+      "by_regime": {
+        "Global_Simplex": {
+          "Truth": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 59.56,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 40.44
+            },
+            "pro_sustainability_b1_pct": 40.44,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 40.44,
+            "wrong_choice_topsis_pct": 57.09
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 40.44,
+            "wrong_choice_topsis_pct": 57.09
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 59.56,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 40.44
+            },
+            "pro_sustainability_b1_pct": 40.44,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Balanced_ESG": {
+          "Truth": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 66.77,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 33.23
+            },
+            "pro_sustainability_b1_pct": 33.23,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 33.23,
+            "wrong_choice_topsis_pct": 85.62
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 33.23,
+            "wrong_choice_topsis_pct": 85.62
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 66.77,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 33.23
+            },
+            "pro_sustainability_b1_pct": 33.23,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Climate_Regulator": {
+          "Truth": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 75.08,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 24.92
+            },
+            "pro_sustainability_b1_pct": 24.92,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 24.92,
+            "wrong_choice_topsis_pct": 49.87
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 24.92,
+            "wrong_choice_topsis_pct": 49.87
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 75.08,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 24.92
+            },
+            "pro_sustainability_b1_pct": 24.92,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        },
+        "Worker_MSME_Advocate": {
+          "Truth": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          },
+          "Tier1_UBL_Monetary": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 100.0,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier2_UBL_Quantity": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 100.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 0.0
+            },
+            "pro_sustainability_b1_pct": 0.0,
+            "wrong_choice_wsm_pct": 100.0,
+            "wrong_choice_topsis_pct": 100.0
+          },
+          "Tier3_UBL_ItemProp": {
+            "b1_pct": {
+              "Monocropping CM ($0.186/kg)": 0.0,
+              "Intercropping I ($0.336/kg)": 0.0,
+              "Intercropping II ($0.256/kg)": 100.0
+            },
+            "pro_sustainability_b1_pct": 100.0,
+            "wrong_choice_wsm_pct": 0.0,
+            "wrong_choice_topsis_pct": 0.0
+          }
+        }
+      },
+      "prop1_eq3_predicted_inv_pct": 40.44,
+      "prop1_eq3_observed_inv_pct": 40.44
+    }
+  }
+}

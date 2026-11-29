@@ -1,0 +1,32 @@
+{
+  "source_codelist": "OpenPeppol BIS Billing 3.0 / PINT UN/ECE Recommendation 20 + Rec 21 (UNECERec20-11e.xml)",
+  "total_codes": 2162,
+  "x_prefixed_rec21_packaging_codes": 407,
+  "non_x_rec20_codes": 1755,
+  "class_counts": {
+    "SYNTACTIC_COUNT_PACKAGING_TRAP": 538,
+    "INTENSIVE_RATE_OR_TECHNICAL": 1386,
+    "PHYSICAL_ENERGY": 34,
+    "LABOR_TIME_DURATION": 6,
+    "PHYSICAL_EXTENT_TRANSPORT": 42,
+    "PHYSICAL_MASS": 67,
+    "NON_LABOUR_TIME_DURATION": 33,
+    "PHYSICAL_VOLUME": 56
+  },
+  "class_shares_pct": {
+    "SYNTACTIC_COUNT_PACKAGING_TRAP": 24.88,
+    "INTENSIVE_RATE_OR_TECHNICAL": 64.11,
+    "PHYSICAL_ENERGY": 1.57,
+    "LABOR_TIME_DURATION": 0.28,
+    "PHYSICAL_EXTENT_TRANSPORT": 1.94,
+    "PHYSICAL_MASS": 3.1,
+    "NON_LABOUR_TIME_DURATION": 1.53,
+    "PHYSICAL_VOLUME": 2.59
+  },
+  "elca_extensive_ready_total": 199,
+  "elca_extensive_ready_pct": 9.2,
+  "slca_hours_ready_total": 6,
+  "slca_hours_ready_pct": 0.28,
+  "syntactic_valid_but_lcsa_unusable_total": 1957,
+  "syntactic_valid_but_lcsa_unusable_pct": 90.52
+}

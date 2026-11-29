@@ -1,0 +1,2 @@
+# Third-party Peppol rule files: keep byte-identical to upstream so recorded SHA-256 digests match
+schemas/peppol_bis_3.0.22/* -text

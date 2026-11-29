@@ -1,0 +1,111 @@
+{
+  "seed": 20261126,
+  "n_trials": 5000,
+  "tier2_hur_beta_capture": 0.55,
+  "global_simplex_mean_across_4_archetypes": {
+    "Tier05_AI_GL": {
+      "b1_S1_sweatshop": 0.7922,
+      "b1_S5_integrated": 0.0318,
+      "b1_pro_sustainability_sum": 0.1022,
+      "decision_inversion_rate_wsm": 0.8972,
+      "decision_inversion_rate_topsis": 0.8052,
+      "s5_malar_E": 0.69,
+      "s5_malar_C": 0.0672,
+      "s5_malar_S": 0.833
+    },
+    "Tier0_GL_Gross": {
+      "b1_S1_sweatshop": 0.477,
+      "b1_S5_integrated": 0.0728,
+      "b1_pro_sustainability_sum": 0.2659,
+      "decision_inversion_rate_wsm": 0.8594,
+      "decision_inversion_rate_topsis": 0.7849,
+      "s5_malar_E": 0.9774,
+      "s5_malar_C": 0.0672,
+      "s5_malar_S": 1.0107
+    },
+    "Tier1_UBL_Monetary": {
+      "b1_S1_sweatshop": 0.9996,
+      "b1_S5_integrated": 0.0,
+      "b1_pro_sustainability_sum": 0.0,
+      "decision_inversion_rate_wsm": 0.9232,
+      "decision_inversion_rate_topsis": 0.821,
+      "s5_malar_E": 0.5428,
+      "s5_malar_C": 0.0,
+      "s5_malar_S": 0.701
+    },
+    "Tier2_UBL_Quantity": {
+      "b1_S1_sweatshop": 0.7951,
+      "b1_S5_integrated": 0.0351,
+      "b1_pro_sustainability_sum": 0.1685,
+      "decision_inversion_rate_wsm": 0.8522,
+      "decision_inversion_rate_topsis": 0.7233,
+      "s5_malar_E": 0.3817,
+      "s5_malar_C": 0.0,
+      "s5_malar_S": 0.6143
+    },
+    "Tier3_UBL_ItemProp": {
+      "b1_S1_sweatshop": 0.0854,
+      "b1_S5_integrated": 0.6154,
+      "b1_pro_sustainability_sum": 0.8926,
+      "decision_inversion_rate_wsm": 0.1141,
+      "decision_inversion_rate_topsis": 0.1144,
+      "s5_malar_E": 0.0403,
+      "s5_malar_C": 0.0,
+      "s5_malar_S": 0.0516
+    },
+    "Truth": {
+      "b1_S1_sweatshop": 0.0768,
+      "b1_S5_integrated": 0.6453,
+      "b1_pro_sustainability_sum": 0.9048,
+      "decision_inversion_rate_wsm": 0.0,
+      "decision_inversion_rate_topsis": 0.0,
+      "s5_malar_E": 0.0,
+      "s5_malar_C": 0.0,
+      "s5_malar_S": 0.0
+    }
+  },
+  "worker_advocate_mean_across_4_archetypes": {
+    "Tier05_AI_GL": {
+      "b1_S1_sweatshop": 0.7836,
+      "b1_S4_fairwage": 0.0361,
+      "b1_S5_integrated": 0.0332,
+      "b1_pro_sustainability_sum": 0.109,
+      "decision_inversion_rate_wsm": 0.966
+    },
+    "Tier0_GL_Gross": {
+      "b1_S1_sweatshop": 0.4617,
+      "b1_S4_fairwage": 0.0985,
+      "b1_S5_integrated": 0.0759,
+      "b1_pro_sustainability_sum": 0.268,
+      "decision_inversion_rate_wsm": 0.9174
+    },
+    "Tier1_UBL_Monetary": {
+      "b1_S1_sweatshop": 1.0,
+      "b1_S4_fairwage": 0.0,
+      "b1_S5_integrated": 0.0,
+      "b1_pro_sustainability_sum": 0.0,
+      "decision_inversion_rate_wsm": 1.0
+    },
+    "Tier2_UBL_Quantity": {
+      "b1_S1_sweatshop": 0.7342,
+      "b1_S4_fairwage": 0.1366,
+      "b1_S5_integrated": 0.0604,
+      "b1_pro_sustainability_sum": 0.228,
+      "decision_inversion_rate_wsm": 0.8882
+    },
+    "Tier3_UBL_ItemProp": {
+      "b1_S1_sweatshop": 0.0,
+      "b1_S4_fairwage": 0.2982,
+      "b1_S5_integrated": 0.7018,
+      "b1_pro_sustainability_sum": 1.0,
+      "decision_inversion_rate_wsm": 0.109
+    },
+    "Truth": {
+      "b1_S1_sweatshop": 0.0,
+      "b1_S4_fairwage": 0.2672,
+      "b1_S5_integrated": 0.7328,
+      "b1_pro_sustainability_sum": 1.0,
+      "decision_inversion_rate_wsm": 0.0
+    }
+  }
+}

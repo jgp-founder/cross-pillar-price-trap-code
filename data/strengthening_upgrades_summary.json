@@ -1,0 +1,460 @@
+{
+  "promethee_simulation_global_mean": {
+    "Tier05_AI_GL": {
+      "pro_b1_promethee_typeV": 0.0606,
+      "s1_b1_promethee_typeV": 0.8706,
+      "inv_wsm": 0.8972,
+      "inv_topsis": 0.8052,
+      "inv_promethee_typeV": 0.8374,
+      "inv_promethee_usual": 0.8254
+    },
+    "Tier0_GL_Gross": {
+      "pro_b1_promethee_typeV": 0.1759,
+      "s1_b1_promethee_typeV": 0.6394,
+      "inv_wsm": 0.8594,
+      "inv_topsis": 0.7849,
+      "inv_promethee_typeV": 0.8018,
+      "inv_promethee_usual": 0.7859
+    },
+    "Tier1_UBL_Monetary": {
+      "pro_b1_promethee_typeV": 0.0,
+      "s1_b1_promethee_typeV": 0.9997,
+      "inv_wsm": 0.9232,
+      "inv_topsis": 0.821,
+      "inv_promethee_typeV": 0.857,
+      "inv_promethee_usual": 0.84
+    },
+    "Tier2_UBL_Quantity": {
+      "pro_b1_promethee_typeV": 0.1497,
+      "s1_b1_promethee_typeV": 0.8032,
+      "inv_wsm": 0.8522,
+      "inv_topsis": 0.7233,
+      "inv_promethee_typeV": 0.8027,
+      "inv_promethee_usual": 0.7197
+    },
+    "Tier3_UBL_ItemProp": {
+      "pro_b1_promethee_typeV": 0.8021,
+      "s1_b1_promethee_typeV": 0.1484,
+      "inv_wsm": 0.1141,
+      "inv_topsis": 0.1144,
+      "inv_promethee_typeV": 0.0592,
+      "inv_promethee_usual": 0.1798
+    },
+    "Truth": {
+      "pro_b1_promethee_typeV": 0.8056,
+      "s1_b1_promethee_typeV": 0.143,
+      "inv_wsm": 0.0,
+      "inv_topsis": 0.0,
+      "inv_promethee_typeV": 0.0,
+      "inv_promethee_usual": 0.0
+    }
+  },
+  "promethee_empirical_cases": [
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Global_Simplex",
+      "tier": "Truth",
+      "cleaner_fairer_b1_promethee_wulf_pct": 73.17,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 66.59,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Global_Simplex",
+      "tier": "Tier1_UBL_Monetary",
+      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
+      "wrong_choice_promethee_wulf_pct": 73.17,
+      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
+      "wrong_choice_promethee_usual_pct": 66.59
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Global_Simplex",
+      "tier": "Tier2_UBL_Quantity",
+      "cleaner_fairer_b1_promethee_wulf_pct": 44.44,
+      "wrong_choice_promethee_wulf_pct": 40.08,
+      "cleaner_fairer_b1_promethee_usual_pct": 44.67,
+      "wrong_choice_promethee_usual_pct": 33.14
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Global_Simplex",
+      "tier": "Tier3_UBL_ItemProp",
+      "cleaner_fairer_b1_promethee_wulf_pct": 73.17,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 66.59,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Balanced_ESG",
+      "tier": "Truth",
+      "cleaner_fairer_b1_promethee_wulf_pct": 73.87,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 66.9,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Balanced_ESG",
+      "tier": "Tier1_UBL_Monetary",
+      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
+      "wrong_choice_promethee_wulf_pct": 73.87,
+      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
+      "wrong_choice_promethee_usual_pct": 66.9
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Balanced_ESG",
+      "tier": "Tier2_UBL_Quantity",
+      "cleaner_fairer_b1_promethee_wulf_pct": 45.79,
+      "wrong_choice_promethee_wulf_pct": 50.25,
+      "cleaner_fairer_b1_promethee_usual_pct": 46.29,
+      "wrong_choice_promethee_usual_pct": 32.35
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Balanced_ESG",
+      "tier": "Tier3_UBL_ItemProp",
+      "cleaner_fairer_b1_promethee_wulf_pct": 73.87,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 66.9,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Worker_MSME_Advocate",
+      "tier": "Truth",
+      "cleaner_fairer_b1_promethee_wulf_pct": 99.79,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 80.6,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Worker_MSME_Advocate",
+      "tier": "Tier1_UBL_Monetary",
+      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
+      "wrong_choice_promethee_wulf_pct": 99.79,
+      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
+      "wrong_choice_promethee_usual_pct": 80.6
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Worker_MSME_Advocate",
+      "tier": "Tier2_UBL_Quantity",
+      "cleaner_fairer_b1_promethee_wulf_pct": 19.53,
+      "wrong_choice_promethee_wulf_pct": 99.79,
+      "cleaner_fairer_b1_promethee_usual_pct": 19.82,
+      "wrong_choice_promethee_usual_pct": 80.6
+    },
+    {
+      "benchmark": "European hydrogen (Wulf et al., 2022; Fair salary)",
+      "regime": "Worker_MSME_Advocate",
+      "tier": "Tier3_UBL_ItemProp",
+      "cleaner_fairer_b1_promethee_wulf_pct": 99.79,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 80.6,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Global_Simplex",
+      "tier": "Truth",
+      "cleaner_fairer_b1_promethee_wulf_pct": 80.84,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 82.69,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Global_Simplex",
+      "tier": "Tier1_UBL_Monetary",
+      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
+      "wrong_choice_promethee_wulf_pct": 80.84,
+      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
+      "wrong_choice_promethee_usual_pct": 82.69
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Global_Simplex",
+      "tier": "Tier2_UBL_Quantity",
+      "cleaner_fairer_b1_promethee_wulf_pct": 24.95,
+      "wrong_choice_promethee_wulf_pct": 55.89,
+      "cleaner_fairer_b1_promethee_usual_pct": 24.95,
+      "wrong_choice_promethee_usual_pct": 57.74
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Global_Simplex",
+      "tier": "Tier3_UBL_ItemProp",
+      "cleaner_fairer_b1_promethee_wulf_pct": 80.84,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 82.69,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Balanced_ESG",
+      "tier": "Truth",
+      "cleaner_fairer_b1_promethee_wulf_pct": 99.75,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 100.0,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Balanced_ESG",
+      "tier": "Tier1_UBL_Monetary",
+      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
+      "wrong_choice_promethee_wulf_pct": 99.75,
+      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
+      "wrong_choice_promethee_usual_pct": 100.0
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Balanced_ESG",
+      "tier": "Tier2_UBL_Quantity",
+      "cleaner_fairer_b1_promethee_wulf_pct": 5.4,
+      "wrong_choice_promethee_wulf_pct": 94.35,
+      "cleaner_fairer_b1_promethee_usual_pct": 5.4,
+      "wrong_choice_promethee_usual_pct": 94.6
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Balanced_ESG",
+      "tier": "Tier3_UBL_ItemProp",
+      "cleaner_fairer_b1_promethee_wulf_pct": 99.75,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 100.0,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Worker_MSME_Advocate",
+      "tier": "Truth",
+      "cleaner_fairer_b1_promethee_wulf_pct": 100.0,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 100.0,
+      "wrong_choice_promethee_usual_pct": 0.0
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Worker_MSME_Advocate",
+      "tier": "Tier1_UBL_Monetary",
+      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
+      "wrong_choice_promethee_wulf_pct": 100.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
+      "wrong_choice_promethee_usual_pct": 100.0
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Worker_MSME_Advocate",
+      "tier": "Tier2_UBL_Quantity",
+      "cleaner_fairer_b1_promethee_wulf_pct": 1.04,
+      "wrong_choice_promethee_wulf_pct": 98.96,
+      "cleaner_fairer_b1_promethee_usual_pct": 1.04,
+      "wrong_choice_promethee_usual_pct": 98.96
+    },
+    {
+      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
+      "regime": "Worker_MSME_Advocate",
+      "tier": "Tier3_UBL_ItemProp",
+      "cleaner_fairer_b1_promethee_wulf_pct": 100.0,
+      "wrong_choice_promethee_wulf_pct": 0.0,
+      "cleaner_fairer_b1_promethee_usual_pct": 100.0,
+      "wrong_choice_promethee_usual_pct": 0.0
+    }
+  ],
+  "hybrid_upstream_global_mean": {
+    "Tier1_Spend_Leontief": {
+      "s1_chosen_pct": 100.0,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 79.16
+    },
+    "Tier3_Naive_Spend_Upstream": {
+      "s1_chosen_pct": 46.77,
+      "pro_s3_s5_chosen_pct": 46.24,
+      "wrong_choice_wsm_pct": 41.01
+    },
+    "Tier3_Physical_Anchor_Hybrid": {
+      "s1_chosen_pct": 22.89,
+      "pro_s3_s5_chosen_pct": 71.83,
+      "wrong_choice_wsm_pct": 11.4
+    },
+    "Truth_CradleToGate": {
+      "s1_chosen_pct": 20.83,
+      "pro_s3_s5_chosen_pct": 74.64,
+      "wrong_choice_wsm_pct": 0.0
+    }
+  },
+  "hybrid_upstream_balanced_mean": {
+    "Tier1_Spend_Leontief": {
+      "s1_chosen_pct": 100.0,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 94.86
+    },
+    "Tier3_Naive_Spend_Upstream": {
+      "s1_chosen_pct": 42.85,
+      "pro_s3_s5_chosen_pct": 46.31,
+      "wrong_choice_wsm_pct": 55.87
+    },
+    "Tier3_Physical_Anchor_Hybrid": {
+      "s1_chosen_pct": 7.84,
+      "pro_s3_s5_chosen_pct": 86.48,
+      "wrong_choice_wsm_pct": 13.3
+    },
+    "Truth_CradleToGate": {
+      "s1_chosen_pct": 5.13,
+      "pro_s3_s5_chosen_pct": 90.8,
+      "wrong_choice_wsm_pct": 0.0
+    }
+  },
+  "misreporting_balanced_esg": [
+    {
+      "s1_underreporting_pct": 0,
+      "verification_regime": "Unverified_Dual_Pillar",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 99.95,
+      "wrong_choice_wsm_pct": 6.28
+    },
+    {
+      "s1_underreporting_pct": 0,
+      "verification_regime": "Manifest_Mass_Verified_Wage_Only",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.01,
+      "pro_s3_s5_chosen_pct": 99.94,
+      "wrong_choice_wsm_pct": 6.44
+    },
+    {
+      "s1_underreporting_pct": 0,
+      "verification_regime": "Manifest_Mass_Plus_25pct_Payroll_Audit",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.01,
+      "pro_s3_s5_chosen_pct": 99.89,
+      "wrong_choice_wsm_pct": 5.51
+    },
+    {
+      "s1_underreporting_pct": 5,
+      "verification_regime": "Unverified_Dual_Pillar",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.06,
+      "pro_s3_s5_chosen_pct": 99.88,
+      "wrong_choice_wsm_pct": 6.19
+    },
+    {
+      "s1_underreporting_pct": 5,
+      "verification_regime": "Manifest_Mass_Verified_Wage_Only",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.03,
+      "pro_s3_s5_chosen_pct": 99.94,
+      "wrong_choice_wsm_pct": 6.07
+    },
+    {
+      "s1_underreporting_pct": 5,
+      "verification_regime": "Manifest_Mass_Plus_25pct_Payroll_Audit",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.03,
+      "pro_s3_s5_chosen_pct": 99.86,
+      "wrong_choice_wsm_pct": 6.14
+    },
+    {
+      "s1_underreporting_pct": 10,
+      "verification_regime": "Unverified_Dual_Pillar",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.38,
+      "pro_s3_s5_chosen_pct": 99.56,
+      "wrong_choice_wsm_pct": 6.44
+    },
+    {
+      "s1_underreporting_pct": 10,
+      "verification_regime": "Manifest_Mass_Verified_Wage_Only",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.03,
+      "pro_s3_s5_chosen_pct": 99.89,
+      "wrong_choice_wsm_pct": 6.02
+    },
+    {
+      "s1_underreporting_pct": 10,
+      "verification_regime": "Manifest_Mass_Plus_25pct_Payroll_Audit",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.01,
+      "pro_s3_s5_chosen_pct": 99.89,
+      "wrong_choice_wsm_pct": 6.36
+    },
+    {
+      "s1_underreporting_pct": 15,
+      "verification_regime": "Unverified_Dual_Pillar",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 1.28,
+      "pro_s3_s5_chosen_pct": 98.7,
+      "wrong_choice_wsm_pct": 6.59
+    },
+    {
+      "s1_underreporting_pct": 15,
+      "verification_regime": "Manifest_Mass_Verified_Wage_Only",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.14,
+      "pro_s3_s5_chosen_pct": 99.8,
+      "wrong_choice_wsm_pct": 6.36
+    },
+    {
+      "s1_underreporting_pct": 15,
+      "verification_regime": "Manifest_Mass_Plus_25pct_Payroll_Audit",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.13,
+      "pro_s3_s5_chosen_pct": 99.81,
+      "wrong_choice_wsm_pct": 6.47
+    },
+    {
+      "s1_underreporting_pct": 20,
+      "verification_regime": "Unverified_Dual_Pillar",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 3.88,
+      "pro_s3_s5_chosen_pct": 96.11,
+      "wrong_choice_wsm_pct": 9.54
+    },
+    {
+      "s1_underreporting_pct": 20,
+      "verification_regime": "Manifest_Mass_Verified_Wage_Only",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.29,
+      "pro_s3_s5_chosen_pct": 99.62,
+      "wrong_choice_wsm_pct": 6.39
+    },
+    {
+      "s1_underreporting_pct": 20,
+      "verification_regime": "Manifest_Mass_Plus_25pct_Payroll_Audit",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.29,
+      "pro_s3_s5_chosen_pct": 99.61,
+      "wrong_choice_wsm_pct": 6.69
+    },
+    {
+      "s1_underreporting_pct": 30,
+      "verification_regime": "Unverified_Dual_Pillar",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 24.66,
+      "pro_s3_s5_chosen_pct": 75.34,
+      "wrong_choice_wsm_pct": 28.51
+    },
+    {
+      "s1_underreporting_pct": 30,
+      "verification_regime": "Manifest_Mass_Verified_Wage_Only",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 1.43,
+      "pro_s3_s5_chosen_pct": 98.55,
+      "wrong_choice_wsm_pct": 7.36
+    },
+    {
+      "s1_underreporting_pct": 30,
+      "verification_regime": "Manifest_Mass_Plus_25pct_Payroll_Audit",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 1.13,
+      "pro_s3_s5_chosen_pct": 98.8,
+      "wrong_choice_wsm_pct": 7.19
+    }
+  ]
+}

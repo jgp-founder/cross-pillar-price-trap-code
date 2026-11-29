@@ -1,0 +1,52 @@
+"""Master one-command reproducibility script for JIE Study 3 ('ubl-lcsa-pricetrap').
+
+Reproduces end-to-end (run from any location; all paths are relative to this file):
+  0. Fetch EXIOBASE 3.11.2 (2024 PxP) if the raw extract is absent (network required, large download)
+  1. Symbolic verification of Propositions 1-3 & Corollary 1 (SymPy)
+  2. Audit & classification of 2,162 OpenPeppol UN/ECE Rec 20/21 unit codes
+  3. OASIS UBL 2.1 XMLSchema validation & 5-Tier XPath audit
+  4. Executable Schematron profile build + verification (sample passes, 5 mutations rejected),
+     plus official Peppol BIS Billing 3.0.22 (CEN EN 16931 + PEPPOL) validation of the LCSA encodings
+  5. 2024 EXIOBASE v3.11.2 9,800-sector multi-pillar LCSA table construction
+  6. Seed-locked Monte Carlo LCSA + SMAA simulation and the sensitivity grid
+  7. Publication Figures 1-4 (PDF + 600-DPI PNG)
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+RAW = ROOT / "data" / "exiobase_2024_pxp" / "x.txt"
+CORE_SCRIPTS = [
+    "src/prove_propositions.py",
+    "src/classify_rec20_units.py",
+    "src/audit_ocds_procurement_units.py",
+    "src/ubl_schema_audit_and_parser.py",
+    "src/validate_schematron.py",
+    "src/validate_peppol_bis.py",
+    "src/ubl_lcsa_cli.py",
+    "src/build_exiobase_2024_lcsa_table.py",
+    "src/compute_exiobase_leontief_theta1.py",
+    "src/run_lcsa_smaa_simulation.py",
+    "src/run_sensitivity.py",
+    "src/run_published_empirical_cases.py",
+    "src/run_strengthening_upgrades.py",
+    "src/build_zenodo_dataset_package.py",
+    "src/generate_jie_figures_and_tables.py",
+]
+
+
+def main() -> None:
+    scripts = list(CORE_SCRIPTS)
+    if not RAW.exists():
+        scripts.insert(0, "src/fetch_exiobase_multipliers.py")
+    for rel in scripts:
+        print(f"\n>>> Running {rel} ...")
+        subprocess.run([sys.executable, str(ROOT / rel)], check=True, cwd=ROOT)
+    print("\nAll public JIE Study 3 checks, data tables, and figures verified!")
+
+
+if __name__ == "__main__":
+    main()

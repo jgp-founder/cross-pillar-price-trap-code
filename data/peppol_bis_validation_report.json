@@ -1,0 +1,103 @@
+{
+  "rule_source": "OpenPeppol BIS Billing 3.0.22 (github.com/OpenPeppol/peppol-bis-invoice-3, tag 3.0.22)",
+  "schematron_engine": "SchXslt2 v1.11.4 transpiler on Saxon-HE (saxonche)",
+  "artefact_sha256": {
+    "base-example.xml": "1b7cc3ff1834c8963f2c93f30f171b58002cbf0b2c52dc8765e7e83aebb9f7c9",
+    "CEN-EN16931-UBL.sch": "268d4f7a2688676695e6c69cba6fba69a6802604fee12cb544a6b30ff09555a3",
+    "PEPPOL-EN16931-UBL.sch": "f637444fab75a6da7e5004f94a6de8e71383ef5658dafe6c68925103b17ea148",
+    "schxslt2-transpile-v1.11.4.xsl": "fec2fe512d5572b728566343f7c983925d4f1748e31bbee20f0579c01e293555"
+  },
+  "design": "Official example invoice, LCSA item attributes injected into line 1 under each encoding.",
+  "results": {
+    "baseline_official_example": {
+      "xsd_valid": true,
+      "fatal_count": 0,
+      "warning_count": 0,
+      "fatal_by_rule": {},
+      "warning_by_rule": {},
+      "fatal_messages": [],
+      "warning_messages": [],
+      "fatal_rules_added_vs_baseline": [],
+      "warning_rules_added_vs_baseline": [],
+      "peppol_network_acceptable": true
+    },
+    "paper_v1": {
+      "xsd_valid": true,
+      "fatal_count": 2,
+      "warning_count": 3,
+      "fatal_by_rule": {
+        "BR-54": 2
+      },
+      "warning_by_rule": {
+        "UBL-CR-609": 1,
+        "UBL-CR-610": 1,
+        "UBL-CR-611": 1
+      },
+      "fatal_messages": [
+        "[BR-54]-Each Item attribute (BG-32) shall contain an Item attribute name (BT-160) and an Item attribute value (BT-161)."
+      ],
+      "warning_messages": [
+        "[UBL-CR-609]-A UBL invoice should not include the InvoiceLine Item AdditionalItemProperty NameCode",
+        "[UBL-CR-610]-A UBL invoice should not include the InvoiceLine Item AdditionalItemProperty TestMethod",
+        "[UBL-CR-611]-A UBL invoice should not include the InvoiceLine Item AdditionalItemProperty ValueQuantity"
+      ],
+      "fatal_rules_added_vs_baseline": [
+        "BR-54"
+      ],
+      "warning_rules_added_vs_baseline": [
+        "UBL-CR-609",
+        "UBL-CR-610",
+        "UBL-CR-611"
+      ],
+      "peppol_network_acceptable": false
+    },
+    "rich_v2": {
+      "xsd_valid": true,
+      "fatal_count": 0,
+      "warning_count": 3,
+      "fatal_by_rule": {},
+      "warning_by_rule": {
+        "UBL-CR-609": 1,
+        "UBL-CR-610": 1,
+        "UBL-CR-611": 1
+      },
+      "fatal_messages": [],
+      "warning_messages": [
+        "[UBL-CR-609]-A UBL invoice should not include the InvoiceLine Item AdditionalItemProperty NameCode",
+        "[UBL-CR-610]-A UBL invoice should not include the InvoiceLine Item AdditionalItemProperty TestMethod",
+        "[UBL-CR-611]-A UBL invoice should not include the InvoiceLine Item AdditionalItemProperty ValueQuantity"
+      ],
+      "fatal_rules_added_vs_baseline": [],
+      "warning_rules_added_vs_baseline": [
+        "UBL-CR-609",
+        "UBL-CR-610",
+        "UBL-CR-611"
+      ],
+      "peppol_network_acceptable": true
+    },
+    "strict_v2": {
+      "xsd_valid": true,
+      "fatal_count": 0,
+      "warning_count": 0,
+      "fatal_by_rule": {},
+      "warning_by_rule": {},
+      "fatal_messages": [],
+      "warning_messages": [],
+      "fatal_rules_added_vs_baseline": [],
+      "warning_rules_added_vs_baseline": [],
+      "peppol_network_acceptable": true
+    },
+    "paper_sample_tier3_invoice": {
+      "xsd_valid": true,
+      "fatal_count": 0,
+      "warning_count": 0,
+      "fatal_by_rule": {},
+      "warning_by_rule": {},
+      "fatal_messages": [],
+      "warning_messages": [],
+      "fatal_rules_added_vs_baseline": [],
+      "warning_rules_added_vs_baseline": [],
+      "peppol_network_acceptable": true
+    }
+  }
+}

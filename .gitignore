@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+# Raw EXIOBASE extract (several hundred MB); re-created by src/fetch_exiobase_multipliers.py
+data/exiobase_2024_pxp/
+# Downloaded publisher guideline / reference PDFs (local only)
+references/JIE_submission_guidelines.*
+references/Graedel Prize Best Paper/
+*.zip
+.DS_Store
+Thumbs.db
+~$*

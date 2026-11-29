@@ -1,0 +1,48 @@
+{
+  "schematron_file": "schemas/peppol_lcsa_tier3_rules.sch",
+  "materiality_eur": 100.0,
+  "allowlist_codes": 199,
+  "count_trap_non_x_codes": 131,
+  "all_checks_passed": true,
+  "results": {
+    "sample_tier3_invoice": {
+      "xsd_valid": true,
+      "schematron_failed_rules": []
+    },
+    "item_attribute_without_value": {
+      "xsd_valid": true,
+      "schematron_failed_rules": [
+        "LCSA-R0"
+      ],
+      "expected_rule": "LCSA-R0"
+    },
+    "drop_physical_mass_property": {
+      "xsd_valid": true,
+      "schematron_failed_rules": [
+        "LCSA-R1"
+      ],
+      "expected_rule": "LCSA-R1"
+    },
+    "work_hours_wrong_unit": {
+      "xsd_valid": true,
+      "schematron_failed_rules": [
+        "LCSA-R2"
+      ],
+      "expected_rule": "LCSA-R2"
+    },
+    "wage_ratio_without_origin_country": {
+      "xsd_valid": true,
+      "schematron_failed_rules": [
+        "LCSA-R3"
+      ],
+      "expected_rule": "LCSA-R3"
+    },
+    "tax_does_not_reconcile": {
+      "xsd_valid": true,
+      "schematron_failed_rules": [
+        "LCSA-R4a"
+      ],
+      "expected_rule": "LCSA-R4a"
+    }
+  }
+}

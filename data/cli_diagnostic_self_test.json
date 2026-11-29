@@ -1,0 +1,83 @@
+{
+  "tool": "ubl-lcsa-pricetrap diagnostic CLI v1.1",
+  "invoices_audited": 1,
+  "batch_spend_weighted_completeness": {
+    "total_net_spend": 2300.0,
+    "tier2_native_p_Q": 0.0,
+    "tier2_native_p_L": 0.3478,
+    "tier3_remediated_p_Q": 1.0,
+    "tier3_remediated_p_L": 1.0
+  },
+  "proposition3_benchmarks": {
+    "p_Q_sign_flip_min": 0.3462,
+    "p_L_sign_flip_min": 0.2903,
+    "p_star_symmetric_mcda": 0.4737,
+    "recommended_joint_80pct_credibility_floor": 0.75
+  },
+  "invoice_reports": [
+    {
+      "file": "sample_tier3_lcsa_ubl21_invoice.xml",
+      "invoice_id": "INV-2026-LCSA-001",
+      "currency": "EUR",
+      "ubl21_xsd_valid": true,
+      "schematron_failed_rules": [],
+      "monetary_reconciliation": {
+        "tier0_gross_payable": 2637.8,
+        "tier1_net_line_spend": 2300.0,
+        "stripped_tax": 217.8,
+        "unbundled_freight": 120.0
+      },
+      "completeness_metrics": {
+        "line_count": 2,
+        "count_trap_lines": 1,
+        "tier2_native_p_Q": 0.0,
+        "tier2_native_p_L": 0.3478,
+        "tier3_remediated_p_Q": 1.0,
+        "tier3_remediated_p_L": 1.0
+      },
+      "proposition3_benchmarks": {
+        "p_Q_sign_flip_min": 0.3462,
+        "p_L_sign_flip_min": 0.2903,
+        "p_star_symmetric_mcda": 0.4737,
+        "recommended_joint_80pct_credibility_floor": 0.75
+      },
+      "decision_governance": {
+        "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",
+        "permitted_uses": [
+          "Within-sector comparative supplier selection & MCDA/SMAA tenders",
+          "Living-wage & low-carbon MSME procurement preference",
+          "Sustainability-linked trade finance & CSRD/ESRS E1+S2 / CSDDD reporting"
+        ],
+        "prohibited_uses": [
+          "Claiming cradle-to-gate Tier-2+ primary differentiation without upstream DPP linkage"
+        ]
+      },
+      "lines": [
+        {
+          "line_id": "1",
+          "net_amount": 1500.0,
+          "billed_unit_code": "H87",
+          "lcsa_unit_class": "SYNTACTIC_COUNT_PACKAGING_TRAP",
+          "is_count_trap": true,
+          "tier2_elca_ready": false,
+          "tier2_slca_hours_ready": false,
+          "tier3_elca_remediated": true,
+          "tier3_slca_remediated": true,
+          "has_wage_floor_ratio": true
+        },
+        {
+          "line_id": "2",
+          "net_amount": 800.0,
+          "billed_unit_code": "HUR",
+          "lcsa_unit_class": "LABOR_TIME_DURATION",
+          "is_count_trap": false,
+          "tier2_elca_ready": false,
+          "tier2_slca_hours_ready": true,
+          "tier3_elca_remediated": true,
+          "tier3_slca_remediated": true,
+          "has_wage_floor_ratio": false
+        }
+      ]
+    }
+  ]
+}

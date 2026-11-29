@@ -1,0 +1,42 @@
+# Study Paper 3 — Journal of Industrial Ecology (JIE) LCSA Special Issue
+
+**Paper:** *When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap and a Data-Requirements Standard for Decision-Grade Life Cycle Sustainability Assessment*
+**Author:** John Goyena Pardiñas, Independent Researcher, Daraga, Albay, Philippines
+
+- **Collection:** *Transitions from Life Cycle Assessment (LCA) to Life Cycle Sustainability Assessment (LCSA) – Definitions, Implementations and Applications* (`https://link.springer.com/collections/aafeeghgff`)
+- **Journal:** *Journal of Industrial Ecology* (Springer Nature `44498`)
+- **Software Repository & DOI:** `https://github.com/jgp-founder/ubl-lcsa-pricetrap` · `https://doi.org/10.5281/zenodo.24592082`
+- **Standalone Dataset DOI (CC-BY-4.0):** `https://doi.org/10.5281/zenodo.24575850`
+- **Submission Deadline:** 15 December 2026
+- **Article Type:** Methodology Paper (`3,500–6,000` words; abstract `150–250` words; `<= 8` combined figures & tables; 6 keywords incl. `industrial ecology`).
+
+## Reproduce End-to-End
+
+```powershell
+python -m venv .venv; .\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\python run_all.py
+```
+
+`run_all.py` is path-independent. It downloads EXIOBASE only if `data/exiobase_2024_pxp/` is missing (large; git-ignored), then runs:
+1. Symbolic proofs of Propositions 1–3, Lemma 1, Corollary 1, $K$-indicator rank-1 collapse, PROMETHEE II entering-flow collapse, and Leontief / physical-anchor hybrid upstream invariance (`src/prove_propositions.py`)
+2. OpenPeppol `2,162`-code UN/ECE Rec 20/21 semantic classification (`src/classify_rec20_units.py`)
+3. Empirical `30,323`-item OCDS public-procurement unit audit across ASEAN (`TH`), EU (`DE`), and `US` (`src/audit_ocds_procurement_units.py`; pass `--refresh` to re-stream live `.jsonl.gz` archives from `data.open-contracting.org`)
+4. OASIS `UBL 2.1` XSD validation, ISO Schematron `LCSA-R0..R4b` verification (`src/validate_schematron.py`), official OpenPeppol BIS Billing `3.0.22` (`CEN-EN16931-UBL` + `PEPPOL-EN16931-UBL`) Saxon-HE validation (`src/validate_peppol_bis.py`), and the reusable CLI diagnostic self-test (`src/ubl_lcsa_cli.py`)
+5. 2024 EXIOBASE v3.11.2 `9,800`-sector multi-pillar LCSA table (`src/build_exiobase_2024_lcsa_table.py`) and exact `9,800 x 9,800` Leontief $(\mathbf{I}-\mathbf{A})^{-1}$ direct tier-1 shares $\theta_1$ (`src/compute_exiobase_leontief_theta1.py`), seed-locked (`20261126`) SMAA simulation, multi-indicator ($K=5$) + parameter sensitivity suites (`src/run_sensitivity.py`), two published peer-reviewed three-pillar LCSA benchmarks encoded as Peppol-valid UBL 2.1 invoices (`src/run_published_empirical_cases.py`), non-compensatory PROMETHEE II outranking + hybrid upstream $\theta_1$ + Tier 3 misreporting tolerance checks (`src/run_strengthening_upgrades.py`), and the standalone Frictionless Data Package (`datapackage.json`, regenerated on each run) + Zenodo Dataset and Software archives in `dist/` (`src/build_zenodo_dataset_package.py`)
+6. Accessible publication Figures 1–4 (`src/generate_jie_figures_and_tables.py`).
+
+## Reusable UBL 2.1 / Peppol PINT Diagnostic CLI
+
+Audit any UBL 2.1 XML invoice or directory of invoices for 3-pillar LCSA readiness:
+
+```powershell
+.\.venv\Scripts\python src/ubl_lcsa_cli.py data/sample_tier3_lcsa_ubl21_invoice.xml --json-out audit_report.json
+```
+
+## Repository Layout
+- `schemas/` — Official OASIS `UBL 2.1` XSDs, OpenPeppol Rec 20/21 codelist, and generated `peppol_lcsa_tier3_rules.sch` ISO Schematron profile
+- `data/` — Processed `EXIOBASE 3.11.2` extracts, empirical OCDS unit breakdown, simulation & sensitivity CSV/JSON outputs, and validation reports
+- `src/` — Symbolic proofs, OCDS empirical audit, UBL parser, Schematron builder/tests, reusable `ubl_lcsa_cli.py` diagnostic CLI, 5-tier LCSA + SMAA engine, sensitivity suites, and figure builder
+- `figures/` — Vector PDF and 600-DPI PNG figures
+
+This repository contains only what is needed to reproduce the results: code, inputs, official schemas, reference outputs to compare against, and licences. `src/build_zenodo_dataset_package.py` checks the software archive against that allowlist and stops if anything else is tracked.

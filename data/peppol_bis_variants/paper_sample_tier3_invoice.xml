@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Illustrative Tier 3 LCSA invoice (fictitious parties and identifiers).
+     Conforms to OASIS UBL 2.1 and Peppol BIS Billing 3.0.22 (CEN EN 16931 + PEPPOL-EN16931 rules) with
+     zero errors and zero warnings: LCSA data are carried only in EN 16931 item attributes (BG-32), i.e.
+     cbc:Name (BT-160) + cbc:Value (BT-161). The unit of each quantity is the Rec 20 code suffix of the
+     attribute name (e.g. LCSA_NET_MASS_KGM); evidence methods are listed in LCSA_EVIDENCE. -->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>INV-2026-LCSA-001</cbc:ID>
+  <cbc:IssueDate>2026-11-26</cbc:IssueDate>
+  <cbc:DueDate>2026-12-26</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>PO-ASEAN-2026-117</cbc:BuyerReference>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">9482348239847239874</cbc:EndpointID>
+      <cac:PartyName><cbc:Name>Example Packaging MSME Sdn Bhd</cbc:Name></cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:CityName>Example City</cbc:CityName>
+        <cac:Country><cbc:IdentificationCode>MY</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>MY000000000000</cbc:CompanyID>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>Example Packaging MSME Sdn Bhd</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">0000000000017</cbc:EndpointID>
+      <cac:PartyName><cbc:Name>Example Regional Buyer Pte Ltd</cbc:Name></cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:CityName>Example City</cbc:CityName>
+        <cac:Country><cbc:IdentificationCode>SG</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>Example Regional Buyer Pte Ltd</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:AllowanceCharge>
+    <cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+    <cbc:AllowanceChargeReasonCode>FC</cbc:AllowanceChargeReasonCode>
+    <cbc:AllowanceChargeReason>Cross-border road freight surcharge</cbc:AllowanceChargeReason>
+    <cbc:Amount currencyID="EUR">120.00</cbc:Amount>
+    <cac:TaxCategory>
+      <cbc:ID>S</cbc:ID>
+      <cbc:Percent>9.0</cbc:Percent>
+      <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+    </cac:TaxCategory>
+  </cac:AllowanceCharge>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="EUR">217.80</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">2420.00</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">217.80</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>9.0</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">2300.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">2420.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">2637.80</cbc:TaxInclusiveAmount>
+    <cbc:ChargeTotalAmount currencyID="EUR">120.00</cbc:ChargeTotalAmount>
+    <cbc:PayableAmount currencyID="EUR">2637.80</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="H87">5000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">1500.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Recycled corrugated transit cartons (double-wall)</cbc:Name>
+      <cac:OriginCountry><cbc:IdentificationCode>MY</cbc:IdentificationCode></cac:OriginCountry>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="TST">24112700</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+      <cac:ClassifiedTaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>9.0</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:ClassifiedTaxCategory>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>LCSA_NET_MASS_KGM</cbc:Name>
+        <cbc:Value>1250.0</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>SLCA_WORK_HOURS_HUR</cbc:Name>
+        <cbc:Value>38.5</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>SLCA_WAGE_RATIO</cbc:Name>
+        <cbc:Value>1.22</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>LCSA_EVIDENCE</cbc:Name>
+        <cbc:Value>LCSA_NET_MASS=WEIGHBRIDGE_TICKET;SLCA_WORK_HOURS=PAYROLL_SUBLEDGER;SLCA_WAGE_RATIO=ANKER_LIVING_WAGE_BENCHMARK</cbc:Value>
+      </cac:AdditionalItemProperty>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="EUR">0.30</cbc:PriceAmount>
+    </cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="HUR">40.0</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">800.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>On-site packaging line maintenance and QA labour</cbc:Name>
+      <cac:OriginCountry><cbc:IdentificationCode>MY</cbc:IdentificationCode></cac:OriginCountry>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="TST">72101500</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+      <cac:ClassifiedTaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>9.0</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:ClassifiedTaxCategory>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>LCSA_ENERGY_USE_KWH</cbc:Name>
+        <cbc:Value>110.0</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>LCSA_EVIDENCE</cbc:Name>
+        <cbc:Value>LCSA_ENERGY_USE=METERED_KWH</cbc:Value>
+      </cac:AdditionalItemProperty>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="EUR">20.00</cbc:PriceAmount>
+    </cac:Price>
+  </cac:InvoiceLine>
+</Invoice>

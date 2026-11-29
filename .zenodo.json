@@ -1,0 +1,27 @@
+{
+  "upload_type": "software",
+  "title": "ubl-lcsa-pricetrap: Code, schema validation, and EXIOBASE 3.11.2 simulation benchmark for 'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap and a Data-Requirements Standard for Decision-Grade Life Cycle Sustainability Assessment'",
+  "version": "1.1.0",
+  "publication_date": "2026-11-27",
+  "creators": [
+    {
+      "name": "Pardiñas, John Goyena",
+      "affiliation": "Independent Researcher, Daraga, Albay, Philippines",
+      "orcid": "0009-0004-1092-671X"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "industrial ecology",
+    "life cycle sustainability assessment",
+    "social life cycle assessment",
+    "electronic invoicing",
+    "OASIS UBL 2.1",
+    "Peppol BIS Billing 3.0",
+    "UN/ECE Recommendation 20",
+    "Open Contracting Data Standard",
+    "EXIOBASE 3",
+    "SMAA"
+  ],
+  "description": "End-to-end reproducibility code, SymPy symbolic proofs, OpenPeppol BIS Billing 3.0.22 Saxon-HE validation harness, ubl_lcsa_cli.py diagnostic tool, EXIOBASE v3.11.2 9,800-sector SMAA simulation scripts, and publication figure builders for JIE Study 3 ('ubl-lcsa-pricetrap')."
+}
