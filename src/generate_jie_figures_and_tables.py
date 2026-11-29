@@ -231,7 +231,7 @@ def make_fig2() -> None:
         ax2.plot(sub["w_S"], sub["s5_win_prob_5supplier"] * 100.0, linestyle=ls, marker=mk, color=col, lw=2.1, ms=4.5, label=lbl)
 
     ax2.set_xlabel("Weight on Social Impact ($w_S$; environment weight twice the cost weight)")
-    ax2.set_ylabel("Tenders Won by S5, Fair and Clean (%)")
+    ax2.set_ylabel("Tenders Won by S5, Both Improvements (%)")
     ax2.set_ylim(-4, 105)
     ax2.set_xlim(0.03, 0.87)
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
