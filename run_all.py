@@ -33,6 +33,7 @@ CORE_SCRIPTS = [
     "src/run_sensitivity.py",
     "src/run_published_empirical_cases.py",
     "src/run_strengthening_upgrades.py",
+    "src/run_review_robustness.py",
     "src/build_zenodo_dataset_package.py",
     "src/generate_jie_figures_and_tables.py",
 ]

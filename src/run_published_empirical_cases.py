@@ -614,6 +614,26 @@ def main() -> None:
     beta_cocoa = 1.0 - COCOA_SOCIAL_DEFICIT[2] / COCOA_SOCIAL_DEFICIT[0]
     p_star_cocoa_equal = pi_cocoa / ((1.0 / 3.0) * (alpha_cocoa + pi_cocoa) + (1.0 / 3.0) * (beta_cocoa + pi_cocoa))
 
+    # Same Proposition 3 threshold for each hydrogen site against cheapest Germany (equal weights).
+    # beta < 0 (worse fair-salary risk than Germany) can make the threshold exceed 1 or turn negative,
+    # meaning no coverage level makes that site truly preferable at equal weights; reported as None.
+    def p_star_equal(pi: float, alpha: float, beta: float) -> float | None:
+        denom = (1.0 / 3.0) * (alpha + pi) + (1.0 / 3.0) * (beta + pi)
+        val = pi / denom if denom > 0 else float("inf")
+        return round(val, 4) if 0.0 < val <= 1.0 else None
+
+    h2_prop3 = {}
+    for idx, site in ((1, "AT"), (2, "ES")):
+        pi_h = H2_LCOH_EUR_PER_KG[idx] / H2_LCOH_EUR_PER_KG[0] - 1.0
+        alpha_h = 1.0 - h2_e_rel[idx] / h2_e_rel[0]
+        beta_h = 1.0 - h2_fair_salary[idx] / h2_fair_salary[0]
+        h2_prop3[f"{site}_vs_DE"] = {
+            "pi_premium": round(pi_h, 4),
+            "alpha_env_reduction": round(alpha_h, 4),
+            "beta_fair_salary_reduction": round(beta_h, 4),
+            "prop3_p_star_equal_weights": p_star_equal(pi_h, alpha_h, beta_h),
+        }
+
     # Flat CSV table for Supporting Information (Online Resource 1)
     rows = []
     case_specs = [
@@ -662,6 +682,7 @@ def main() -> None:
             "ilcd_14_env_index_vs_DE": {k: round(v, 4) for k, v in zip(["DE", "AT", "ES"], h2_e_rel)},
             "fair_salary_med_rh_per_kg": dict(zip(["DE", "AT", "ES"], h2_fair_salary)),
             "all23_psilca_med_rh_per_kg": dict(zip(["DE", "AT", "ES"], h2_all23_slca)),
+            "prop3_vs_DE": h2_prop3,
             "results_fair_salary": res_h2_main,
             "results_all23_psilca": res_h2_all23,
         },

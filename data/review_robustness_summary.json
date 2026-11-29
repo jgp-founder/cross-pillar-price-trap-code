@@ -1,0 +1,917 @@
+{
+  "correlated_classifier_balanced": [
+    {
+      "error_correlation_rho": 0.0,
+      "classifier_accuracy": 0.5,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 92.23,
+      "s1_chosen_pct": 44.92,
+      "pro_s3_s5_chosen_pct": 28.32
+    },
+    {
+      "error_correlation_rho": 0.0,
+      "classifier_accuracy": 0.6,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 92.23,
+      "s1_chosen_pct": 49.49,
+      "pro_s3_s5_chosen_pct": 26.23
+    },
+    {
+      "error_correlation_rho": 0.0,
+      "classifier_accuracy": 0.7,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 93.14,
+      "s1_chosen_pct": 56.7,
+      "pro_s3_s5_chosen_pct": 21.99
+    },
+    {
+      "error_correlation_rho": 0.0,
+      "classifier_accuracy": 0.8,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 94.77,
+      "s1_chosen_pct": 66.64,
+      "pro_s3_s5_chosen_pct": 17.34
+    },
+    {
+      "error_correlation_rho": 0.0,
+      "classifier_accuracy": 0.9,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 96.97,
+      "s1_chosen_pct": 80.74,
+      "pro_s3_s5_chosen_pct": 9.87
+    },
+    {
+      "error_correlation_rho": 0.0,
+      "classifier_accuracy": 1.0,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.33,
+      "pro_s3_s5_chosen_pct": 0.0
+    },
+    {
+      "error_correlation_rho": 0.5,
+      "classifier_accuracy": 0.5,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 96.0,
+      "s1_chosen_pct": 71.75,
+      "pro_s3_s5_chosen_pct": 14.26
+    },
+    {
+      "error_correlation_rho": 0.5,
+      "classifier_accuracy": 0.6,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 96.27,
+      "s1_chosen_pct": 74.52,
+      "pro_s3_s5_chosen_pct": 12.68
+    },
+    {
+      "error_correlation_rho": 0.5,
+      "classifier_accuracy": 0.7,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 97.0,
+      "s1_chosen_pct": 78.16,
+      "pro_s3_s5_chosen_pct": 10.84
+    },
+    {
+      "error_correlation_rho": 0.5,
+      "classifier_accuracy": 0.8,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 97.38,
+      "s1_chosen_pct": 82.43,
+      "pro_s3_s5_chosen_pct": 8.9
+    },
+    {
+      "error_correlation_rho": 0.5,
+      "classifier_accuracy": 0.9,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 98.58,
+      "s1_chosen_pct": 90.41,
+      "pro_s3_s5_chosen_pct": 4.8
+    },
+    {
+      "error_correlation_rho": 0.5,
+      "classifier_accuracy": 1.0,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.46,
+      "pro_s3_s5_chosen_pct": 0.0
+    },
+    {
+      "error_correlation_rho": 0.9,
+      "classifier_accuracy": 0.5,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 99.09,
+      "s1_chosen_pct": 93.36,
+      "pro_s3_s5_chosen_pct": 2.91
+    },
+    {
+      "error_correlation_rho": 0.9,
+      "classifier_accuracy": 0.6,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 99.13,
+      "s1_chosen_pct": 93.76,
+      "pro_s3_s5_chosen_pct": 2.78
+    },
+    {
+      "error_correlation_rho": 0.9,
+      "classifier_accuracy": 0.7,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 99.39,
+      "s1_chosen_pct": 95.32,
+      "pro_s3_s5_chosen_pct": 2.22
+    },
+    {
+      "error_correlation_rho": 0.9,
+      "classifier_accuracy": 0.8,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 99.54,
+      "s1_chosen_pct": 96.23,
+      "pro_s3_s5_chosen_pct": 1.64
+    },
+    {
+      "error_correlation_rho": 0.9,
+      "classifier_accuracy": 0.9,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 99.68,
+      "s1_chosen_pct": 97.66,
+      "pro_s3_s5_chosen_pct": 0.99
+    },
+    {
+      "error_correlation_rho": 0.9,
+      "classifier_accuracy": 1.0,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.35,
+      "pro_s3_s5_chosen_pct": 0.0
+    },
+    {
+      "error_correlation_rho": 1.0,
+      "classifier_accuracy": 0.5,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.41,
+      "pro_s3_s5_chosen_pct": 0.0
+    },
+    {
+      "error_correlation_rho": 1.0,
+      "classifier_accuracy": 0.6,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.37,
+      "pro_s3_s5_chosen_pct": 0.0
+    },
+    {
+      "error_correlation_rho": 1.0,
+      "classifier_accuracy": 0.7,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.42,
+      "pro_s3_s5_chosen_pct": 0.0
+    },
+    {
+      "error_correlation_rho": 1.0,
+      "classifier_accuracy": 0.8,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.35,
+      "pro_s3_s5_chosen_pct": 0.0
+    },
+    {
+      "error_correlation_rho": 1.0,
+      "classifier_accuracy": 0.9,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.49,
+      "pro_s3_s5_chosen_pct": 0.0
+    },
+    {
+      "error_correlation_rho": 1.0,
+      "classifier_accuracy": 1.0,
+      "stakeholder_regime": "Balanced_ESG",
+      "wrong_choice_wsm_pct": 100.0,
+      "s1_chosen_pct": 99.48,
+      "pro_s3_s5_chosen_pct": 0.0
+    }
+  ],
+  "extended_misreporting_balanced": [
+    {
+      "s1_misreporting_pct": 0,
+      "misreporting_mode": "Mass_Overreport_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.01,
+      "pro_s3_s5_chosen_pct": 99.92,
+      "wrong_choice_wsm_pct": 5.8
+    },
+    {
+      "s1_misreporting_pct": 0,
+      "misreporting_mode": "Collusive_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 99.91,
+      "wrong_choice_wsm_pct": 6.08
+    },
+    {
+      "s1_misreporting_pct": 5,
+      "misreporting_mode": "Mass_Overreport_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.09,
+      "pro_s3_s5_chosen_pct": 99.84,
+      "wrong_choice_wsm_pct": 6.07
+    },
+    {
+      "s1_misreporting_pct": 5,
+      "misreporting_mode": "Collusive_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.46,
+      "pro_s3_s5_chosen_pct": 99.48,
+      "wrong_choice_wsm_pct": 6.18
+    },
+    {
+      "s1_misreporting_pct": 10,
+      "misreporting_mode": "Mass_Overreport_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 0.66,
+      "pro_s3_s5_chosen_pct": 99.3,
+      "wrong_choice_wsm_pct": 6.66
+    },
+    {
+      "s1_misreporting_pct": 10,
+      "misreporting_mode": "Collusive_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 4.68,
+      "pro_s3_s5_chosen_pct": 95.31,
+      "wrong_choice_wsm_pct": 9.95
+    },
+    {
+      "s1_misreporting_pct": 15,
+      "misreporting_mode": "Mass_Overreport_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 2.2,
+      "pro_s3_s5_chosen_pct": 97.77,
+      "wrong_choice_wsm_pct": 8.26
+    },
+    {
+      "s1_misreporting_pct": 15,
+      "misreporting_mode": "Collusive_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 16.54,
+      "pro_s3_s5_chosen_pct": 83.46,
+      "wrong_choice_wsm_pct": 21.04
+    },
+    {
+      "s1_misreporting_pct": 20,
+      "misreporting_mode": "Mass_Overreport_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 5.01,
+      "pro_s3_s5_chosen_pct": 94.97,
+      "wrong_choice_wsm_pct": 10.71
+    },
+    {
+      "s1_misreporting_pct": 20,
+      "misreporting_mode": "Collusive_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 37.96,
+      "pro_s3_s5_chosen_pct": 62.04,
+      "wrong_choice_wsm_pct": 40.8
+    },
+    {
+      "s1_misreporting_pct": 30,
+      "misreporting_mode": "Mass_Overreport_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 11.79,
+      "pro_s3_s5_chosen_pct": 88.21,
+      "wrong_choice_wsm_pct": 16.74
+    },
+    {
+      "s1_misreporting_pct": 30,
+      "misreporting_mode": "Collusive_Unverified",
+      "stakeholder_regime": "Balanced_ESG",
+      "s1_chosen_pct": 93.54,
+      "pro_s3_s5_chosen_pct": 6.46,
+      "wrong_choice_wsm_pct": 93.61
+    }
+  ],
+  "published_cases_reporting_noise": [
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.0,
+      "true_cleaner_fairer_chosen_pct": 87.48,
+      "tier3_cleaner_fairer_chosen_pct_mean": 87.48,
+      "tier3_wrong_choice_wsm_pct_mean": 0.0,
+      "tier3_wrong_choice_wsm_pct_p95": 0.0
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.05,
+      "true_cleaner_fairer_chosen_pct": 87.48,
+      "tier3_cleaner_fairer_chosen_pct_mean": 87.26,
+      "tier3_wrong_choice_wsm_pct_mean": 3.53,
+      "tier3_wrong_choice_wsm_pct_p95": 7.1
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.1,
+      "true_cleaner_fairer_chosen_pct": 87.48,
+      "tier3_cleaner_fairer_chosen_pct_mean": 86.23,
+      "tier3_wrong_choice_wsm_pct_mean": 8.13,
+      "tier3_wrong_choice_wsm_pct_p95": 17.69
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.2,
+      "true_cleaner_fairer_chosen_pct": 87.48,
+      "tier3_cleaner_fairer_chosen_pct_mean": 80.68,
+      "tier3_wrong_choice_wsm_pct_mean": 17.62,
+      "tier3_wrong_choice_wsm_pct_p95": 41.36
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.3,
+      "true_cleaner_fairer_chosen_pct": 87.48,
+      "tier3_cleaner_fairer_chosen_pct_mean": 76.27,
+      "tier3_wrong_choice_wsm_pct_mean": 26.79,
+      "tier3_wrong_choice_wsm_pct_p95": 63.9
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.0,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 100.0,
+      "tier3_wrong_choice_wsm_pct_mean": 0.0,
+      "tier3_wrong_choice_wsm_pct_p95": 0.0
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.05,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 99.65,
+      "tier3_wrong_choice_wsm_pct_mean": 2.69,
+      "tier3_wrong_choice_wsm_pct_p95": 8.67
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.1,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 95.81,
+      "tier3_wrong_choice_wsm_pct_mean": 8.97,
+      "tier3_wrong_choice_wsm_pct_p95": 39.99
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.2,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 87.36,
+      "tier3_wrong_choice_wsm_pct_mean": 22.16,
+      "tier3_wrong_choice_wsm_pct_p95": 76.14
+    },
+    {
+      "case": "European hydrogen (Wulf et al., 2022)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.3,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 84.45,
+      "tier3_wrong_choice_wsm_pct_mean": 30.81,
+      "tier3_wrong_choice_wsm_pct_p95": 97.61
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.0,
+      "true_cleaner_fairer_chosen_pct": 82.46,
+      "tier3_cleaner_fairer_chosen_pct_mean": 82.46,
+      "tier3_wrong_choice_wsm_pct_mean": 0.0,
+      "tier3_wrong_choice_wsm_pct_p95": 0.0
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.05,
+      "true_cleaner_fairer_chosen_pct": 82.46,
+      "tier3_cleaner_fairer_chosen_pct_mean": 82.42,
+      "tier3_wrong_choice_wsm_pct_mean": 0.83,
+      "tier3_wrong_choice_wsm_pct_p95": 1.75
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.1,
+      "true_cleaner_fairer_chosen_pct": 82.46,
+      "tier3_cleaner_fairer_chosen_pct_mean": 82.14,
+      "tier3_wrong_choice_wsm_pct_mean": 1.8,
+      "tier3_wrong_choice_wsm_pct_p95": 3.85
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.2,
+      "true_cleaner_fairer_chosen_pct": 82.46,
+      "tier3_cleaner_fairer_chosen_pct_mean": 80.38,
+      "tier3_wrong_choice_wsm_pct_mean": 4.71,
+      "tier3_wrong_choice_wsm_pct_p95": 14.46
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Global_Simplex",
+      "reporting_error_sigma": 0.3,
+      "true_cleaner_fairer_chosen_pct": 82.46,
+      "tier3_cleaner_fairer_chosen_pct_mean": 76.73,
+      "tier3_wrong_choice_wsm_pct_mean": 10.29,
+      "tier3_wrong_choice_wsm_pct_p95": 39.39
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.0,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 100.0,
+      "tier3_wrong_choice_wsm_pct_mean": 0.0,
+      "tier3_wrong_choice_wsm_pct_p95": 0.0
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.05,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 99.9,
+      "tier3_wrong_choice_wsm_pct_mean": 0.1,
+      "tier3_wrong_choice_wsm_pct_p95": 0.58
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.1,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 99.56,
+      "tier3_wrong_choice_wsm_pct_mean": 0.44,
+      "tier3_wrong_choice_wsm_pct_p95": 2.27
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.2,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 97.15,
+      "tier3_wrong_choice_wsm_pct_mean": 2.86,
+      "tier3_wrong_choice_wsm_pct_p95": 13.2
+    },
+    {
+      "case": "Indonesian cocoa (Rahmah et al., 2024)",
+      "stakeholder_regime": "Balanced_ESG",
+      "reporting_error_sigma": 0.3,
+      "true_cleaner_fairer_chosen_pct": 100.0,
+      "tier3_cleaner_fairer_chosen_pct_mean": 93.47,
+      "tier3_wrong_choice_wsm_pct_mean": 6.92,
+      "tier3_wrong_choice_wsm_pct_p95": 48.05
+    }
+  ],
+  "social_indicator_alternatives": [
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Truth",
+      "s1_chosen_pct": 8.1,
+      "pro_s3_s5_chosen_pct": 90.07,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 48.07,
+      "pro_s3_s5_chosen_pct": 26.0,
+      "wrong_choice_wsm_pct": 86.64
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 79.38,
+      "pro_s3_s5_chosen_pct": 10.31,
+      "wrong_choice_wsm_pct": 89.12
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 99.99,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 91.9
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 79.61,
+      "pro_s3_s5_chosen_pct": 16.65,
+      "wrong_choice_wsm_pct": 84.81
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 8.99,
+      "pro_s3_s5_chosen_pct": 88.67,
+      "wrong_choice_wsm_pct": 10.97
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Truth",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 99.97,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 45.42,
+      "pro_s3_s5_chosen_pct": 27.45,
+      "wrong_choice_wsm_pct": 92.83
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 77.74,
+      "pro_s3_s5_chosen_pct": 11.06,
+      "wrong_choice_wsm_pct": 96.69
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 100.0,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 100.0
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 81.75,
+      "pro_s3_s5_chosen_pct": 11.86,
+      "wrong_choice_wsm_pct": 98.19
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 99.92,
+      "wrong_choice_wsm_pct": 6.34
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Truth",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 100.0,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 46.79,
+      "pro_s3_s5_chosen_pct": 25.91,
+      "wrong_choice_wsm_pct": 92.57
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 78.51,
+      "pro_s3_s5_chosen_pct": 10.78,
+      "wrong_choice_wsm_pct": 96.44
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 100.0,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 100.0
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 73.48,
+      "pro_s3_s5_chosen_pct": 22.69,
+      "wrong_choice_wsm_pct": 89.3
+    },
+    {
+      "social_indicator": "Hours_at_risk_of_low_pay",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 100.0,
+      "wrong_choice_wsm_pct": 10.49
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Truth",
+      "s1_chosen_pct": 8.12,
+      "pro_s3_s5_chosen_pct": 90.03,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 48.16,
+      "pro_s3_s5_chosen_pct": 25.97,
+      "wrong_choice_wsm_pct": 86.5
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 79.46,
+      "pro_s3_s5_chosen_pct": 10.29,
+      "wrong_choice_wsm_pct": 89.07
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 99.98,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 91.88
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 79.54,
+      "pro_s3_s5_chosen_pct": 16.7,
+      "wrong_choice_wsm_pct": 84.73
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 9.02,
+      "pro_s3_s5_chosen_pct": 88.65,
+      "wrong_choice_wsm_pct": 11.02
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Truth",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 99.97,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 45.52,
+      "pro_s3_s5_chosen_pct": 27.34,
+      "wrong_choice_wsm_pct": 92.84
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 77.81,
+      "pro_s3_s5_chosen_pct": 11.04,
+      "wrong_choice_wsm_pct": 96.69
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 100.0,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 100.0
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 81.7,
+      "pro_s3_s5_chosen_pct": 11.82,
+      "wrong_choice_wsm_pct": 98.18
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 99.91,
+      "wrong_choice_wsm_pct": 6.37
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Truth",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 100.0,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 46.81,
+      "pro_s3_s5_chosen_pct": 25.93,
+      "wrong_choice_wsm_pct": 92.59
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 78.54,
+      "pro_s3_s5_chosen_pct": 10.76,
+      "wrong_choice_wsm_pct": 96.45
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 99.98,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 100.0
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 73.29,
+      "pro_s3_s5_chosen_pct": 22.77,
+      "wrong_choice_wsm_pct": 89.34
+    },
+    {
+      "social_indicator": "Total_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 100.0,
+      "wrong_choice_wsm_pct": 10.49
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Truth",
+      "s1_chosen_pct": 8.24,
+      "pro_s3_s5_chosen_pct": 89.83,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 48.01,
+      "pro_s3_s5_chosen_pct": 26.02,
+      "wrong_choice_wsm_pct": 86.32
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 79.35,
+      "pro_s3_s5_chosen_pct": 10.29,
+      "wrong_choice_wsm_pct": 89.01
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 99.82,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 91.76
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 78.76,
+      "pro_s3_s5_chosen_pct": 16.8,
+      "wrong_choice_wsm_pct": 84.28
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Global_Simplex",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 9.06,
+      "pro_s3_s5_chosen_pct": 88.49,
+      "wrong_choice_wsm_pct": 10.65
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Truth",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 99.94,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 45.48,
+      "pro_s3_s5_chosen_pct": 27.41,
+      "wrong_choice_wsm_pct": 92.73
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 77.76,
+      "pro_s3_s5_chosen_pct": 11.05,
+      "wrong_choice_wsm_pct": 96.74
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 99.96,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 100.0
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 80.79,
+      "pro_s3_s5_chosen_pct": 12.05,
+      "wrong_choice_wsm_pct": 97.87
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Balanced_ESG",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 99.85,
+      "wrong_choice_wsm_pct": 6.79
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Truth",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 100.0,
+      "wrong_choice_wsm_pct": 0.0
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier0_GL_Gross",
+      "s1_chosen_pct": 46.64,
+      "pro_s3_s5_chosen_pct": 26.1,
+      "wrong_choice_wsm_pct": 92.4
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier05_AI_GL",
+      "s1_chosen_pct": 78.48,
+      "pro_s3_s5_chosen_pct": 10.8,
+      "wrong_choice_wsm_pct": 96.41
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier1_UBL_Monetary",
+      "s1_chosen_pct": 99.79,
+      "pro_s3_s5_chosen_pct": 0.0,
+      "wrong_choice_wsm_pct": 100.0
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier2_UBL_Quantity",
+      "s1_chosen_pct": 72.72,
+      "pro_s3_s5_chosen_pct": 22.33,
+      "wrong_choice_wsm_pct": 88.58
+    },
+    {
+      "social_indicator": "Low_skilled_working_hours",
+      "stakeholder_regime": "Worker_MSME_Advocate",
+      "tier": "Tier3_UBL_ItemProp",
+      "s1_chosen_pct": 0.0,
+      "pro_s3_s5_chosen_pct": 100.0,
+      "wrong_choice_wsm_pct": 9.72
+    }
+  ],
+  "social_indicator_rank_correlation": {
+    "n_active_sectors": 7367,
+    "spearman_vs_main_indicator": {
+      "Total_working_hours": 0.9968,
+      "Low_skilled_working_hours": 0.9326
+    }
+  }
+}

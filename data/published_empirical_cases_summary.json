@@ -100,6 +100,20 @@
       "AT": 144.22,
       "ES": 159.67
     },
+    "prop3_vs_DE": {
+      "AT_vs_DE": {
+        "pi_premium": 0.1593,
+        "alpha_env_reduction": 0.4111,
+        "beta_fair_salary_reduction": -0.4158,
+        "prop3_p_star_equal_weights": null
+      },
+      "ES_vs_DE": {
+        "pi_premium": 0.1841,
+        "alpha_env_reduction": 0.0186,
+        "beta_fair_salary_reduction": 0.5788,
+        "prop3_p_star_equal_weights": 0.5719
+      }
+    },
     "results_fair_salary": {
       "normalized_pillars": {
         "Germany (3.64 EUR/kg)": {

@@ -69,8 +69,8 @@ def make_fig1() -> None:
     exio = pd.read_csv(DATA_DIR / "exiobase_2024_9800_sectors_lcsa.csv")
     active = exio[(exio["gross_output_meur"] > 1.0) & (exio["ghg_kgco2e_per_eur"] > 1e-5) & (exio["work_hours_total_per_eur"] > 1e-5)].copy()
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.5), gridspec_kw={"width_ratios": [1.05, 1.15]})
-    fig.subplots_adjust(wspace=0.30)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(5.8, 8.9), gridspec_kw={"height_ratios": [1.0, 1.1]})  # JIE: <=174 mm wide incl. labels
+    fig.subplots_adjust(hspace=0.30)
 
     # Panel A: Horizontal bar breakdown of 2,162 UN/ECE Rec 20 + 21 unit codes
     categories = [
@@ -174,7 +174,7 @@ def make_fig1() -> None:
     ax2.set_xlabel("Greenhouse Gas Emissions per Euro (kg CO$_2$e / EUR, EXIOBASE 2024)")
     ax2.set_ylabel("Working Hours per Euro (hours / EUR)")
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
-    ax2.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+    ax2.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
     ax2.grid(True, which="major", ls=":", alpha=0.4)
 
     save_fig(fig, "fig1_rec20_audit_and_exiobase_space")
@@ -184,8 +184,8 @@ def make_fig2() -> None:
     ai_df = pd.read_csv(DATA_DIR / "sim_tier05_ai_accuracy_sweep.csv")
     bf_df = pd.read_csv(DATA_DIR / "sim_tier2_social_backfire_curve.csv")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.4))
-    fig.subplots_adjust(wspace=0.32)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 8.4))  # JIE: <=174 mm wide
+    fig.subplots_adjust(hspace=0.32)
 
     # Panel A: Tier 0.5 AI Accuracy Sweep (mean across 4 archetypes)
     ai_agg = ai_df.groupby("classifier_accuracy", as_index=False).mean(numeric_only=True)
@@ -206,7 +206,7 @@ def make_fig2() -> None:
     ax1_r.set_ylim(0.0, 0.90)
 
     lines = l1 + l2 + l3
-    ax1.legend(lines, [ln.get_label() for ln in lines], loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.7)
+    ax1.legend(lines, [ln.get_label() for ln in lines], loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0)
     ax1.set_title("a", loc="left", pad=6, fontsize=11.0, fontweight="bold")
     ax1.grid(True, ls=":", alpha=0.4)
     ax1.annotate(
@@ -235,7 +235,7 @@ def make_fig2() -> None:
     ax2.set_ylim(-4, 105)
     ax2.set_xlim(0.03, 0.87)
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
-    ax2.legend(loc="center left", bbox_to_anchor=(0.02, 0.56), frameon=True, facecolor="white", framealpha=0.92, fontsize=7.5)
+    ax2.legend(loc="center left", bbox_to_anchor=(0.19, 0.63), frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
     ax2.grid(True, ls=":", alpha=0.4)
     ax2.annotate(
         "Social-Weighting Backfire:\nmore social weight drives\nS5\'s Tier 2 wins to 0%",
@@ -306,8 +306,8 @@ def make_fig3() -> None:
         ("Tier3_UBL_ItemProp", "d"),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(10.2, 8.8))
-    fig.subplots_adjust(hspace=0.20, wspace=0.14, bottom=0.11)
+    fig, axes = plt.subplots(2, 2, figsize=(6.7, 7.9))  # JIE: <=174 mm wide
+    fig.subplots_adjust(hspace=0.16, wspace=0.10, bottom=0.17)
 
     h = np.sqrt(3.0) / 2.0
     for ax, (t_key, panel_letter) in zip(axes.flat, panels):
@@ -361,9 +361,9 @@ def make_fig3() -> None:
                     zorder=6,
                 )
 
-        ax.text(0.5, h + 0.035, "Environment only ($w_E = 1$)", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
-        ax.text(-0.02, -0.035, "Cost only ($w_C = 1$)", ha="left", va="top", fontsize=8.8, fontweight="bold")
-        ax.text(1.02, -0.035, "Social only ($w_S = 1$)", ha="right", va="top", fontsize=8.8, fontweight="bold")
+        ax.text(0.5, h + 0.035, "Environment ($w_E = 1$)", ha="center", va="bottom", fontsize=8.8, fontweight="bold")
+        ax.text(-0.04, -0.035, "Cost ($w_C = 1$)", ha="left", va="top", fontsize=8.8, fontweight="bold")
+        ax.text(1.04, -0.035, "Social ($w_S = 1$)", ha="right", va="top", fontsize=8.8, fontweight="bold")
 
         # Annotate pro-sustainability share on panel
         pro_share = 100.0 * float(np.mean(np.isin(dom_winner, [2, 3, 4])))
@@ -372,7 +372,7 @@ def make_fig3() -> None:
             -0.06,
             0.73,
             f"Improved suppliers (S3–S5): {pro_share:.1f}%\nS1 (low-cost, low-standard): {sweat_share:.1f}%",
-            fontsize=7.8,
+            fontsize=8.0,
             bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor="#CCCCCC", alpha=0.94),
         )
 
@@ -389,7 +389,7 @@ def make_fig3() -> None:
         Patch(facecolor=PALETTE["amber"], hatch="xxx", edgecolor="#222222", label="S4: Fair wages (46% less social risk, 14% dearer)"),
         Patch(facecolor=PALETTE["teal"], edgecolor="#222222", label="S5: Fair and clean small firm (34% and 44% lower, 18% dearer)"),
     ]
-    fig.legend(handles=legend_handles, loc="lower center", ncol=2, frameon=True, facecolor="white", fontsize=8.4, bbox_to_anchor=(0.5, 0.01))
+    fig.legend(handles=legend_handles, loc="lower center", ncol=1, frameon=True, facecolor="white", fontsize=8.0, bbox_to_anchor=(0.5, 0.0))
 
     save_fig(fig, "fig3_ternary_smaa_simplex")
 
@@ -398,8 +398,8 @@ def make_fig4() -> None:
     grid_df = pd.read_csv(DATA_DIR / "sim_completeness_grid_pQpL.csv")
     reg_df = pd.read_csv(DATA_DIR / "sim_cross_regional_robustness.csv")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.5), gridspec_kw={"width_ratios": [1.05, 1.10]})
-    fig.subplots_adjust(wspace=0.30)
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 8.9))  # JIE: <=174 mm wide
+    fig.subplots_adjust(hspace=0.30)
 
     # Panel A: 2D Completeness Heatmap (p_Q vs p_L)
     piv = grid_df.pivot(index="p_L", columns="p_Q", values="ranking_credibility_match_rate")
@@ -417,7 +417,7 @@ def make_fig4() -> None:
         ("A1 Agri-food\n(Tier 2: kg)", 82, 0, (-12, 34), "o"),
         ("A2 Packaging\n(Tier 2: count trap)", 18, 0, (-2, 43), "s"),
         ("A3 Freight\n(Tier 2: lump sum)", 22, 8, (14, 21), "^"),
-        ("A4 Services\n(Tier 2: billed by hour)", 10, 78, (10, -13), "D"),
+        ("A4 Services\n(Tier 2: billed by hour)", 10, 78, (12, -5), "D"),
     ]
     for lbl, px, py, (ox, oy), mk in pts_t2:
         ax1.scatter([px], [py], s=70, marker=mk, color=PALETTE["vermilion"], edgecolor="white", linewidth=1.1, zorder=6)
@@ -425,7 +425,7 @@ def make_fig4() -> None:
             lbl,
             xy=(px, py),
             xytext=(px + ox, py + oy),
-            fontsize=7.6,
+            fontsize=8.0,
             fontweight="bold",
             color="#7F1D1D",
             bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#D55E00", alpha=0.9),
@@ -447,7 +447,7 @@ def make_fig4() -> None:
             f"Observed EU eForms, spend-weighted\n(DE 2026: {de_pq:.1f}%, {de_pl:.1f}%)",
             xy=(de_pq, de_pl),
             xytext=(34, 6),
-            fontsize=7.2,
+            fontsize=8.0,
             fontweight="bold",
             color="#1B365D",
             bbox=dict(boxstyle="round,pad=0.2", facecolor="#F0F4F8", edgecolor="#1B365D", alpha=0.94),
@@ -459,7 +459,7 @@ def make_fig4() -> None:
             f"Observed OCDS, spend-weighted\nTH: {th_pq:.2f}%, {th_pl:.2f}%\nUS: 0%, 0%",
             xy=(max(th_pq, 0.35), max(th_pl, 0.35)),
             xytext=(1.5, 52.5),
-            fontsize=7.1,
+            fontsize=8.0,
             fontweight="bold",
             color="#1B365D",
             bbox=dict(boxstyle="round,pad=0.2", facecolor="#F0F4F8", edgecolor="#1B365D", alpha=0.94),
@@ -503,7 +503,7 @@ def make_fig4() -> None:
     ax2.set_ylabel("Wrong Supplier Choices (%)")
     ax2.set_ylim(0, 114)
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
-    ax2.legend(loc="upper right", ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=7.6)
+    ax2.legend(loc="upper right", ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
     ax2.grid(True, axis="y", ls=":", alpha=0.4)
 
     save_fig(fig, "fig4_completeness_surface_and_regions")
