@@ -7,6 +7,8 @@ independent seed-locked (SEED + 11) robustness checks for:
 Outputs:
   - data/sim_sensitivity_s5_premium.csv         (WA, mean across 4 archetypes, Global Simplex weights)
   - data/sim_sensitivity_tier2_and_profiles.csv (Tier 2 HUR capture & S1-S5 profile perturbation)
+  - data/sim_multi_indicator_k5.csv             (five-indicator check)
+  - data/sim_independent_premium.csv            (price premiums drawn independently of performance, SEED + 23)
 """
 from __future__ import annotations
 
@@ -23,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sim_sensitivity_s5_premium.csv"
 OUT_EXT = ROOT / "data" / "sim_sensitivity_tier2_and_profiles.csv"
 OUT_K5 = ROOT / "data" / "sim_multi_indicator_k5.csv"
+OUT_INDEP = ROOT / "data" / "sim_independent_premium.csv"
 
 BASE = list(sim.SUPPLIERS)
 BASE_HUR_CAPTURE = sim.TIER2_HUR_BETA_CAPTURE
@@ -179,6 +182,55 @@ def main() -> None:
     df_k5 = run_multi_indicator_k5_check(exio)
     print("\n=== MULTI-INDICATOR K=5 (GHG + BLUE WATER + ENERGY + LCC + S-LCA) CHECK (SEED + 19) ===")
     print(df_k5.to_string(index=False))
+
+    df_indep = run_independent_premium(exio)
+    print("\n=== PRICE PREMIUMS INDEPENDENT OF PERFORMANCE (SEED + 23) ===")
+    print(df_indep.to_string(index=False))
+
+
+# Premium ranges for the independent-price run: the span of the five profiles, and a wider one
+INDEP_PREMIUM_RANGES = {"profile_range": (-0.12, 0.18), "wide_range": (-0.20, 0.35)}
+
+
+def run_independent_premium(exio: pd.DataFrame) -> pd.DataFrame:
+    """Break the link between price and performance: every supplier's premium (including the
+    conventional one) is drawn uniformly and independently of its emission and social reductions,
+    separately for each tender. Weighted-sum ranking, mean across the four product groups."""
+    rng = np.random.default_rng(sim.SEED + 23)
+    n = 5000
+    J = len(sim.SUPPLIERS)
+    acc: dict[tuple[str, str, str], dict[str, list[float]]] = {}
+    for range_name, (lo, hi) in INDEP_PREMIUM_RANGES.items():
+        for arch in sim.ARCHETYPES:
+            premiums = rng.uniform(lo, hi, size=(n, J))
+            s = sim.simulate_archetype(rng, exio, "WA", arch, n_trials=n, pi_override=premiums)
+            for regime in ("Global_Simplex", "Balanced_ESG", "Worker_MSME_Advocate"):
+                w = sim.sample_stakeholder_weights(rng, n, regime)
+                E, C, S = s["Truth"]
+                u = w[:, [0]] * E / E[:, [1]] + w[:, [1]] * C / C[:, [1]] + w[:, [2]] * S / S[:, [1]]
+                best = u.min(axis=1)
+                win_tr = sim.evaluate_smaa_winners(E, C, S, w)
+                win_tr_top = sim.evaluate_smaa_winners(E, C, S, w, method="topsis")
+                for tier, mats in s.items():
+                    win = sim.evaluate_smaa_winners(*mats, w)
+                    win_top = sim.evaluate_smaa_winners(*mats, w, method="topsis")
+                    d = acc.setdefault((range_name, regime, tier), {k: [] for k in (
+                        "wrong_wsm", "wrong_topsis", "mean_regret_wsm", "random_choice_regret",
+                        "cheapest_is_truly_best")})
+                    d["wrong_wsm"].append(float(np.mean(win != win_tr)))
+                    d["wrong_topsis"].append(float(np.mean(win_top != win_tr_top)))
+                    d["mean_regret_wsm"].append(float(np.mean(u[np.arange(n), win] - best)))
+                    d["random_choice_regret"].append(float(np.mean(u.mean(axis=1) - best)))
+                    d["cheapest_is_truly_best"].append(float(np.mean(s["Truth"][1].argmin(axis=1) == win_tr)))
+    df = pd.DataFrame([
+        {"premium_range": r, "weight_regime": g, "tier": t,
+         **{k: round(float(np.mean(v)), 5) for k, v in d.items()},
+         "random_choice_wrong": round(1.0 - 1.0 / J, 4)}
+        for (r, g, t), d in acc.items()
+    ])
+    assert (df.loc[df["tier"] == "Truth", "wrong_wsm"] == 0).all()
+    df.to_csv(OUT_INDEP, index=False)
+    return df
 
 
 def _sector_k5_params(exio: pd.DataFrame, region: str, sector_name: str, is_freight: bool = False) -> dict[str, float]:

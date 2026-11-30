@@ -1,6 +1,6 @@
 """Generate publication-grade, JIE-accessible figures (vector PDF + 600-DPI PNG).
 
-Visuals produced (4 Figures + 3 Tables in manuscript = 7 total visuals, within JIE <= 8 limit):
+Visuals produced (4 Figures + 4 Tables in manuscript = 8 total visuals, the JIE limit):
   - figures/fig1_rec20_audit_and_exiobase_space.{pdf,png}
   - figures/fig2_ai_paradox_and_social_backfire.{pdf,png}
   - figures/fig3_ternary_smaa_simplex.{pdf,png}
@@ -14,6 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, Polygon
+from matplotlib.transforms import Bbox
 import numpy as np
 import pandas as pd
 
@@ -56,10 +57,18 @@ plt.rcParams.update(
 )
 
 
+JIE_WIDTH_IN = 174.0 / 25.4  # journal two-column figure width
+
+
 def save_fig(fig: plt.Figure, stem: str) -> None:
+    """Save at exactly 174 mm wide: crop tightly, then centre the content on the journal width."""
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight")
-    fig.savefig(FIG_DIR / f"{stem}.png", dpi=600, bbox_inches="tight")
+    fig.canvas.draw()
+    tight = fig.get_tightbbox(fig.canvas.get_renderer()).padded(0.04)
+    assert tight.width <= JIE_WIDTH_IN, f"{stem}: content is {tight.width * 25.4:.1f} mm wide"
+    page = Bbox.from_bounds(tight.x0 - (JIE_WIDTH_IN - tight.width) / 2.0, tight.y0, JIE_WIDTH_IN, tight.height)
+    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches=page)
+    fig.savefig(FIG_DIR / f"{stem}.png", dpi=600, bbox_inches=page)
     plt.close(fig)
     print(f"Saved {stem}.pdf & {stem}.png")
 
@@ -410,11 +419,11 @@ def make_fig4() -> None:
     cs = ax1.contour(X, Y, Z, levels=[50, 80, 90], colors=["#555555", "#1B365D", "#D55E00"], linewidths=[1.0, 1.4, 2.0], linestyles=["--", "-.", "-"])
     ax1.clabel(cs, fmt="%d%%", fontsize=8.0)
     cbar = fig.colorbar(cf, ax=ax1, pad=0.02)
-    cbar.set_label("Rankings Matching True Data (%)")
+    cbar.set_label("Draws with True First Choice (%)")
 
     # Overlay the packaging Tier 2 position (the surface is computed for packaging) and the Tier 3 target
     pts_t2 = [
-        ("A2 Packaging\n(Tier 2: count trap)", 18, 0, (-2, 43), "s"),
+        ("A2 Packaging\n(Tier 2: count trap)", 18, 0, (6, 22), "s"),
     ]
     for lbl, px, py, (ox, oy), mk in pts_t2:
         ax1.scatter([px], [py], s=70, marker=mk, color=PALETTE["vermilion"], edgecolor="white", linewidth=1.1, zorder=6)
@@ -494,7 +503,7 @@ def make_fig4() -> None:
             for b in bars:
                 b.set_hatch(ht)
 
-    ax2.axhline(10.0, color=PALETTE["navy"], ls="--", lw=0.9, alpha=0.7)
+
     ax2.set_xticks(x_idx)
     ax2.set_xticklabels(region_labels, fontsize=8.2)
     ax2.set_ylabel("Wrong Supplier Choices (%)")

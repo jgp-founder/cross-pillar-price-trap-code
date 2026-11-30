@@ -226,6 +226,7 @@ def simulate_archetype(
     tier05_acc: float = 0.88,
     pQ_override: float | None = None,
     pL_override: float | None = None,
+    pi_override: np.ndarray | None = None,
 ) -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]]:
     """Simulate (E, C, S) matrices of shape (n_trials, 5) for Ground Truth and Tiers 0, 0.5, 1, 2, 3."""
     cfg = ARCHETYPES[arch_key]
@@ -239,7 +240,8 @@ def simulate_archetype(
 
     alpha = np.array([s[2] for s in SUPPLIERS])[None, :]  # (1, J)
     beta = np.array([s[3] for s in SUPPLIERS])[None, :]
-    pi = np.array([s[4] for s in SUPPLIERS])[None, :]
+    # pi_override, shape (n_trials, J): per-tender price premiums that replace the profile premiums
+    pi = np.array([s[4] for s in SUPPLIERS])[None, :] if pi_override is None else pi_override
 
     # Small realistic supplier-level idiosyncratic variation (+/- 4% physical/price jitter)
     jitter_e = rng.lognormal(0.0, 0.035, size=(n_trials, J))
@@ -353,6 +355,14 @@ def main() -> None:
             win_truth = evaluate_smaa_winners(*sim["Truth"], w, method="ratio_wsm")
             win_truth_topsis = evaluate_smaa_winners(*sim["Truth"], w, method="topsis")
 
+            # True weighted score of every supplier (lower is better), for regret and the random-choice baseline
+            E_u, C_u, S_u = sim["Truth"]
+            u_true = (
+                w[:, [0]] * E_u / E_u[:, [1]] + w[:, [1]] * C_u / C_u[:, [1]] + w[:, [2]] * S_u / S_u[:, [1]]
+            )
+            u_best = u_true.min(axis=1)
+            random_regret = float(np.mean(u_true.mean(axis=1) - u_best))
+
             for tier_name, (E_m, C_m, S_m) in sim.items():
                 win = evaluate_smaa_winners(E_m, C_m, S_m, w, method="ratio_wsm")
                 win_topsis = evaluate_smaa_winners(E_m, C_m, S_m, w, method="topsis")
@@ -362,6 +372,10 @@ def main() -> None:
                 ethical_combined_b1 = b1["S3"] + b1["S4"] + b1["S5"]
                 inversion_rate = float(np.mean(win != win_truth))
                 inversion_rate_topsis = float(np.mean(win_topsis != win_truth_topsis))
+                # Regret: true score of the chosen supplier minus the true best score (baseline S2 = 1 per pillar)
+                regret = u_true[np.arange(len(win)), win] - u_best
+                wrong = win != win_truth
+                wrong_improved = float(np.mean(np.isin(win[wrong], [2, 3, 4]))) if wrong.any() else float("nan")
 
                 # Mean absolute log accuracy ratio |ln(X_hat / X_true)| for S5 (Integrated Sustainable MSME)
                 E_tr, C_tr, S_tr = sim["Truth"]
@@ -386,6 +400,9 @@ def main() -> None:
                         "s5_malar_E": round(malar_E, 4),
                         "s5_malar_C": round(malar_C, 4),
                         "s5_malar_S": round(malar_S, 4),
+                        "mean_regret_wsm": round(float(regret.mean()), 5),
+                        "random_choice_regret": round(random_regret, 5),
+                        "wrong_choices_among_improved_share": round(wrong_improved, 4),
                     }
                 )
 
@@ -531,6 +548,9 @@ def main() -> None:
                     "s5_malar_E",
                     "s5_malar_C",
                     "s5_malar_S",
+                    "mean_regret_wsm",
+                    "random_choice_regret",
+                    "wrong_choices_among_improved_share",
                 ]
             ]
             .mean()
@@ -545,7 +565,16 @@ def main() -> None:
             .to_dict(orient="index")
         ),
     }
-    (DATA_DIR / "sim_headline_metrics.json").write_text(json.dumps(headline, indent=2), encoding="utf-8")
+    # Undefined shares (no wrong choices under true data) become null, so the file is strict JSON
+    for block in headline.values():
+        if isinstance(block, dict):
+            for metrics in block.values():
+                for key, val in metrics.items():
+                    if val != val:
+                        metrics[key] = None
+    (DATA_DIR / "sim_headline_metrics.json").write_text(
+        json.dumps(headline, indent=2, allow_nan=False), encoding="utf-8"
+    )
     print("\n=== HEADLINE SUMMARY ===")
     print(json.dumps(headline, indent=2))
 

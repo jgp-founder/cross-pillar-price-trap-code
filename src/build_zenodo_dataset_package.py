@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DP = ROOT / "datapackage.json"
 DIST_DIR = ROOT / "dist"
 OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.2.0.zip"
-OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.3.0.zip"
+OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.4.0.zip"
 ZENODO_META = ROOT / ".zenodo.dataset.json"
 ZENODO_SW_META = ROOT / ".zenodo.json"
 
@@ -309,7 +309,7 @@ def main() -> None:
             digest = hashlib.sha256(zf.read(res["path"])).hexdigest()
             assert f"sha256:{digest}" == res["hash"], f"Hash mismatch in ZIP for {res['path']}"
 
-    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.3.0.zip`) from tracked git files
+    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.4.0.zip`) from tracked git files
     sw_meta = {
         "upload_type": "software",
         "title": (
@@ -317,7 +317,7 @@ def main() -> None:
             "'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based "
             "Life Cycle Sustainability Assessment'"
         ),
-        "version": "1.3.0",
+        "version": "1.4.0",
         "publication_date": "2026-11-30",
         "creators": zenodo_meta["creators"],
         "license": "MIT",
@@ -334,7 +334,18 @@ def main() -> None:
     # reproduce the results: code, inputs, schemas, reference outputs, licence, and run/citation instructions.
     # Anything else (manuscript drafts, submission/governance files, exploratory scripts, regenerated dataset-record
     # metadata) fails this allowlist and stops the build.
-    git_files = subprocess.check_output(["git", "ls-files"], cwd=ROOT, text=True).splitlines()
+    # A copy unpacked from the Zenodo archive has no git metadata; the software archive is a maintainer step, so skip it.
+    try:
+        git_files = subprocess.check_output(
+            ["git", "ls-files"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
+        ).splitlines()
+    except (OSError, subprocess.CalledProcessError):
+        print(
+            f"Frictionless datapackage.json ({len(resources)} resources) & dataset ZIP verified:\n"
+            f"  Dataset ZIP : {OUT_ZIP.name} ({OUT_ZIP.stat().st_size:,} bytes)\n"
+            "  Software ZIP: skipped (not a git checkout)"
+        )
+        return
     sw_paths = sorted(set(git_files) | {".zenodo.json"})
     allowed_root_files = {
         "run_all.py", "requirements.txt", "README.md", "LICENSE", "CITATION.cff",

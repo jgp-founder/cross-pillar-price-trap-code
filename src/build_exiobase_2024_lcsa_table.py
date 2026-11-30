@@ -165,7 +165,7 @@ def main() -> None:
     out_reset = out.reset_index()
 
     # Compute regional median average hourly compensation (weighted by hours) to construct an ILO-style
-    # Fair-Wage Risk Index (low-pay risk hours = low-skilled hours weighted by max(0, 1 - w_low / (0.67 * w_reg_mean)) or direct vulnerable hours)
+    # Fair-Wage Risk Index (low-pay risk hours = low-skilled hours weighted by min(max(1.5 - 0.5 * w_low / (0.67 * w_reg_mean), 0.25), 1.5))
     reg_stats = []
     for reg, grp in out_reset[out_reset["gross_output_meur"] > 1.0].groupby("region"):
         tot_meur = grp["gross_output_meur"].sum()
@@ -177,9 +177,9 @@ def main() -> None:
 
     out_reset["regional_mean_hourly_comp_eur"] = out_reset["region"].map(reg_df["regional_mean_hourly_comp_eur"])
     # OECD/ILO low-pay threshold = 2/3 of regional mean/median hourly compensation; social risk-weighted hours combine
-    # total labor exposure and low-wage vulnerability intensity (capped smoothly in [0.1, 2.0] * hours)
+    # total labor exposure and low-wage vulnerability intensity (the weight is at most 1.5 because r >= 0)
     wage_ratio = out_reset["hourly_comp_low_skill_eur"] / (0.67 * out_reset["regional_mean_hourly_comp_eur"])
-    vuln_weight = np.clip(1.5 - 0.5 * wage_ratio.fillna(1.0), 0.25, 2.0)
+    vuln_weight = np.clip(1.5 - 0.5 * wage_ratio.fillna(1.0), 0.25, 1.5)
     out_reset["slca_risk_hours_per_eur"] = (
         out_reset["work_hours_low_skill_per_eur"].fillna(0.0) * vuln_weight
         + 0.25 * (out_reset["work_hours_total_per_eur"].fillna(0.0) - out_reset["work_hours_low_skill_per_eur"].fillna(0.0))

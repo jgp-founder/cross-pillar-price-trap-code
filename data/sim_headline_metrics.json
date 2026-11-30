@@ -11,7 +11,10 @@
       "decision_inversion_rate_topsis": 0.8873,
       "s5_malar_E": 0.69,
       "s5_malar_C": 0.0672,
-      "s5_malar_S": 0.833
+      "s5_malar_S": 0.833,
+      "mean_regret_wsm": 0.2876,
+      "random_choice_regret": 0.1515,
+      "wrong_choices_among_improved_share": 0.0784
     },
     "Tier0_GL_Gross": {
       "b1_S1_lowcost": 0.477,
@@ -21,7 +24,10 @@
       "decision_inversion_rate_topsis": 0.8389,
       "s5_malar_E": 0.9774,
       "s5_malar_C": 0.0672,
-      "s5_malar_S": 1.0107
+      "s5_malar_S": 1.0107,
+      "mean_regret_wsm": 0.2185,
+      "random_choice_regret": 0.1515,
+      "wrong_choices_among_improved_share": 0.2161
     },
     "Tier1_UBL_Monetary": {
       "b1_S1_lowcost": 0.9996,
@@ -31,7 +37,10 @@
       "decision_inversion_rate_topsis": 0.919,
       "s5_malar_E": 0.5428,
       "s5_malar_C": 0.0,
-      "s5_malar_S": 0.701
+      "s5_malar_S": 0.701,
+      "mean_regret_wsm": 0.333,
+      "random_choice_regret": 0.1515,
+      "wrong_choices_among_improved_share": 0.0
     },
     "Tier2_UBL_Quantity": {
       "b1_S1_lowcost": 0.7951,
@@ -41,7 +50,10 @@
       "decision_inversion_rate_topsis": 0.8315,
       "s5_malar_E": 0.3817,
       "s5_malar_C": 0.0,
-      "s5_malar_S": 0.6143
+      "s5_malar_S": 0.6143,
+      "mean_regret_wsm": 0.2554,
+      "random_choice_regret": 0.1515,
+      "wrong_choices_among_improved_share": 0.124
     },
     "Tier3_UBL_ItemProp": {
       "b1_S1_lowcost": 0.0854,
@@ -51,7 +63,10 @@
       "decision_inversion_rate_topsis": 0.0988,
       "s5_malar_E": 0.0403,
       "s5_malar_C": 0.0,
-      "s5_malar_S": 0.0516
+      "s5_malar_S": 0.0516,
+      "mean_regret_wsm": 0.0014,
+      "random_choice_regret": 0.1515,
+      "wrong_choices_among_improved_share": 0.8426
     },
     "Truth": {
       "b1_S1_lowcost": 0.0768,
@@ -61,7 +76,10 @@
       "decision_inversion_rate_topsis": 0.0,
       "s5_malar_E": 0.0,
       "s5_malar_C": 0.0,
-      "s5_malar_S": 0.0
+      "s5_malar_S": 0.0,
+      "mean_regret_wsm": 0.0,
+      "random_choice_regret": 0.1515,
+      "wrong_choices_among_improved_share": null
     }
   },
   "worker_advocate_mean_across_4_archetypes": {
