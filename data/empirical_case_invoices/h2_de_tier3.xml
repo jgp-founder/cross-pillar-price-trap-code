@@ -82,14 +82,6 @@
         <cbc:Value>53900.0</cbc:Value>
       </cac:AdditionalItemProperty>
       <cac:AdditionalItemProperty>
-        <cbc:Name>SLCA_WORK_HOURS_HUR</cbc:Name>
-        <cbc:Value>8.46</cbc:Value>
-      </cac:AdditionalItemProperty>
-      <cac:AdditionalItemProperty>
-        <cbc:Name>SLCA_WAGE_RATIO</cbc:Name>
-        <cbc:Value>1.00</cbc:Value>
-      </cac:AdditionalItemProperty>
-      <cac:AdditionalItemProperty>
         <cbc:Name>LCSA_ILCD_ENV_INDEX</cbc:Name>
         <cbc:Value>1.000000</cbc:Value>
       </cac:AdditionalItemProperty>

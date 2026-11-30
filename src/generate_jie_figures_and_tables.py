@@ -223,7 +223,7 @@ def make_fig2() -> None:
     tier_styles = [
         ("Truth", "True data", PALETTE["navy"], "-", "o"),
         ("Tier3_UBL_ItemProp", "Tier 3: item details", PALETTE["teal_text"], "--", "s"),
-        ("Tier2_UBL_Quantity", "Tier 2: kg recorded, social score from spending", PALETTE["vermilion"], "-", "^"),
+        ("Tier2_UBL_Quantity", "Tier 2: supplier footprints, social score from spending", PALETTE["vermilion"], "-", "^"),
         ("Tier1_UBL_Monetary", "Tier 1: itemized amounts (Price Trap)", PALETTE["grey"], ":", "d"),
     ]
     for t_key, lbl, col, ls, mk in tier_styles:
@@ -414,7 +414,7 @@ def make_fig4() -> None:
 
     # Overlay the 4 archetype Tier 2 baseline positions (distinct marker shapes) vs Tier 3 star target
     pts_t2 = [
-        ("A1 Agri-food\n(Tier 2: kg)", 82, 0, (-12, 34), "o"),
+        ("A1 Agri-food\n(Tier 2: kg + footprint)", 82, 0, (-12, 34), "o"),
         ("A2 Packaging\n(Tier 2: count trap)", 18, 0, (-2, 43), "s"),
         ("A3 Freight\n(Tier 2: lump sum)", 22, 8, (14, 21), "^"),
         ("A4 Services\n(Tier 2: billed by hour)", 10, 78, (12, -5), "D"),
@@ -470,7 +470,7 @@ def make_fig4() -> None:
     ax1.scatter([95], [95], s=95, marker="*", color="#FFD166", edgecolor="black", linewidth=0.9, zorder=7)
     ax1.annotate("Tier 3 Target\n(95%, 95%)", xy=(95, 95), xytext=(52, 85), fontsize=8.0, fontweight="bold", color="#1B365D", bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#1B365D", alpha=0.92), arrowprops=dict(arrowstyle="->", color="#1B365D", lw=0.9))
 
-    ax1.set_xlabel("Spending with Physical Quantities, $p_Q$ (%)")
+    ax1.set_xlabel("Spending with Supplier Environmental Data, $p_Q$ (%)")
     ax1.set_ylabel("Spending with Working-Time and Wage Data, $p_L$ (%)")
     ax1.set_title("a", loc="left", pad=6, fontsize=11.0, fontweight="bold")
 
@@ -482,7 +482,7 @@ def make_fig4() -> None:
     tier_bars = [
         ("Tier0_GL_Gross", "Tier 0: raw ledger", PALETTE["grey"], "///"),
         ("Tier1_UBL_Monetary", "Tier 1: itemized amounts", PALETTE["vermilion"], "xxx"),
-        ("Tier2_UBL_Quantity", "Tier 2: invoice quantities", PALETTE["amber"], "..."),
+        ("Tier2_UBL_Quantity", "Tier 2: supplier env. data", PALETTE["amber"], "..."),
         ("Tier3_UBL_ItemProp", "Tier 3: item details", PALETTE["teal"], ""),
     ]
     x_idx = np.arange(len(region_order))

@@ -4,7 +4,7 @@
       "pro_b1_promethee_typeV": 0.0606,
       "s1_b1_promethee_typeV": 0.8706,
       "inv_wsm": 0.8972,
-      "inv_topsis": 0.8052,
+      "inv_topsis": 0.8873,
       "inv_promethee_typeV": 0.8374,
       "inv_promethee_usual": 0.8254
     },
@@ -12,7 +12,7 @@
       "pro_b1_promethee_typeV": 0.1759,
       "s1_b1_promethee_typeV": 0.6394,
       "inv_wsm": 0.8594,
-      "inv_topsis": 0.7849,
+      "inv_topsis": 0.8389,
       "inv_promethee_typeV": 0.8018,
       "inv_promethee_usual": 0.7859
     },
@@ -20,7 +20,7 @@
       "pro_b1_promethee_typeV": 0.0,
       "s1_b1_promethee_typeV": 0.9997,
       "inv_wsm": 0.9232,
-      "inv_topsis": 0.821,
+      "inv_topsis": 0.919,
       "inv_promethee_typeV": 0.857,
       "inv_promethee_usual": 0.84
     },
@@ -28,7 +28,7 @@
       "pro_b1_promethee_typeV": 0.1497,
       "s1_b1_promethee_typeV": 0.8032,
       "inv_wsm": 0.8522,
-      "inv_topsis": 0.7233,
+      "inv_topsis": 0.8315,
       "inv_promethee_typeV": 0.8027,
       "inv_promethee_usual": 0.7197
     },
@@ -36,7 +36,7 @@
       "pro_b1_promethee_typeV": 0.8021,
       "s1_b1_promethee_typeV": 0.1484,
       "inv_wsm": 0.1141,
-      "inv_topsis": 0.1144,
+      "inv_topsis": 0.0988,
       "inv_promethee_typeV": 0.0592,
       "inv_promethee_usual": 0.1798
     },
@@ -156,114 +156,6 @@
       "cleaner_fairer_b1_promethee_wulf_pct": 99.79,
       "wrong_choice_promethee_wulf_pct": 0.0,
       "cleaner_fairer_b1_promethee_usual_pct": 80.6,
-      "wrong_choice_promethee_usual_pct": 0.0
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Global_Simplex",
-      "tier": "Truth",
-      "cleaner_fairer_b1_promethee_wulf_pct": 80.84,
-      "wrong_choice_promethee_wulf_pct": 0.0,
-      "cleaner_fairer_b1_promethee_usual_pct": 82.69,
-      "wrong_choice_promethee_usual_pct": 0.0
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Global_Simplex",
-      "tier": "Tier1_UBL_Monetary",
-      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
-      "wrong_choice_promethee_wulf_pct": 80.84,
-      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
-      "wrong_choice_promethee_usual_pct": 82.69
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Global_Simplex",
-      "tier": "Tier2_UBL_Quantity",
-      "cleaner_fairer_b1_promethee_wulf_pct": 24.95,
-      "wrong_choice_promethee_wulf_pct": 55.89,
-      "cleaner_fairer_b1_promethee_usual_pct": 24.95,
-      "wrong_choice_promethee_usual_pct": 57.74
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Global_Simplex",
-      "tier": "Tier3_UBL_ItemProp",
-      "cleaner_fairer_b1_promethee_wulf_pct": 80.84,
-      "wrong_choice_promethee_wulf_pct": 0.0,
-      "cleaner_fairer_b1_promethee_usual_pct": 82.69,
-      "wrong_choice_promethee_usual_pct": 0.0
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Balanced_ESG",
-      "tier": "Truth",
-      "cleaner_fairer_b1_promethee_wulf_pct": 99.75,
-      "wrong_choice_promethee_wulf_pct": 0.0,
-      "cleaner_fairer_b1_promethee_usual_pct": 100.0,
-      "wrong_choice_promethee_usual_pct": 0.0
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Balanced_ESG",
-      "tier": "Tier1_UBL_Monetary",
-      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
-      "wrong_choice_promethee_wulf_pct": 99.75,
-      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
-      "wrong_choice_promethee_usual_pct": 100.0
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Balanced_ESG",
-      "tier": "Tier2_UBL_Quantity",
-      "cleaner_fairer_b1_promethee_wulf_pct": 5.4,
-      "wrong_choice_promethee_wulf_pct": 94.35,
-      "cleaner_fairer_b1_promethee_usual_pct": 5.4,
-      "wrong_choice_promethee_usual_pct": 94.6
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Balanced_ESG",
-      "tier": "Tier3_UBL_ItemProp",
-      "cleaner_fairer_b1_promethee_wulf_pct": 99.75,
-      "wrong_choice_promethee_wulf_pct": 0.0,
-      "cleaner_fairer_b1_promethee_usual_pct": 100.0,
-      "wrong_choice_promethee_usual_pct": 0.0
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Worker_MSME_Advocate",
-      "tier": "Truth",
-      "cleaner_fairer_b1_promethee_wulf_pct": 100.0,
-      "wrong_choice_promethee_wulf_pct": 0.0,
-      "cleaner_fairer_b1_promethee_usual_pct": 100.0,
-      "wrong_choice_promethee_usual_pct": 0.0
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Worker_MSME_Advocate",
-      "tier": "Tier1_UBL_Monetary",
-      "cleaner_fairer_b1_promethee_wulf_pct": 0.0,
-      "wrong_choice_promethee_wulf_pct": 100.0,
-      "cleaner_fairer_b1_promethee_usual_pct": 0.0,
-      "wrong_choice_promethee_usual_pct": 100.0
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Worker_MSME_Advocate",
-      "tier": "Tier2_UBL_Quantity",
-      "cleaner_fairer_b1_promethee_wulf_pct": 1.04,
-      "wrong_choice_promethee_wulf_pct": 98.96,
-      "cleaner_fairer_b1_promethee_usual_pct": 1.04,
-      "wrong_choice_promethee_usual_pct": 98.96
-    },
-    {
-      "benchmark": "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-      "regime": "Worker_MSME_Advocate",
-      "tier": "Tier3_UBL_ItemProp",
-      "cleaner_fairer_b1_promethee_wulf_pct": 100.0,
-      "wrong_choice_promethee_wulf_pct": 0.0,
-      "cleaner_fairer_b1_promethee_usual_pct": 100.0,
       "wrong_choice_promethee_usual_pct": 0.0
     }
   ],

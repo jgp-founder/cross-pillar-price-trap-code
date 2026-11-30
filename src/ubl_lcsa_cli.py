@@ -10,7 +10,7 @@ For each UBL 2.1 XML invoice (and aggregated across a batch), the tool:
   1. Validates official OASIS UBL-Invoice-2.1.xsd conformance (W3C XMLSchema);
   2. Evaluates the 4-pattern ISO Schematron governance profile (LCSA-R1..R4b);
   3. Audits line-level unitCode semantics against the 2,162-code UN/ECE Rec 20/21 concordance;
-  4. Computes spend-weighted physical completeness (p_Q) and labor/wage completeness (p_L)
+  4. Computes spend-weighted environmental completeness (p_Q) and labor/wage completeness (p_L)
      both before (Tier 2 native) and after (Tier 3 AdditionalItemProperty) remediation;
   5. Compares (p_Q, p_L) against Proposition 3's minimum completeness threshold p*(w) and reports
      permitted vs. prohibited LCSA/MCDA decision claims.
@@ -77,7 +77,9 @@ def _first_text(el: ET._Element, xpath: str, default: str = "") -> str:
     return (txt or "").strip()
 
 
-LCSA_KEYS = PHYSICAL_PROP_CODES | {"SLCA_WORK_HOURS", "SLCA_WAGE_RATIO"}
+# Supplier-specific environmental data: the supplier's own footprint (line total, kg CO2e) or energy inputs.
+SUPPLIER_ENV_CODES = {"LCSA_PCF", "LCSA_ENERGY_USE"}
+LCSA_KEYS = PHYSICAL_PROP_CODES | {"LCSA_PCF", "SLCA_WORK_HOURS", "SLCA_WAGE_RATIO"}
 
 
 def parse_lcsa_property(prop: ET._Element) -> tuple[str, str, float]:
@@ -132,8 +134,7 @@ def classify_decision_readiness(
             "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",
             "permitted_uses": [
                 "Within-sector comparative supplier selection & MCDA/SMAA tenders",
-                "Living-wage & low-carbon MSME procurement preference",
-                "Sustainability-linked trade finance & CSRD/ESRS E1+S2 / CSDDD reporting",
+                "Comparison on emissions, cost, working hours and wage level (verified supplier data only)",
             ],
             "prohibited_uses": [
                 "Claiming cradle-to-gate Tier-2+ primary differentiation without upstream DPP linkage",
@@ -227,6 +228,7 @@ def audit_invoice_file(
 
         # Check Tier 3 AdditionalItemProperty overrides
         has_t3_phys = False
+        has_supplier_env = False
         has_t3_hours = False
         has_t3_wage_ratio = False
         origin_country = _first_text(ln, "cac:Item/cac:OriginCountry/cbc:IdentificationCode")
@@ -234,14 +236,17 @@ def audit_invoice_file(
             ncode, unit, val = parse_lcsa_property(prop)
             if ncode in PHYSICAL_PROP_CODES and concordance.get(unit, {}).get("elca_ready") and val > 0:
                 has_t3_phys = True
+            if ncode in SUPPLIER_ENV_CODES and val > 0:
+                has_supplier_env = True
             if ncode == "SLCA_WORK_HOURS" and unit == "HUR" and val > 0:
                 has_t3_hours = True
             if ncode == "SLCA_WAGE_RATIO" and val > 0 and bool(origin_country):
                 has_t3_wage_ratio = True
 
-        t3_elca = native_elca or has_t3_phys
-        # Full Tier 3 S-LCA requires labor hours (native HUR/LH or SLCA_WORK_HOURS); wage ratio noted separately
-        t3_slca = (native_slca or has_t3_hours) and (has_t3_wage_ratio or native_slca)
+        # Tier 3 environment: a physical quantity AND supplier-specific data; a quantity alone cannot show
+        # a supplier's own reduction. Tier 3 social: working hours AND wage ratio.
+        t3_elca = (native_elca or has_t3_phys) and has_supplier_env
+        t3_slca = (native_slca or has_t3_hours) and has_t3_wage_ratio
 
         tot_spend += amt
         t2_pq_spend += amt if native_elca else 0.0
@@ -260,6 +265,7 @@ def audit_invoice_file(
             "tier3_elca_remediated": t3_elca,
             "tier3_slca_remediated": t3_slca,
             "has_wage_floor_ratio": has_t3_wage_ratio,
+            "has_supplier_env_data": has_supplier_env,
         })
 
     denom = tot_spend if tot_spend > 0 else 1.0
@@ -333,7 +339,7 @@ def audit_batch(paths: list[Path], pi: float = 0.18, alpha: float = 0.34, beta: 
     ) / denom
 
     return {
-        "tool": "ubl-lcsa-pricetrap diagnostic CLI v1.1",
+        "tool": "ubl-lcsa-pricetrap diagnostic CLI v1.2",
         "invoices_audited": len(reports),
         "batch_spend_weighted_completeness": {
             "total_net_spend": round(tot_net, 2),
@@ -362,8 +368,8 @@ def main(argv: list[str] | None = None) -> None:
         inv = res["invoice_reports"][0]
         assert inv["ubl21_xsd_valid"] is True
         assert inv["schematron_failed_rules"] == []
-        # Sample invoice has EUR 1500 H87 packaging (remediated to 1250 KGM + 38.5 HUR + 1.22 wage ratio)
-        # + EUR 800 native HUR service (remediated w/ 110 KWH) -> native p_Q=0.0, native p_L=800/2300=0.3478, Tier 3 p_Q=1.0, p_L=1.0!
+        # Sample invoice: EUR 1500 H87 packaging (1250 KGM, supplier footprint, hours, wage ratio) and
+        # EUR 800 HUR service (110 KWH, wage ratio): native p_Q=0, native p_L=800/2300, Tier 3 p_Q=p_L=1.
         assert inv["completeness_metrics"]["tier2_native_p_Q"] == 0.0
         assert round(inv["completeness_metrics"]["tier2_native_p_L"], 4) == round(800.0 / 2300.0, 4)
         assert inv["completeness_metrics"]["tier3_remediated_p_Q"] == 1.0

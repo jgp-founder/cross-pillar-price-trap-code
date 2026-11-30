@@ -152,8 +152,8 @@ def build_sample_tier3_ubl_xml() -> bytes:
     """Construct a complete OASIS UBL 2.1 Invoice demonstrating:
       - Line 1: Packaging billed in H87 (pieces, a count code) remediated via EN 16931 item
                 attributes (cac:AdditionalItemProperty with cbc:Name + cbc:Value only):
-                LCSA_NET_MASS_KGM, SLCA_WORK_HOURS_HUR, SLCA_WAGE_RATIO, LCSA_EVIDENCE.
-      - Line 2: Maintenance service billed directly in @unitCode='HUR' plus LCSA_ENERGY_USE_KWH.
+                LCSA_NET_MASS_KGM, LCSA_PCF_KGCO2E, SLCA_WORK_HOURS_HUR, SLCA_WAGE_RATIO, LCSA_EVIDENCE.
+      - Line 2: Maintenance service billed directly in @unitCode='HUR' plus LCSA_ENERGY_USE_KWH and SLCA_WAGE_RATIO.
       - Header: Explicit cac:AllowanceCharge (freight) and cac:TaxTotal with subtotal (9% GST).
     The invoice is a complete Peppol BIS Billing 3.0 document (fictitious parties); it passes the
     official CEN EN 16931 and PEPPOL-EN16931 rules with no errors or warnings
@@ -256,6 +256,10 @@ def build_sample_tier3_ubl_xml() -> bytes:
         <cbc:Value>1250.0</cbc:Value>
       </cac:AdditionalItemProperty>
       <cac:AdditionalItemProperty>
+        <cbc:Name>LCSA_PCF_KGCO2E</cbc:Name>
+        <cbc:Value>980.0</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
         <cbc:Name>SLCA_WORK_HOURS_HUR</cbc:Name>
         <cbc:Value>38.5</cbc:Value>
       </cac:AdditionalItemProperty>
@@ -265,7 +269,7 @@ def build_sample_tier3_ubl_xml() -> bytes:
       </cac:AdditionalItemProperty>
       <cac:AdditionalItemProperty>
         <cbc:Name>LCSA_EVIDENCE</cbc:Name>
-        <cbc:Value>LCSA_NET_MASS=WEIGHBRIDGE_TICKET;SLCA_WORK_HOURS=PAYROLL_SUBLEDGER;SLCA_WAGE_RATIO=ANKER_LIVING_WAGE_BENCHMARK</cbc:Value>
+        <cbc:Value>LCSA_NET_MASS=WEIGHBRIDGE_TICKET;LCSA_PCF=SUPPLIER_PCF_STUDY;SLCA_WORK_HOURS=PAYROLL_SUBLEDGER;SLCA_WAGE_RATIO=ANKER_LIVING_WAGE_BENCHMARK</cbc:Value>
       </cac:AdditionalItemProperty>
     </cac:Item>
     <cac:Price>
@@ -292,8 +296,12 @@ def build_sample_tier3_ubl_xml() -> bytes:
         <cbc:Value>110.0</cbc:Value>
       </cac:AdditionalItemProperty>
       <cac:AdditionalItemProperty>
+        <cbc:Name>SLCA_WAGE_RATIO</cbc:Name>
+        <cbc:Value>1.35</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
         <cbc:Name>LCSA_EVIDENCE</cbc:Name>
-        <cbc:Value>LCSA_ENERGY_USE=METERED_KWH</cbc:Value>
+        <cbc:Value>LCSA_ENERGY_USE=METERED_KWH;SLCA_WAGE_RATIO=ANKER_LIVING_WAGE_BENCHMARK</cbc:Value>
       </cac:AdditionalItemProperty>
     </cac:Item>
     <cac:Price>

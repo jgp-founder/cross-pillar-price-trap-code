@@ -1,39 +1,22 @@
-"""Evaluate the 5-Tier LCSA Credibility Ladder on two published, peer-reviewed empirical
-3-pillar LCSA benchmarks — zero synthetic supplier profiles:
+"""Apply the LCSA Accounting Credibility Ladder to one published three-pillar LCSA case.
 
-  Benchmark 1 (OECD Industrial Goods — European Pressurized Hydrogen, 1,000 kg H2 at 30 bar):
-    - Wulf, C., Zapp, P., Schreiber, A., & Kuckshinrichs, W. (2022). Integrated life cycle
-      sustainability assessment: Hydrogen production as a showcase for an emerging methodology.
-      In Towards a Sustainable Future – Life Cycle Management (pp. 97–106). Springer.
-      https://doi.org/10.1007/978-3-030-77127-0_9  (Table 2: 14 ILCD LCA indicators, LCOH,
-      and 23 PSILCA S-LCA indicators in medium-risk hours per kg H2 across Germany, Austria, Spain)
-    - Kuckshinrichs, W., Ketelaer, T., & Koj, J. C. (2017). Economic analysis of improved alkaline
-      water electrolysis. Frontiers in Energy Research, 5, 1. https://doi.org/10.3389/fenrg.2017.00001
-      (Tables 2–5: 6 MW AWE plant, 118.25 kg H2/h = 8.46 h per 1,000 kg H2, 53.9 kWh_el/kg H2,
-      10.11 kg deionized water/kg H2, wage rate index DE=1.00, AT=0.93, ES=0.62)
+European pressurized hydrogen (1,000 kg H2 at 30 bar; Germany, Austria, Spain):
+  - Wulf, C., Zapp, P., Schreiber, A., & Kuckshinrichs, W. (2022), https://doi.org/10.1007/978-3-030-77127-0_9
+    (Table 2: LCA indicators, levelized cost of hydrogen, 23 PSILCA social rows in medium-risk hours per kg)
+  - Kuckshinrichs, W., Ketelaer, T., & Koj, J. C. (2017), https://doi.org/10.3389/fenrg.2017.00001
+    (plant electricity use per kg)
 
-  Benchmark 2 (Global South Smallholder MSME — Indonesian Cocoa Cultivation, 1,000 kg batch):
-    - Rahmah, D. M., Januardi, Nurlilasari, P., Mardawati, E., Kastaman, R., Agus Kurniawan, K. I.,
-      Sofyana, N. T., & Noguchi, R. (2024). Integrating life cycle assessment and multi criteria
-      decision making analysis towards sustainable cocoa production system in Indonesia: An
-      environmental, economic, and social impact perspective. Heliyon, 10(19), e38630.
-      https://doi.org/10.1016/j.heliyon.2024.e38630  (Table 1: direct farm labor hours & physical
-      inputs; Table 4: unallocated GWP kg CO2e/kg; Table 6: LCC expenditure & farmer income USD/kg;
-      Table 8: field-measured Social Sustainability Index; Table 9: value-allocated eco-efficiency
-      GWP; Table 10: TOPSIS benchmark ranking across Monocropping CM, Intercropping I, Intercropping II)
+The chapter reports its own PROMETHEE rankings over many indicators: Germany is preferred when the three
+dimensions are weighted equally, Austria under SDG-based weights, and Spain is least preferred under both.
+This script uses a three-criterion reduction (mean ILCD ratio, levelized cost, one social aggregate) and
+therefore does NOT reproduce those rankings.
 
-For each supplier in both benchmarks, this script:
-  1. Emits both a count-trap invoice (commercial cylinder lots `LO` or jute bags `XBG`, native p_Q=0, p_L=0)
-     and a remediated Tier 3 OASIS UBL 2.1 / Peppol BIS Billing 3.0.22 XML invoice carrying Layout C
-     `AdditionalItemProperty` attributes;
-  2. Validates all generated XML invoices against official OASIS UBL-Invoice-2.1.xsd, our executable
-     ISO Schematron rules (`schemas/peppol_lcsa_tier3_rules.sch` via `src/ubl_lcsa_cli.py`), AND the
-     official OpenPeppol BIS Billing 3.0.22 CEN EN 16931 + PEPPOL rule sets (SchXslt2 + Saxon-HE);
-  3. Parses the validated XML invoices directly to compute Tier 1 (spend-based), Tier 2 (physical quantity
-     with spend-based social score), and Tier 3 (item-detail) 3-pillar LCSA decision matrices;
-  4. Runs seed-locked SMAA (10,000 Dirichlet weight vectors, seed 20261126) and TOPSIS against the
-     published peer-reviewed ground truth, verifying Proposition 1 Eq. (3), Corollary 1
-     (Social-Weighting Backfire), and Proposition 3 minimum completeness thresholds.
+The Tier 3 invoices carry the published, already computed results as supplier-specific attributes
+(LCSA_ILCD_ENV_INDEX, SLCA_FAIR_SALARY_MRH_PER_KG, SLCA_ALL23_MRH_PER_KG). They show that such results can
+travel in Peppol-valid invoices and be read back; they do not show that raw invoice fields generate them.
+
+Steps: emit count-trap and Tier 3 invoices; validate them (UBL 2.1 XSD, proposed Schematron, official
+Peppol BIS Billing 3.0.22); parse the XML; run seed-locked SMAA (10,000 weight draws) and TOPSIS.
 
 Outputs:
   - data/empirical_case_invoices/*.xml
@@ -119,37 +102,11 @@ WULF_SLCA_23_INDICATORS_MED_RH: dict[str, tuple[float, float, float]] = {
     "Indigenous rights": (1.44, 1.79, 0.78),
 }
 
-# Kuckshinrichs et al. (2017): 1,000 kg H2 batch -> 53.9 kWh/kg = 53,900 kWh; 118.25 kg H2/h -> 8.4567 h plant operation
+# Kuckshinrichs et al. (2017): 1,000 kg H2 batch -> 53.9 kWh/kg = 53,900 kWh
 H2_BATCH_KG = 1000.0
 H2_BUNDLES = 20  # 20 pressurized cylinder bundles of 50 kg each (billed in count-trap unit LO)
 H2_KWH_PER_KG = 53.9
-H2_HOURS_PER_BATCH = round(H2_BATCH_KG / 118.25, 2)  # 8.46 HUR
 H2_LCOH_EUR_PER_KG = (3.64, 4.22, 4.31)
-H2_WAGE_RATE_INDEX = (1.00, 0.93, 0.62)  # Kuckshinrichs et al. (2017), Table 4 (Statistisches Bundesamt)
-
-# ---------------------------------------------------------------------------
-# Verbatim published data from Rahmah et al. (2024, Heliyon 10(19), e38630)
-# Order of tuple entries: (Monocropping CM, Intercropping I IC-I, Intercropping II IC-II) per 1 kg cocoa
-# ---------------------------------------------------------------------------
-COCOA_BATCH_KG = 1000.0
-COCOA_BAGS = 20  # 20 standard 50-kg jute sacks (billed in Rec 21 packaging count-trap unit XBG)
-# Table 1 exact sum of Human labor (hr/kg) across Seeding & Nursery + Land Prep + Maint. I + Maint. II + Harvesting:
-COCOA_LABOR_HR_BY_STAGE = {
-    "Seeding and Nursery": (0.00053, 0.00036, 0.00041),
-    "Land Preparation and Planting": (0.00427, 0.00284, 0.00328),
-    "Maintenance I": (0.00711, 0.05689, 0.02626),
-    "Maintenance II": (0.00747, 0.08533, 0.03938),
-    "Harvesting": (0.00960, 0.00924, 0.01231),
-}
-COCOA_LABOR_HR_PER_KG = tuple(
-    round(sum(v[idx] for v in COCOA_LABOR_HR_BY_STAGE.values()), 5) for idx in range(3)
-)  # (0.02898, 0.15466, 0.08164) hr/kg -> (28.98, 154.66, 81.64) HUR per 1,000 kg batch
-COCOA_LCC_USD_PER_KG = (0.186, 0.336, 0.256)          # Table 6: Total expenditure (USD/kg)
-COCOA_INCOME_USD_PER_KG = (0.317, 0.507, 0.665)       # Table 6: Total farm income (USD/kg)
-COCOA_GWP_UNALLOC_KG_CO2E = (0.22, 0.34, 0.26)        # Table 4: Unallocated GWP (kg CO2 eq/kg cocoa)
-COCOA_GWP_ECOEFF_KG_CO2E = (1.25355, 1.73295, 0.52665)  # Table 9: Value-allocated eco-efficiency GWP
-COCOA_SSI = (0.6057, 0.7556, 0.7947)                  # Table 8: Social Sustainability Index (0-1, higher=better)
-COCOA_SOCIAL_DEFICIT = tuple(round(1.0 - s, 4) for s in COCOA_SSI)  # (0.3943, 0.2444, 0.2053)
 
 
 def build_ubl_invoice_xml(
@@ -449,8 +406,6 @@ def main() -> None:
                 tier3_props=[
                     ("LCSA_NET_MASS_KGM", f"{H2_BATCH_KG:.1f}"),
                     ("LCSA_ENERGY_USE_KWH", f"{H2_BATCH_KG * H2_KWH_PER_KG:.1f}"),
-                    ("SLCA_WORK_HOURS_HUR", f"{H2_HOURS_PER_BATCH:.2f}"),
-                    ("SLCA_WAGE_RATIO", f"{H2_WAGE_RATE_INDEX[idx]:.2f}"),
                     ("LCSA_ILCD_ENV_INDEX", f"{h2_e_rel[idx]:.6f}"),
                     ("SLCA_FAIR_SALARY_MRH_PER_KG", f"{h2_fair_salary[idx]:.2f}"),
                     ("SLCA_ALL23_MRH_PER_KG", f"{h2_all23_slca[idx]:.2f}"),
@@ -460,73 +415,17 @@ def main() -> None:
         )
         h2_t3_paths.append(p_t3)
 
-    cocoa_systems = [
-        ("CM", "West Java Smallholder Cocoa Monocropping"),
-        ("ICI", "West Java Smallholder Cocoa-Cabbage Intercropping I"),
-        ("ICII", "West Java Smallholder Cocoa-Corn Intercropping II"),
-    ]
-    cocoa_trap_paths: list[Path] = []
-    cocoa_t3_paths: list[Path] = []
-    for idx, (code, sname) in enumerate(cocoa_systems):
-        bag_price = round((COCOA_BATCH_KG * COCOA_LCC_USD_PER_KG[idx]) / COCOA_BAGS, 2)
-        p_trap = XML_DIR / f"cocoa_{code.lower()}_count_trap.xml"
-        p_trap.write_bytes(
-            build_ubl_invoice_xml(
-                inv_id=f"INV-COCOA-TRAP-{code}",
-                currency="USD",
-                supplier_name=sname,
-                origin_country="ID",
-                buyer_country="SG",
-                commodity_code="01144100",
-                item_name="Fermented smallholder cocoa beans (50-kg jute sack)",
-                billed_qty=COCOA_BAGS,
-                billed_unit="XBG",
-                unit_price=bag_price,
-                vat_pct=11.0,
-                tier3_props=None,
-            )
-        )
-        cocoa_trap_paths.append(p_trap)
-
-        p_t3 = XML_DIR / f"cocoa_{code.lower()}_tier3.xml"
-        # Farmer income-to-expenditure ratio from Table 6 (0.317/0.186=1.70, 0.507/0.336=1.51, 0.665/0.256=2.60)
-        income_ratio = round(COCOA_INCOME_USD_PER_KG[idx] / COCOA_LCC_USD_PER_KG[idx], 2)
-        p_t3.write_bytes(
-            build_ubl_invoice_xml(
-                inv_id=f"INV-COCOA-T3-{code}",
-                currency="USD",
-                supplier_name=sname,
-                origin_country="ID",
-                buyer_country="SG",
-                commodity_code="01144100",
-                item_name="Fermented smallholder cocoa beans (50-kg jute sack)",
-                billed_qty=COCOA_BAGS,
-                billed_unit="XBG",
-                unit_price=bag_price,
-                vat_pct=11.0,
-                tier3_props=[
-                    ("LCSA_NET_MASS_KGM", f"{COCOA_BATCH_KG:.1f}"),
-                    ("SLCA_WORK_HOURS_HUR", f"{COCOA_BATCH_KG * COCOA_LABOR_HR_PER_KG[idx]:.2f}"),
-                    ("SLCA_WAGE_RATIO", f"{income_ratio:.2f}"),
-                    ("LCSA_ECOEFF_GWP_KG_CO2E", f"{COCOA_GWP_ECOEFF_KG_CO2E[idx]:.5f}"),
-                    ("LCSA_UNALLOC_GWP_KG_CO2E", f"{COCOA_GWP_UNALLOC_KG_CO2E[idx]:.2f}"),
-                    ("SLCA_SOCIAL_DEFICIT_INDEX", f"{COCOA_SOCIAL_DEFICIT[idx]:.4f}"),
-                    ("LCSA_EVIDENCE", "DOI:10.1016/j.heliyon.2024.e38630"),
-                ],
-            )
-        )
-        cocoa_t3_paths.append(p_t3)
-
-    # 3. Validate all 12 invoices via ubl_lcsa_cli.py AND official OpenPeppol BIS Billing 3.0.22 (Saxon-HE)
-    trap_cli = audit_batch(h2_trap_paths + cocoa_trap_paths)
-    t3_cli = audit_batch(h2_t3_paths + cocoa_t3_paths)
+    # 3. Validate all six invoices via ubl_lcsa_cli.py AND official OpenPeppol BIS Billing 3.0.22 (Saxon-HE)
+    trap_cli = audit_batch(h2_trap_paths)
+    t3_cli = audit_batch(h2_t3_paths)
     assert trap_cli["batch_spend_weighted_completeness"]["tier2_native_p_Q"] == 0.0
     assert trap_cli["batch_spend_weighted_completeness"]["tier2_native_p_L"] == 0.0
     assert all("LCSA-R1" in r["schematron_failed_rules"] for r in trap_cli["invoice_reports"])
     assert t3_cli["batch_spend_weighted_completeness"]["tier3_remediated_p_Q"] == 1.0
-    assert t3_cli["batch_spend_weighted_completeness"]["tier3_remediated_p_L"] == 1.0
+    # The published case reports no supplier working hours or wage ratios; its social values are precomputed.
+    assert t3_cli["batch_spend_weighted_completeness"]["tier3_remediated_p_L"] == 0.0
     assert all(
-        r["ubl21_xsd_valid"] and r["schematron_failed_rules"] == [] and "Tier 3" in r["decision_governance"]["achieved_tier"]
+        r["ubl21_xsd_valid"] and r["schematron_failed_rules"] == []
         for r in t3_cli["invoice_reports"]
     )
 
@@ -534,8 +433,8 @@ def main() -> None:
     peppol_bis_checks: dict[str, Any] = {}
     with PySaxonProcessor(license=False) as proc:
         bis_rules = compile_rules(proc)
-        # All 12 case invoices (count-trap and Tier 3) must pass Peppol BIS: count traps are syntactically valid
-        for p in h2_trap_paths + cocoa_trap_paths + h2_t3_paths + cocoa_t3_paths:
+        # All case invoices (count-trap and Tier 3) must pass Peppol BIS: count traps are syntactically valid
+        for p in h2_trap_paths + h2_t3_paths:
             raw = p.read_bytes()
             xsd_ok = bool(xsd.validate(ET.fromstring(raw)))
             findings = []
@@ -553,7 +452,6 @@ def main() -> None:
 
     # 4. Parse Tier 3 XML invoices directly and run SMAA & TOPSIS comparisons
     h2_parsed = [parse_tier3_invoice_metrics(p) for p in h2_t3_paths]
-    cocoa_parsed = [parse_tier3_invoice_metrics(p) for p in cocoa_t3_paths]
 
     h2_opts = ["Germany (3.64 EUR/kg)", "Austria (4.22 EUR/kg)", "Spain (4.31 EUR/kg)"]
     res_h2_main = run_smaa_comparison(
@@ -581,39 +479,6 @@ def main() -> None:
         pro_indices=[1, 2],
     )
 
-    cocoa_opts = ["Monocropping CM ($0.186/kg)", "Intercropping I ($0.336/kg)", "Intercropping II ($0.256/kg)"]
-    res_cocoa_ecoeff = run_smaa_comparison(
-        W,
-        regimes,
-        cocoa_opts,
-        E_true=np.array(COCOA_GWP_ECOEFF_KG_CO2E) * COCOA_BATCH_KG,
-        C_true=np.array(COCOA_LCC_USD_PER_KG) * COCOA_BATCH_KG,
-        S_true=np.array(COCOA_SOCIAL_DEFICIT) * COCOA_BATCH_KG,
-        E_t3=np.array([d["LCSA_NET_MASS"] * d["LCSA_ECOEFF_GWP_KG_CO2E"] for d in cocoa_parsed]),
-        C_t3=np.array([d["net_spend"] for d in cocoa_parsed]),
-        S_t3=np.array([d["LCSA_NET_MASS"] * d["SLCA_SOCIAL_DEFICIT_INDEX"] for d in cocoa_parsed]),
-        pro_indices=[1, 2],
-    )
-    res_cocoa_unalloc = run_smaa_comparison(
-        W,
-        regimes,
-        cocoa_opts,
-        E_true=np.array(COCOA_GWP_UNALLOC_KG_CO2E) * COCOA_BATCH_KG,
-        C_true=np.array(COCOA_LCC_USD_PER_KG) * COCOA_BATCH_KG,
-        S_true=np.array(COCOA_SOCIAL_DEFICIT) * COCOA_BATCH_KG,
-        E_t3=np.array([d["LCSA_NET_MASS"] * d["LCSA_UNALLOC_GWP_KG_CO2E"] for d in cocoa_parsed]),
-        C_t3=np.array([d["net_spend"] for d in cocoa_parsed]),
-        S_t3=np.array([d["LCSA_NET_MASS"] * d["SLCA_SOCIAL_DEFICIT_INDEX"] for d in cocoa_parsed]),
-        pro_indices=[1, 2],
-    )
-
-    # Proposition 3 symmetric completeness thresholds p*(1/3, 1/3, 1/3) on real published options:
-    # Cocoa IC-II vs CM: pi = 0.256/0.186 - 1 = 0.3763; alpha = 1 - 0.52665/1.25355 = 0.5799; beta = 1 - 0.2053/0.3943 = 0.4793
-    pi_cocoa = COCOA_LCC_USD_PER_KG[2] / COCOA_LCC_USD_PER_KG[0] - 1.0
-    alpha_cocoa = 1.0 - COCOA_GWP_ECOEFF_KG_CO2E[2] / COCOA_GWP_ECOEFF_KG_CO2E[0]
-    beta_cocoa = 1.0 - COCOA_SOCIAL_DEFICIT[2] / COCOA_SOCIAL_DEFICIT[0]
-    p_star_cocoa_equal = pi_cocoa / ((1.0 / 3.0) * (alpha_cocoa + pi_cocoa) + (1.0 / 3.0) * (beta_cocoa + pi_cocoa))
-
     # Same Proposition 3 threshold for each hydrogen site against cheapest Germany (equal weights).
     # beta < 0 (worse fair-salary risk than Germany) can make the threshold exceed 1 or turn negative,
     # meaning no coverage level makes that site truly preferable at equal weights; reported as None.
@@ -639,11 +504,9 @@ def main() -> None:
     case_specs = [
         ("European hydrogen (Wulf et al., 2022; Fair salary S-LCA)", res_h2_main, h2_opts[0]),
         ("European hydrogen (Wulf et al., 2022; all 23 PSILCA S-LCA rows)", res_h2_all23, h2_opts[0]),
-        ("Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)", res_cocoa_ecoeff, cocoa_opts[0]),
-        ("Indonesian cocoa MSMEs (Rahmah et al., 2024; unallocated GWP)", res_cocoa_unalloc, cocoa_opts[0]),
     ]
     for label, res_obj, cheap_opt in case_specs:
-        for rkey in ("Global_Simplex", "Balanced_ESG", "Worker_MSME_Advocate"):
+        for rkey in ("Global_Simplex", "Balanced_ESG", "Climate_Regulator", "Worker_MSME_Advocate"):
             for tkey in ("Truth", "Tier1_UBL_Monetary", "Tier2_UBL_Quantity", "Tier3_UBL_ItemProp"):
                 cell = res_obj["by_regime"][rkey][tkey]
                 rows.append({
@@ -677,7 +540,6 @@ def main() -> None:
             ],
             "batch_kg_h2": H2_BATCH_KG,
             "electricity_kwh_per_kg": H2_KWH_PER_KG,
-            "plant_hours_per_batch": H2_HOURS_PER_BATCH,
             "lcoh_eur_per_kg": dict(zip(["DE", "AT", "ES"], H2_LCOH_EUR_PER_KG)),
             "ilcd_14_env_index_vs_DE": {k: round(v, 4) for k, v in zip(["DE", "AT", "ES"], h2_e_rel)},
             "fair_salary_med_rh_per_kg": dict(zip(["DE", "AT", "ES"], h2_fair_salary)),
@@ -685,25 +547,6 @@ def main() -> None:
             "prop3_vs_DE": h2_prop3,
             "results_fair_salary": res_h2_main,
             "results_all23_psilca": res_h2_all23,
-        },
-        "benchmark_2_indonesian_cocoa_msme": {
-            "sources": [
-                "Rahmah et al. (2024), Heliyon 10(19), e38630, https://doi.org/10.1016/j.heliyon.2024.e38630",
-            ],
-            "batch_kg_cocoa": COCOA_BATCH_KG,
-            "direct_labor_hr_per_kg": dict(zip(["CM", "IC_I", "IC_II"], COCOA_LABOR_HR_PER_KG)),
-            "lcc_expenditure_usd_per_kg": dict(zip(["CM", "IC_I", "IC_II"], COCOA_LCC_USD_PER_KG)),
-            "ecoeff_gwp_kg_co2e": dict(zip(["CM", "IC_I", "IC_II"], COCOA_GWP_ECOEFF_KG_CO2E)),
-            "unalloc_gwp_kg_co2e": dict(zip(["CM", "IC_I", "IC_II"], COCOA_GWP_UNALLOC_KG_CO2E)),
-            "social_deficit_1_minus_ssi": dict(zip(["CM", "IC_I", "IC_II"], COCOA_SOCIAL_DEFICIT)),
-            "ic_ii_vs_cm_parameters": {
-                "pi_premium": round(pi_cocoa, 4),
-                "alpha_ecoeff_abatement": round(alpha_cocoa, 4),
-                "beta_social_reduction": round(beta_cocoa, 4),
-                "prop3_p_star_equal_weights": round(p_star_cocoa_equal, 4),
-            },
-            "results_ecoefficiency_gwp": res_cocoa_ecoeff,
-            "results_unallocated_gwp": res_cocoa_unalloc,
         },
     }
     OUT_JSON.write_text(json.dumps(summary, indent=2), encoding="utf-8")

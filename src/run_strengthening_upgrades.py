@@ -3,7 +3,7 @@ the RNG draw sequence of `run_lcsa_smaa_simulation.py` (keeping all existing tab
 
   1. Non-Compensatory Outranking (PROMETHEE II, Type V linear thresholds following Wulf et al., 2021,
      and Type I usual criterion) across both the 4 EXIOBASE archetypes (5,000 trials each) and the
-     2 published empirical LCSA benchmarks (European electrolytic H2 and Indonesian cocoa MSMEs).
+     the published hydrogen LCSA case (European electrolytic H2).
   2. Cradle-to-Gate Upstream Hybrid-LCA De-Pricing (theta_1 < 1) using the exact 2024 EXIOBASE v3.11.2
      9,800 x 9,800 Leontief (I - A)^{-1} direct-share ratios (`data/exiobase_2024_leontief_theta1.csv`),
      contrasting Tier 1 spend-based cradle-to-gate, naive spend-fallback upstream hybrid, and
@@ -108,13 +108,13 @@ def run_promethee_simulation_check(exio: pd.DataFrame) -> pd.DataFrame:
         for regime in regimes:
             w = sim.sample_stakeholder_weights(rng, n_trials, regime)
             win_tr_wsm = sim.evaluate_smaa_winners(*mats["Truth"], w, method="ratio_wsm")
-            win_tr_top = sim.evaluate_smaa_winners(*mats["Truth"], w, method="topsis_fixed_ideal")
+            win_tr_top = sim.evaluate_smaa_winners(*mats["Truth"], w, method="topsis")
             win_tr_p_v = promethee_ii_winners(*mats["Truth"], w, q_rel=0.05, p_rel=0.20)
             win_tr_p_u = promethee_ii_winners(*mats["Truth"], w, q_rel=0.0, p_rel=0.0)
 
             for tier_name, (E_m, C_m, S_m) in mats.items():
                 win_wsm = sim.evaluate_smaa_winners(E_m, C_m, S_m, w, method="ratio_wsm")
-                win_top = sim.evaluate_smaa_winners(E_m, C_m, S_m, w, method="topsis_fixed_ideal")
+                win_top = sim.evaluate_smaa_winners(E_m, C_m, S_m, w, method="topsis")
                 win_p_v = promethee_ii_winners(E_m, C_m, S_m, w, q_rel=0.05, p_rel=0.20)
                 win_p_u = promethee_ii_winners(E_m, C_m, S_m, w, q_rel=0.0, p_rel=0.0)
 
@@ -147,15 +147,10 @@ def run_promethee_empirical_cases() -> pd.DataFrame:
     }
 
     h2_parsed = [emp.parse_tier3_invoice_metrics(emp.XML_DIR / f"h2_{cc}_tier3.xml") for cc in ("de", "at", "es")]
-    cocoa_parsed = [emp.parse_tier3_invoice_metrics(emp.XML_DIR / f"cocoa_{c}_tier3.xml") for c in ("cm", "ici", "icii")]
 
     h2_e_rel = np.array([float(np.mean([vals[idx] / vals[0] for vals in emp.WULF_LCA_14_INDICATORS.values()])) for idx in range(3)])
     h2_c = np.array(emp.H2_LCOH_EUR_PER_KG) * emp.H2_BATCH_KG
     h2_s = np.array(emp.WULF_SLCA_23_INDICATORS_MED_RH["Fair salary"]) * emp.H2_BATCH_KG
-
-    co_e = np.array(emp.COCOA_GWP_ECOEFF_KG_CO2E) * emp.COCOA_BATCH_KG
-    co_c = np.array(emp.COCOA_LCC_USD_PER_KG) * emp.COCOA_BATCH_KG
-    co_s = np.array(emp.COCOA_SOCIAL_DEFICIT) * emp.COCOA_BATCH_KG
 
     cases = [
         (
@@ -164,13 +159,6 @@ def run_promethee_empirical_cases() -> pd.DataFrame:
             np.array([d["LCSA_ILCD_ENV_INDEX"] for d in h2_parsed]),
             np.array([d["net_spend"] for d in h2_parsed]),
             np.array([d["LCSA_NET_MASS"] * d["SLCA_FAIR_SALARY_MRH_PER_KG"] for d in h2_parsed]),
-        ),
-        (
-            "Indonesian cocoa MSMEs (Rahmah et al., 2024; eco-efficiency GWP)",
-            co_e, co_c, co_s,
-            np.array([d["LCSA_NET_MASS"] * d["LCSA_ECOEFF_GWP_KG_CO2E"] for d in cocoa_parsed]),
-            np.array([d["net_spend"] for d in cocoa_parsed]),
-            np.array([d["LCSA_NET_MASS"] * d["SLCA_SOCIAL_DEFICIT_INDEX"] for d in cocoa_parsed]),
         ),
     ]
 

@@ -1,5 +1,5 @@
 {
-  "tool": "ubl-lcsa-pricetrap diagnostic CLI v1.1",
+  "tool": "ubl-lcsa-pricetrap diagnostic CLI v1.2",
   "invoices_audited": 1,
   "batch_spend_weighted_completeness": {
     "total_net_spend": 2300.0,
@@ -45,8 +45,7 @@
         "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",
         "permitted_uses": [
           "Within-sector comparative supplier selection & MCDA/SMAA tenders",
-          "Living-wage & low-carbon MSME procurement preference",
-          "Sustainability-linked trade finance & CSRD/ESRS E1+S2 / CSDDD reporting"
+          "Comparison on emissions, cost, working hours and wage level (verified supplier data only)"
         ],
         "prohibited_uses": [
           "Claiming cradle-to-gate Tier-2+ primary differentiation without upstream DPP linkage"
@@ -63,7 +62,8 @@
           "tier2_slca_hours_ready": false,
           "tier3_elca_remediated": true,
           "tier3_slca_remediated": true,
-          "has_wage_floor_ratio": true
+          "has_wage_floor_ratio": true,
+          "has_supplier_env_data": true
         },
         {
           "line_id": "2",
@@ -75,7 +75,8 @@
           "tier2_slca_hours_ready": true,
           "tier3_elca_remediated": true,
           "tier3_slca_remediated": true,
-          "has_wage_floor_ratio": false
+          "has_wage_floor_ratio": true,
+          "has_supplier_env_data": true
         }
       ]
     }

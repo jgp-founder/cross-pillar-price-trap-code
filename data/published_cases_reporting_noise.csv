@@ -9,13 +9,3 @@ case,stakeholder_regime,reporting_error_sigma,true_cleaner_fairer_chosen_pct,tie
 "European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.1,100.0,95.81,8.97,39.99
 "European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.2,100.0,87.36,22.16,76.14
 "European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.3,100.0,84.45,30.81,97.61
-"Indonesian cocoa (Rahmah et al., 2024)",Global_Simplex,0.0,82.46,82.46,0.0,0.0
-"Indonesian cocoa (Rahmah et al., 2024)",Global_Simplex,0.05,82.46,82.42,0.83,1.75
-"Indonesian cocoa (Rahmah et al., 2024)",Global_Simplex,0.1,82.46,82.14,1.8,3.85
-"Indonesian cocoa (Rahmah et al., 2024)",Global_Simplex,0.2,82.46,80.38,4.71,14.46
-"Indonesian cocoa (Rahmah et al., 2024)",Global_Simplex,0.3,82.46,76.73,10.29,39.39
-"Indonesian cocoa (Rahmah et al., 2024)",Balanced_ESG,0.0,100.0,100.0,0.0,0.0
-"Indonesian cocoa (Rahmah et al., 2024)",Balanced_ESG,0.05,100.0,99.9,0.1,0.58
-"Indonesian cocoa (Rahmah et al., 2024)",Balanced_ESG,0.1,100.0,99.56,0.44,2.27
-"Indonesian cocoa (Rahmah et al., 2024)",Balanced_ESG,0.2,100.0,97.15,2.86,13.2
-"Indonesian cocoa (Rahmah et al., 2024)",Balanced_ESG,0.3,100.0,93.47,6.92,48.05

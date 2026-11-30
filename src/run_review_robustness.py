@@ -15,7 +15,7 @@
        by gamma, as if both the manifest check and the payroll check were compromised.
    Output: data/sim_tier3_misreporting_extended.csv
 
-3. Published cases with noisy Tier 3 reporting. In the hydrogen and cocoa cases the Tier 3 invoices carry
+3. Published cases with noisy Tier 3 reporting. In the hydrogen case the Tier 3 invoices carry
    the published values, so Tier 3 recovery is an identity. Here each supplier's reported environmental
    and social values are perturbed by independent multiplicative reporting error (log-normal, sigma from
    5% to 30%), and rankings are compared with the published truth.
@@ -164,11 +164,7 @@ def case_truths() -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]]:
     h2_e = np.array([np.mean([v[i] / v[0] for v in cases.WULF_LCA_14_INDICATORS.values()]) for i in range(3)])
     h2_c = np.array(cases.H2_LCOH_EUR_PER_KG) * cases.H2_BATCH_KG
     h2_s = np.array(cases.WULF_SLCA_23_INDICATORS_MED_RH["Fair salary"]) * cases.H2_BATCH_KG
-    co_e = np.array(cases.COCOA_GWP_ECOEFF_KG_CO2E) * cases.COCOA_BATCH_KG
-    co_c = np.array(cases.COCOA_LCC_USD_PER_KG) * cases.COCOA_BATCH_KG
-    co_s = np.array(cases.COCOA_SOCIAL_DEFICIT) * cases.COCOA_BATCH_KG
-    return {"European hydrogen (Wulf et al., 2022)": (h2_e, h2_c, h2_s),
-            "Indonesian cocoa (Rahmah et al., 2024)": (co_e, co_c, co_s)}
+    return {"European hydrogen (Wulf et al., 2022)": (h2_e, h2_c, h2_s)}
 
 
 def run_published_case_noise() -> pd.DataFrame:

@@ -160,17 +160,20 @@ def evaluate_smaa_winners(
             + weights[:, [2]] * s_norm
         )
         return np.argmin(disutility, axis=1)
-    elif method == "topsis_fixed_ideal":
-        # Fixed reference ideal (0) and nadir (2x baseline) -> R-TOPSIS immune to alternative-set shift
-        e_n = E_mat / (2.0 * E_mat[:, [1]])
-        c_n = C_mat / (2.0 * C_mat[:, [1]])
-        s_n = S_mat / (2.0 * S_mat[:, [1]])
-        d_pos = np.sqrt(
-            (weights[:, [0]] * e_n) ** 2
-            + (weights[:, [1]] * c_n) ** 2
-            + (weights[:, [2]] * s_n) ** 2
-        )
-        return np.argmin(d_pos, axis=1)
+    elif method == "topsis":
+        # Standard TOPSIS per tender: vector normalisation across suppliers, ideal and anti-ideal
+        # taken from the competing alternatives, winner = highest closeness coefficient.
+        V = np.stack(
+            [
+                weights[:, [k]] * M / np.linalg.norm(M, axis=1, keepdims=True)
+                for k, M in enumerate((E_mat, C_mat, S_mat))
+            ]
+        )  # (3, N, J)
+        d_best = np.linalg.norm(V - V.min(axis=2, keepdims=True), axis=0)
+        d_worst = np.linalg.norm(V - V.max(axis=2, keepdims=True), axis=0)
+        denom = d_best + d_worst
+        closeness = np.divide(d_worst, denom, out=np.full_like(denom, 0.5), where=denom > 0)
+        return np.argmax(closeness, axis=1)
     raise ValueError(method)
 
 
@@ -284,7 +287,9 @@ def simulate_archetype(
     S_t1 = basic_line_spend * true_sec["slca"] + freight_eur * freight_sec["slca"]
 
     # 5. TIER 2: Standard Peppol UBL 2.1 InvoicedQuantity[@unitCode]
-    # Share pQ of basket lines carry physical mass/energy codes (remediating E-LCA with +/-5% hybrid factor noise),
+    # Share pQ of spend carries a physical quantity AND supplier-specific environmental data (supplier footprint
+    # or energy/fuel inputs). A quantity times a sector-average factor would remove the price effect but could not
+    # reveal the supplier's own reduction alpha. pQ values are scenario assumptions.
     # while (1 - pQ) carry C62/H87/LS traps and fall back to spend-based E-LCA!
     # Share pL of basket lines carry HUR labor-hour codes (remediating S-LCA hour scaling, capturing ~65% of beta via hours efficiency
     # before wage-rate attestation, or full physical labor hours), while (1 - pL) remain spend-based!
@@ -347,11 +352,11 @@ def main() -> None:
         for regime in regimes:
             w = sample_stakeholder_weights(rng, n_trials, regime)
             win_truth = evaluate_smaa_winners(*sim["Truth"], w, method="ratio_wsm")
-            win_truth_topsis = evaluate_smaa_winners(*sim["Truth"], w, method="topsis_fixed_ideal")
+            win_truth_topsis = evaluate_smaa_winners(*sim["Truth"], w, method="topsis")
 
             for tier_name, (E_m, C_m, S_m) in sim.items():
                 win = evaluate_smaa_winners(E_m, C_m, S_m, w, method="ratio_wsm")
-                win_topsis = evaluate_smaa_winners(E_m, C_m, S_m, w, method="topsis_fixed_ideal")
+                win_topsis = evaluate_smaa_winners(E_m, C_m, S_m, w, method="topsis")
 
                 # Rank-1 acceptability shares b_1(S_j)
                 b1 = {SUPPLIERS[j][0]: float(np.mean(win == j)) for j in range(len(SUPPLIERS))}

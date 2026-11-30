@@ -8,7 +8,7 @@
       "b1_S5_integrated": 0.0318,
       "b1_pro_sustainability_sum": 0.1022,
       "decision_inversion_rate_wsm": 0.8972,
-      "decision_inversion_rate_topsis": 0.8052,
+      "decision_inversion_rate_topsis": 0.8873,
       "s5_malar_E": 0.69,
       "s5_malar_C": 0.0672,
       "s5_malar_S": 0.833
@@ -18,7 +18,7 @@
       "b1_S5_integrated": 0.0728,
       "b1_pro_sustainability_sum": 0.2659,
       "decision_inversion_rate_wsm": 0.8594,
-      "decision_inversion_rate_topsis": 0.7849,
+      "decision_inversion_rate_topsis": 0.8389,
       "s5_malar_E": 0.9774,
       "s5_malar_C": 0.0672,
       "s5_malar_S": 1.0107
@@ -28,7 +28,7 @@
       "b1_S5_integrated": 0.0,
       "b1_pro_sustainability_sum": 0.0,
       "decision_inversion_rate_wsm": 0.9232,
-      "decision_inversion_rate_topsis": 0.821,
+      "decision_inversion_rate_topsis": 0.919,
       "s5_malar_E": 0.5428,
       "s5_malar_C": 0.0,
       "s5_malar_S": 0.701
@@ -38,7 +38,7 @@
       "b1_S5_integrated": 0.0351,
       "b1_pro_sustainability_sum": 0.1685,
       "decision_inversion_rate_wsm": 0.8522,
-      "decision_inversion_rate_topsis": 0.7233,
+      "decision_inversion_rate_topsis": 0.8315,
       "s5_malar_E": 0.3817,
       "s5_malar_C": 0.0,
       "s5_malar_S": 0.6143
@@ -48,7 +48,7 @@
       "b1_S5_integrated": 0.6154,
       "b1_pro_sustainability_sum": 0.8926,
       "decision_inversion_rate_wsm": 0.1141,
-      "decision_inversion_rate_topsis": 0.1144,
+      "decision_inversion_rate_topsis": 0.0988,
       "s5_malar_E": 0.0403,
       "s5_malar_C": 0.0,
       "s5_malar_S": 0.0516
