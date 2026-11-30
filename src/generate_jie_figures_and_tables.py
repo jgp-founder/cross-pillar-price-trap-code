@@ -192,7 +192,7 @@ def make_fig2() -> None:
     x_acc = ai_agg["classifier_accuracy"] * 100.0
 
     l1 = ax1.plot(x_acc, ai_agg["decision_inversion_rate"] * 100.0, "-o", color=PALETTE["vermilion"], lw=2.2, ms=5, label="Wrong supplier choices (%)")
-    l2 = ax1.plot(x_acc, (1.0 - ai_agg["b1_S1_sweatshop"]) * 100.0, "--s", color=PALETTE["navy"], lw=1.8, ms=4.5, label="S1 (low-cost, low-standard) not chosen (%)")
+    l2 = ax1.plot(x_acc, (1.0 - ai_agg["b1_S1_lowcost"]) * 100.0, "--s", color=PALETTE["navy"], lw=1.8, ms=4.5, label="S1 (low-cost, low-standard) not chosen (%)")
     ax1.set_xlabel("AI Classification Accuracy of Ledger Entries (%)")
     ax1.set_ylabel("Share of Tenders (%)")
     ax1.set_ylim(0, 105)
@@ -200,8 +200,8 @@ def make_fig2() -> None:
 
     ax1_r = ax1.twinx()
     ax1_r.spines["top"].set_visible(False)
-    l3 = ax1_r.plot(x_acc, ai_agg["malar_S_sector_level"], ":^", color=PALETTE["teal_text"], lw=2.0, ms=5, label="Error in social score (right)")
-    ax1_r.set_ylabel("Error in Social Score |ln($\\hat{S}/S$)|", color=PALETTE["teal_text"])
+    l3 = ax1_r.plot(x_acc, ai_agg["malar_S_sector_level"], ":^", color=PALETTE["teal_text"], lw=2.0, ms=5, label="Social-score error, conventional supplier (right)")
+    ax1_r.set_ylabel("Conventional Supplier Social Error |ln($\\hat{S}/S$)|", color=PALETTE["teal_text"])
     ax1_r.tick_params(axis="y", colors=PALETTE["teal_text"])
     ax1_r.set_ylim(0.0, 0.90)
 
@@ -238,7 +238,7 @@ def make_fig2() -> None:
     ax2.legend(loc="center left", bbox_to_anchor=(0.19, 0.63), frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
     ax2.grid(True, ls=":", alpha=0.4)
     ax2.annotate(
-        "Social-Weighting Backfire:\nmore social weight drives\nS5\'s Tier 2 wins to 0%",
+        "Social-Weighting Backfire:\nsocial weight displacing\nenvironmental weight drives\nS5\'s Tier 2 wins to 0%",
         xy=(0.65, 0.5),
         xytext=(0.43, 24),
         fontsize=8.0,
@@ -412,12 +412,9 @@ def make_fig4() -> None:
     cbar = fig.colorbar(cf, ax=ax1, pad=0.02)
     cbar.set_label("Rankings Matching True Data (%)")
 
-    # Overlay the 4 archetype Tier 2 baseline positions (distinct marker shapes) vs Tier 3 star target
+    # Overlay the packaging Tier 2 position (the surface is computed for packaging) and the Tier 3 target
     pts_t2 = [
-        ("A1 Agri-food\n(Tier 2: kg + footprint)", 82, 0, (-12, 34), "o"),
         ("A2 Packaging\n(Tier 2: count trap)", 18, 0, (-2, 43), "s"),
-        ("A3 Freight\n(Tier 2: lump sum)", 22, 8, (14, 21), "^"),
-        ("A4 Services\n(Tier 2: billed by hour)", 10, 78, (12, -5), "D"),
     ]
     for lbl, px, py, (ox, oy), mk in pts_t2:
         ax1.scatter([px], [py], s=70, marker=mk, color=PALETTE["vermilion"], edgecolor="white", linewidth=1.1, zorder=6)
@@ -444,7 +441,7 @@ def make_fig4() -> None:
         th_pl = float(ocds["TH_BMA_2026"]["spend_weighted_p_L_pct"])
         ax1.scatter([de_pq], [de_pl], s=80, marker="P", color="#1B365D", edgecolor="white", linewidth=1.1, zorder=8)
         ax1.annotate(
-            f"Observed EU eForms, spend-weighted\n(DE 2026: {de_pq:.1f}%, {de_pl:.1f}%)",
+            f"Upper bound from units, EU eForms\n(DE 2026: {de_pq:.1f}%, {de_pl:.1f}%)",
             xy=(de_pq, de_pl),
             xytext=(34, 6),
             fontsize=8.0,
@@ -456,7 +453,7 @@ def make_fig4() -> None:
         )
         ax1.scatter([max(th_pq, 0.35)], [max(th_pl, 0.35)], s=75, marker="X", color="#1B365D", edgecolor="white", linewidth=1.0, zorder=8)
         ax1.annotate(
-            f"Observed OCDS, spend-weighted\nTH: {th_pq:.2f}%, {th_pl:.2f}%\nUS: 0%, 0%",
+            f"Upper bound from units, OCDS\nTH: {th_pq:.2f}%, {th_pl:.2f}%\nUS: 0%, 0%",
             xy=(max(th_pq, 0.35), max(th_pl, 0.35)),
             xytext=(1.5, 52.5),
             fontsize=8.0,
@@ -477,7 +474,7 @@ def make_fig4() -> None:
     # Panel B: Cross-Regional Robustness across 6 EXIOBASE 2024 Regions
     reg_agg = reg_df.groupby(["region", "tier"], as_index=False)["decision_inversion_rate"].mean()
     region_order = ["WA", "ID", "IN", "CN", "DE", "US"]
-    region_labels = ["WA\n(ASEAN)", "ID\n(Indonesia)", "IN\n(India)", "CN\n(China)", "DE\n(Germany)", "US\n(USA)"]
+    region_labels = ["WA\n(Rest of\nAsia-Pacific)", "ID\n(Indonesia)", "IN\n(India)", "CN\n(China)", "DE\n(Germany)", "US\n(USA)"]
 
     tier_bars = [
         ("Tier0_GL_Gross", "Tier 0: raw ledger", PALETTE["grey"], "///"),

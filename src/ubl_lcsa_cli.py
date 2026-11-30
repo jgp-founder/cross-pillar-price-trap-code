@@ -12,8 +12,10 @@ For each UBL 2.1 XML invoice (and aggregated across a batch), the tool:
   3. Audits line-level unitCode semantics against the 2,162-code UN/ECE Rec 20/21 concordance;
   4. Computes spend-weighted environmental completeness (p_Q) and labor/wage completeness (p_L)
      both before (Tier 2 native) and after (Tier 3 AdditionalItemProperty) remediation;
-  5. Compares (p_Q, p_L) against Proposition 3's minimum completeness threshold p*(w) and reports
-     permitted vs. prohibited LCSA/MCDA decision claims.
+  5. Compares coverage with the Proposition 3 (Eq. 8) threshold for each claim and reports permitted vs.
+     prohibited claims. Environment-and-cost comparisons use w_S = 0 and hours-and-cost tracking uses
+     w_E = 0, each with the buyer's remaining weights rescaled; three-score ranking uses the buyer's
+     weights, with 0.75 as a cautious default floor.
 """
 from __future__ import annotations
 
@@ -106,14 +108,25 @@ def compute_prop3_threshold(
     w_e: float = 1.0 / 3.0,
     w_s: float = 1.0 / 3.0,
 ) -> dict[str, float]:
-    denom = w_e * (alpha + pi) + w_s * (beta + pi)
-    p_star_sym = pi / denom if denom > 0 else 1.0
+    w_c = max(0.0, 1.0 - w_e - w_s)
+
+    def p_min(denom: float) -> float:
+        return round(min(1.0, pi / denom), 4) if denom > 0 else 1.0
+
+    # Two-score comparisons drop one pillar and rescale the other against cost.
+    env_share = w_e / (w_e + w_c) if w_e + w_c > 0 else 0.0
+    soc_share = w_s / (w_s + w_c) if w_s + w_c > 0 else 0.0
     return {
-        "p_Q_sign_flip_min": round(pi / (alpha + pi), 4),
-        "p_L_sign_flip_min": round(pi / (beta + pi), 4),
-        "p_star_symmetric_mcda": round(min(1.0, p_star_sym), 4),
-        "recommended_joint_80pct_credibility_floor": 0.75,
+        "p_Q_env_cost_min": p_min(env_share * (alpha + pi)),
+        "p_L_hours_cost_min": p_min(soc_share * (beta + pi)),
+        "p_star_three_score": p_min(w_e * (alpha + pi) + w_s * (beta + pi)),
+        "three_score_cautious_default": 0.75,
     }
+
+
+def _covers(p: float, threshold: float) -> bool:
+    """Coverage must exceed the threshold; full coverage always qualifies (estimate equals truth)."""
+    return p > threshold or p >= 1.0
 
 
 def classify_decision_readiness(
@@ -121,7 +134,8 @@ def classify_decision_readiness(
     failed_rules: list[str],
     p_q: float,
     p_l: float,
-    p_star: float,
+    p_hours: float,
+    thresholds: dict[str, float],
 ) -> dict[str, Any]:
     if not xsd_valid:
         return {
@@ -129,7 +143,8 @@ def classify_decision_readiness(
             "permitted_uses": ["None — fix UBL 2.1 XMLSchema syntax errors first"],
             "prohibited_uses": ["All spend-based or hybrid LCSA calculations"],
         }
-    if p_q >= max(0.75, p_star) and p_l >= max(0.75, p_star) and not failed_rules:
+    floor = max(thresholds["three_score_cautious_default"], thresholds["p_star_three_score"])
+    if p_q >= floor and p_l >= floor and not failed_rules:
         return {
             "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",
             "permitted_uses": [
@@ -140,25 +155,25 @@ def classify_decision_readiness(
                 "Claiming cradle-to-gate Tier-2+ primary differentiation without upstream DPP linkage",
             ],
         }
-    if p_q >= max(0.75, p_star) and p_l < max(0.75, p_star):
+    if _covers(p_q, thresholds["p_Q_env_cost_min"]):
         return {
-            "achieved_tier": "Tier 2 Asymmetric (Physical E-LCA Only — Social-Weighting Backfire Risk)",
+            "achieved_tier": "Tier 2 (Environment and Cost Only — Social-Weighting Backfire Risk)",
             "permitted_uses": [
-                "Gate-to-gate physical E-LCA + basic-price LCC comparisons",
-                "Corporate Scope 3 category hotspot screening",
+                "Environment and cost comparison on covered lines (no social weight)",
             ],
             "prohibited_uses": [
-                "3-pillar LCSA supplier ranking with positive social weight w_S > 0 (Corollary 1 backfire)",
+                "Adding spend-based social scores (Corollary 1 backfire)",
             ],
         }
-    if p_l >= max(0.75, p_star) and p_q < max(0.75, p_star):
+    if _covers(p_hours, thresholds["p_L_hours_cost_min"]):
         return {
-            "achieved_tier": "Tier 2 Asymmetric (Activity S-LCA Hours Only)",
+            "achieved_tier": "Tier 2 (Working Hours and Cost Only)",
             "permitted_uses": [
-                "Working-hour exposure screening & basic-price LCC",
+                "Tracking hours worked and cost in services",
             ],
             "prohibited_uses": [
-                "Within-sector E-LCA or 3-pillar supplier ranking on count-trap goods lines",
+                "Claims about fair wages without wage data",
+                "Environmental rankings of goods",
             ],
         }
     return {
@@ -205,6 +220,7 @@ def audit_invoice_file(
     tot_spend = 0.0
     t2_pq_spend = 0.0
     t2_pl_spend = 0.0
+    hours_spend = 0.0
     t3_pq_spend = 0.0
     t3_pl_spend = 0.0
     trap_lines = 0
@@ -253,6 +269,8 @@ def audit_invoice_file(
         t2_pl_spend += amt if native_slca else 0.0
         t3_pq_spend += amt if t3_elca else 0.0
         t3_pl_spend += amt if t3_slca else 0.0
+        # Hours-only tracking needs working hours, not the wage ratio.
+        hours_spend += amt if (native_slca or has_t3_hours) else 0.0
 
         lines_out.append({
             "line_id": lid,
@@ -273,9 +291,10 @@ def audit_invoice_file(
     p_l_t2 = round(t2_pl_spend / denom, 4)
     p_q_t3 = round(t3_pq_spend / denom, 4)
     p_l_t3 = round(t3_pl_spend / denom, 4)
+    p_hours = round(hours_spend / denom, 4)
 
     readiness = classify_decision_readiness(
-        xsd_valid, failed_rules, p_q_t3, p_l_t3, thresholds["p_star_symmetric_mcda"]
+        xsd_valid, failed_rules, p_q_t3, p_l_t3, p_hours, thresholds
     )
     return {
         "file": xml_path.name,
@@ -296,6 +315,7 @@ def audit_invoice_file(
             "tier2_native_p_L": p_l_t2,
             "tier3_remediated_p_Q": p_q_t3,
             "tier3_remediated_p_L": p_l_t3,
+            "hours_only_p_L": p_hours,
         },
         "proposition3_benchmarks": thresholds,
         "decision_governance": readiness,
@@ -303,11 +323,18 @@ def audit_invoice_file(
     }
 
 
-def audit_batch(paths: list[Path], pi: float = 0.18, alpha: float = 0.34, beta: float = 0.44) -> dict[str, Any]:
+def audit_batch(
+    paths: list[Path],
+    pi: float = 0.18,
+    alpha: float = 0.34,
+    beta: float = 0.44,
+    w_e: float = 1.0 / 3.0,
+    w_s: float = 1.0 / 3.0,
+) -> dict[str, Any]:
     xsd = ET.XMLSchema(ET.parse(str(ensure_full_ubl_xsd_tree())))
     sch = isoschematron.Schematron(ET.parse(str(SCH_PATH)), store_report=True, store_schematron=False)
     concordance = load_concordance()
-    thresholds = compute_prop3_threshold(pi=pi, alpha=alpha, beta=beta)
+    thresholds = compute_prop3_threshold(pi=pi, alpha=alpha, beta=beta, w_e=w_e, w_s=w_s)
 
     xml_files: list[Path] = []
     for p in paths:
@@ -359,12 +386,23 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--pi", type=float, default=0.18, help="Target fair/clean unit-price premium pi (default: 0.18)")
     parser.add_argument("--alpha", type=float, default=0.34, help="Expected environmental abatement alpha (default: 0.34)")
     parser.add_argument("--beta", type=float, default=0.44, help="Expected social risk reduction beta (default: 0.44)")
+    parser.add_argument("--w-e", type=float, default=1.0 / 3.0, help="Buyer's environmental weight (default: 1/3)")
+    parser.add_argument("--w-s", type=float, default=1.0 / 3.0, help="Buyer's social weight (default: 1/3)")
     parser.add_argument("--json-out", type=str, default="", help="Optional path to save full JSON diagnostic report")
     parser.add_argument("--self-test", action="store_true", help="Run deterministic self-test on sample Tier 3 UBL invoice")
     args = parser.parse_args(argv)
+    if args.w_e < 0 or args.w_s < 0 or args.w_e + args.w_s > 1 + 1e-9:
+        parser.error("--w-e and --w-s must be non-negative and sum to at most 1")
 
     if args.self_test or not args.paths:
-        res = audit_batch([SAMPLE_XML], pi=args.pi, alpha=args.alpha, beta=args.beta)
+        res = audit_batch([SAMPLE_XML], pi=args.pi, alpha=args.alpha, beta=args.beta, w_e=args.w_e, w_s=args.w_s)
+        # Table 4 gates at the documented defaults: two-score claims have their own thresholds, not 0.75.
+        t = compute_prop3_threshold()
+        assert (t["p_Q_env_cost_min"], t["p_L_hours_cost_min"]) == (0.6923, 0.5806)
+        assert classify_decision_readiness(True, [], 0.70, 0.0, 0.0, t)["achieved_tier"].startswith("Tier 2 (Env")
+        assert classify_decision_readiness(True, [], 0.65, 0.0, 0.0, t)["achieved_tier"].startswith("Tier 1")
+        assert classify_decision_readiness(True, [], 0.0, 0.0, 0.60, t)["achieved_tier"].startswith("Tier 2 (Work")
+        assert classify_decision_readiness(True, [], 0.80, 0.80, 0.80, t)["achieved_tier"].startswith("Tier 3")
         inv = res["invoice_reports"][0]
         assert inv["ubl21_xsd_valid"] is True
         assert inv["schematron_failed_rules"] == []
@@ -380,7 +418,9 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(res["batch_spend_weighted_completeness"], indent=2))
         return
 
-    res = audit_batch([Path(p) for p in args.paths], pi=args.pi, alpha=args.alpha, beta=args.beta)
+    res = audit_batch(
+        [Path(p) for p in args.paths], pi=args.pi, alpha=args.alpha, beta=args.beta, w_e=args.w_e, w_s=args.w_s
+    )
     out_str = json.dumps(res, indent=2)
     if args.json_out:
         Path(args.json_out).write_text(out_str, encoding="utf-8")

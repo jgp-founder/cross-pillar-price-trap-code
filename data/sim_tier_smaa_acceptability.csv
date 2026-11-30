@@ -1,4 +1,4 @@
-archetype,archetype_label,stakeholder_regime,tier,b1_S1_sweatshop,b1_S2_baseline,b1_S3_greentech,b1_S4_fairwage,b1_S5_integrated,b1_pro_sustainability_sum,decision_inversion_rate_wsm,decision_inversion_rate_topsis,s5_malar_E,s5_malar_C,s5_malar_S
+archetype,archetype_label,stakeholder_regime,tier,b1_S1_lowcost,b1_S2_baseline,b1_S3_greentech,b1_S4_fairwage,b1_S5_integrated,b1_pro_sustainability_sum,decision_inversion_rate_wsm,decision_inversion_rate_topsis,s5_malar_E,s5_malar_C,s5_malar_S
 A1_AgriFood,Agri-Food & Horticulture,Global_Simplex,Truth,0.0646,0.0198,0.0942,0.1406,0.6808,0.9156,0.0,0.0,0.0,0.0,0.0
 A1_AgriFood,Agri-Food & Horticulture,Global_Simplex,Tier0_GL_Gross,0.3932,0.2542,0.1186,0.1322,0.1018,0.3526,0.8456,0.8302,1.0093,0.0436,1.506
 A1_AgriFood,Agri-Food & Horticulture,Global_Simplex,Tier05_AI_GL,0.7226,0.117,0.0532,0.054,0.0532,0.1604,0.8882,0.8786,0.7213,0.0436,0.9962

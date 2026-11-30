@@ -1,4 +1,4 @@
-region,archetype,tier,decision_inversion_rate,b1_pro_sustainability,b1_sweatshop
+region,archetype,tier,decision_inversion_rate,b1_pro_sustainability,b1_S1_lowcost
 WA,A1_AgriFood,Tier0_GL_Gross,0.8545,0.3425,0.398
 WA,A1_AgriFood,Tier1_UBL_Monetary,0.9265,0.0,1.0
 WA,A1_AgriFood,Tier2_UBL_Quantity,0.8005,0.39,0.567

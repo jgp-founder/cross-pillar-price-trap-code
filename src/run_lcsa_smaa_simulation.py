@@ -36,8 +36,7 @@ ARCHETYPES = {
             "products of Vegetable oils and fats",
             "Processed rice",
         ],
-        # Empirical UBL Tier 2 unitCode profile in standard Peppol B2B invoices:
-        # High physical mass usage (KGM/TNE = 0.80), zero labor-hour billing (HUR = 0.0)
+        # Scenario assumption, not an estimate: mostly billed by mass, no labour-hour billing
         "tier2_pQ_default": 0.82,
         "tier2_pL_default": 0.00,
         "tax_wedge_range": (0.00, 0.09),      # Zero-rated to 9% GST/VAT
@@ -271,7 +270,7 @@ def simulate_archetype(
     C_t0 = gross_payable
     S_t0 = gross_payable * s_fac_t0
 
-    # 3. TIER 0.5: GL spend + AI/NLP sector classifier with accuracy `tier05_acc` (default 88%, aligned w/ literature ~90%)
+    # 3. TIER 0.5: GL spend + AI/NLP sector classifier with accuracy `tier05_acc` (default 88%, a scenario assumption)
     t05_is_true = rng.random((n_trials, J)) < tier05_acc
     conf_idx_t05 = rng.integers(0, len(confusers), size=(n_trials, J))
     e_fac_t05 = np.where(t05_is_true, true_sec["ghg"], np.take([c["ghg"] for c in confusers], conf_idx_t05))
@@ -291,7 +290,7 @@ def simulate_archetype(
     # or energy/fuel inputs). A quantity times a sector-average factor would remove the price effect but could not
     # reveal the supplier's own reduction alpha. pQ values are scenario assumptions.
     # while (1 - pQ) carry C62/H87/LS traps and fall back to spend-based E-LCA!
-    # Share pL of basket lines carry HUR labor-hour codes (remediating S-LCA hour scaling, capturing ~65% of beta via hours efficiency
+    # Share pL of basket lines carry HUR labor-hour codes (remediating S-LCA hour scaling, capturing TIER2_HUR_BETA_CAPTURE (55%) of beta, an assumption,
     # before wage-rate attestation, or full physical labor hours), while (1 - pL) remain spend-based!
     pQ = cfg["tier2_pQ_default"] if pQ_override is None else pQ_override
     pL = cfg["tier2_pL_default"] if pL_override is None else pL_override
@@ -376,7 +375,7 @@ def main() -> None:
                         "archetype_label": cfg["label"],
                         "stakeholder_regime": regime,
                         "tier": tier_name,
-                        "b1_S1_sweatshop": round(b1["S1"], 4),
+                        "b1_S1_lowcost": round(b1["S1"], 4),
                         "b1_S2_baseline": round(b1["S2"], 4),
                         "b1_S3_greentech": round(b1["S3"], 4),
                         "b1_S4_fairwage": round(b1["S4"], 4),
@@ -413,7 +412,7 @@ def main() -> None:
                     "malar_E_sector_level": round(float(np.mean(np.abs(np.log(E_ai[:, 1] / E_tr[:, 1])))), 4),
                     "malar_S_sector_level": round(float(np.mean(np.abs(np.log(S_ai[:, 1] / S_tr[:, 1])))), 4),
                     "b1_S5_integrated": round(float(np.mean(win_ai == 4)), 4),
-                    "b1_S1_sweatshop": round(float(np.mean(win_ai == 0)), 4),
+                    "b1_S1_lowcost": round(float(np.mean(win_ai == 0)), 4),
                     "decision_inversion_rate": round(float(np.mean(win_ai != win_tr)), 4),
                 }
             )
@@ -452,7 +451,7 @@ def main() -> None:
                     "tier": tier_key,
                     "s5_beats_baseline_prob": round(s5_beats_baseline, 4),
                     "s5_win_prob_5supplier": round(float(np.mean(win5 == 4)), 4),
-                    "sweatshop_win_prob_5supplier": round(float(np.mean(win5 == 0)), 4),
+                    "s1_lowcost_win_prob_5supplier": round(float(np.mean(win5 == 0)), 4),
                 }
             )
     pd.DataFrame(backfire_rows).to_csv(DATA_DIR / "sim_tier2_social_backfire_curve.csv", index=False)
@@ -497,7 +496,7 @@ def main() -> None:
                         "tier": t_name,
                         "decision_inversion_rate": round(float(np.mean(win_t != win_tr)), 4),
                         "b1_pro_sustainability": round(float(np.mean(np.isin(win_t, [2, 3, 4]))), 4),
-                        "b1_sweatshop": round(float(np.mean(win_t == 0)), 4),
+                        "b1_S1_lowcost": round(float(np.mean(win_t == 0)), 4),
                     }
                 )
     reg_df = pd.DataFrame(reg_rows)
@@ -505,14 +504,14 @@ def main() -> None:
 
     # Print crisp summary for verification
     glob_sub = smaa_df[smaa_df["stakeholder_regime"] == "Global_Simplex"]
-    piv = glob_sub.pivot(index="archetype", columns="tier", values=["b1_pro_sustainability_sum", "b1_S1_sweatshop", "decision_inversion_rate_wsm"])
+    piv = glob_sub.pivot(index="archetype", columns="tier", values=["b1_pro_sustainability_sum", "b1_S1_lowcost", "decision_inversion_rate_wsm"])
     print("=== GLOBAL SIMPLEX PRO-SUSTAINABILITY WIN SHARE (S3+S4+S5) ===")
     print(piv["b1_pro_sustainability_sum"][["Truth", "Tier0_GL_Gross", "Tier05_AI_GL", "Tier1_UBL_Monetary", "Tier2_UBL_Quantity", "Tier3_UBL_ItemProp"]].to_string())
     print("\n=== GLOBAL SIMPLEX DECISION INVERSION RATE (WSM) ===")
     print(piv["decision_inversion_rate_wsm"][["Tier0_GL_Gross", "Tier05_AI_GL", "Tier1_UBL_Monetary", "Tier2_UBL_Quantity", "Tier3_UBL_ItemProp"]].to_string())
 
     bal_sub = smaa_df[smaa_df["stakeholder_regime"] == "Balanced_ESG"]
-    piv_bal = bal_sub.pivot(index="archetype", columns="tier", values=["b1_pro_sustainability_sum", "b1_S1_sweatshop", "decision_inversion_rate_wsm"])
+    piv_bal = bal_sub.pivot(index="archetype", columns="tier", values=["b1_pro_sustainability_sum", "b1_S1_lowcost", "decision_inversion_rate_wsm"])
     print("\n=== BALANCED ESG PRO-SUSTAINABILITY WIN SHARE (S3+S4+S5) ===")
     print(piv_bal["b1_pro_sustainability_sum"][["Truth", "Tier0_GL_Gross", "Tier05_AI_GL", "Tier1_UBL_Monetary", "Tier2_UBL_Quantity", "Tier3_UBL_ItemProp"]].to_string())
 
@@ -524,7 +523,7 @@ def main() -> None:
         "global_simplex_mean_across_4_archetypes": (
             glob_sub.groupby("tier")[
                 [
-                    "b1_S1_sweatshop",
+                    "b1_S1_lowcost",
                     "b1_S5_integrated",
                     "b1_pro_sustainability_sum",
                     "decision_inversion_rate_wsm",
@@ -540,7 +539,7 @@ def main() -> None:
         ),
         "worker_advocate_mean_across_4_archetypes": (
             smaa_df[smaa_df["stakeholder_regime"] == "Worker_MSME_Advocate"]
-            .groupby("tier")[["b1_S1_sweatshop", "b1_S4_fairwage", "b1_S5_integrated", "b1_pro_sustainability_sum", "decision_inversion_rate_wsm"]]
+            .groupby("tier")[["b1_S1_lowcost", "b1_S4_fairwage", "b1_S5_integrated", "b1_pro_sustainability_sum", "decision_inversion_rate_wsm"]]
             .mean()
             .round(4)
             .to_dict(orient="index")

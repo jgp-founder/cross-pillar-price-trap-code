@@ -9,10 +9,10 @@
     "tier3_remediated_p_L": 1.0
   },
   "proposition3_benchmarks": {
-    "p_Q_sign_flip_min": 0.3462,
-    "p_L_sign_flip_min": 0.2903,
-    "p_star_symmetric_mcda": 0.4737,
-    "recommended_joint_80pct_credibility_floor": 0.75
+    "p_Q_env_cost_min": 0.6923,
+    "p_L_hours_cost_min": 0.5806,
+    "p_star_three_score": 0.4737,
+    "three_score_cautious_default": 0.75
   },
   "invoice_reports": [
     {
@@ -33,13 +33,14 @@
         "tier2_native_p_Q": 0.0,
         "tier2_native_p_L": 0.3478,
         "tier3_remediated_p_Q": 1.0,
-        "tier3_remediated_p_L": 1.0
+        "tier3_remediated_p_L": 1.0,
+        "hours_only_p_L": 1.0
       },
       "proposition3_benchmarks": {
-        "p_Q_sign_flip_min": 0.3462,
-        "p_L_sign_flip_min": 0.2903,
-        "p_star_symmetric_mcda": 0.4737,
-        "recommended_joint_80pct_credibility_floor": 0.75
+        "p_Q_env_cost_min": 0.6923,
+        "p_L_hours_cost_min": 0.5806,
+        "p_star_three_score": 0.4737,
+        "three_score_cautious_default": 0.75
       },
       "decision_governance": {
         "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",

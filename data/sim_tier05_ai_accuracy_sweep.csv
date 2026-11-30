@@ -1,4 +1,4 @@
-classifier_accuracy,archetype,malar_E_sector_level,malar_S_sector_level,b1_S5_integrated,b1_S1_sweatshop,decision_inversion_rate
+classifier_accuracy,archetype,malar_E_sector_level,malar_S_sector_level,b1_S5_integrated,b1_S1_lowcost,decision_inversion_rate
 0.5,A1_AgriFood,0.7094,1.3731,0.1076,0.3644,0.8912
 0.5,A2_PackagingMfg,0.5757,0.1878,0.0192,0.6256,0.978
 0.5,A3_FreightLogistics,0.9122,0.3603,0.088,0.3852,0.9116

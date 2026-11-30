@@ -1,4 +1,4 @@
-w_S,w_E,w_C,tier,s5_beats_baseline_prob,s5_win_prob_5supplier,sweatshop_win_prob_5supplier
+w_S,w_E,w_C,tier,s5_beats_baseline_prob,s5_win_prob_5supplier,s1_lowcost_win_prob_5supplier
 0.05,0.633,0.317,Truth,1.0,0.4133,0.0
 0.05,0.633,0.317,Tier1_UBL_Monetary,0.0,0.0,1.0
 0.05,0.633,0.317,Tier2_UBL_Quantity,0.9998,0.2263,0.0

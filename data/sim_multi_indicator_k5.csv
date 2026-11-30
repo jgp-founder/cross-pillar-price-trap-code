@@ -1,4 +1,4 @@
-weight_regime,tier,b1_S1_sweatshop,b1_S5_integrated,b1_pro_sustainability_sum,decision_inversion_rate_k5
+weight_regime,tier,b1_S1_lowcost,b1_S5_integrated,b1_pro_sustainability_sum,decision_inversion_rate_k5
 Global_5Simplex,Truth,0.0103,0.7491,0.9852,0.0
 Global_5Simplex,Tier0_GL_Gross,0.4317,0.0758,0.2729,0.9078
 Global_5Simplex,Tier05_AI_GL,0.7853,0.0308,0.0971,0.9584

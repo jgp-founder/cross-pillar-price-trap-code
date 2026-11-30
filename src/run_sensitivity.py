@@ -318,7 +318,7 @@ def run_multi_indicator_k5_check(exio: pd.DataFrame) -> pd.DataFrame:
             rows_k5.append({
                 "weight_regime": reg_name,
                 "tier": t_name,
-                "b1_S1_sweatshop": round(float(np.mean(d["s1"])), 4),
+                "b1_S1_lowcost": round(float(np.mean(d["s1"])), 4),
                 "b1_S5_integrated": round(float(np.mean(d["s5"])), 4),
                 "b1_pro_sustainability_sum": round(float(np.mean(d["pro"])), 4),
                 "decision_inversion_rate_k5": round(float(np.mean(d["inv"])), 4),
