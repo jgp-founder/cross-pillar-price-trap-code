@@ -1,4 +1,4 @@
-# Peppol / UN/ECE Rec 20–21 LCSA Unit Concordance, 30,323-Item OCDS Procurement Audit, and Validated UBL 2.1 Benchmark Dataset (`v1.1.0`)
+# Peppol / UN/ECE Rec 20–21 LCSA Unit Concordance, 30,323-Item OCDS Procurement Audit, and Validated UBL 2.1 Benchmark Dataset (`v1.2.0`)
 
 **Author:** John Goyena Pardiñas (ORCID: https://orcid.org/0009-0004-1092-671X)  
 **Affiliation:** Independent Researcher, Daraga, Albay, Philippines  
@@ -25,12 +25,12 @@ This standalone dataset accompanies the *Journal of Industrial Ecology* Methodol
      - `US_PDX_2025_2026` — City of Portland, Oregon, United States (`22,709` items; `100.00%` unusable by item count and spend).
    - Includes SHA-256 digests of the upstream `.jsonl.gz` registry archives.
 3. **`data/published_empirical_cases_table.csv` (`32` rows), `data/published_empirical_cases_summary.json`, & `data/empirical_case_invoices/*.xml` (`6` OASIS UBL 2.1 XML invoices)**
-   - Count-trap (`LO`) and Tier 3 (`AdditionalItemProperty` / `BG-32`) invoices and SMAA tables for one published three-pillar LCSA case: European electrolytic hydrogen (`1,000 kg H2` at `30 bar`; Germany, Austria, Spain; Wulf et al., 2022; Kuckshinrichs et al., 2017).
+   - Count-trap (`LO`) and Tier 3 (`AdditionalItemProperty` / `BG-32`) invoices and SMAA tables for one published three-pillar LCSA case: European electrolytic hydrogen (`1,000 kg H2` at `30 bar`; Germany, Austria, Spain; Wulf et al., 2022; Kuckshinrichs et al., 2017). Climate change per site is taken from Wulf et al. (2021, https://doi.org/10.3390/su13137009), because the 2022 chapter prints one value (29.8 kg CO2 eq) for all three sites.
    - The Tier 3 invoices carry the published, precomputed results; the three-criterion comparison does not reproduce the chapter's own rankings.
-   - Version 1.1.0 removes the cocoa case of earlier versions, which used an eco-efficiency ratio as if it were a carbon footprint and placed other quantities in wage-ratio and working-hour fields. Do not use the earlier versions of those files.
+   - Version 1.2.0 applies that correction to the Austrian and Spanish Tier 3 invoices and the result files; the summary JSON keeps the results for the values as printed. Version 1.1.0 removes the cocoa case of earlier versions, which used an eco-efficiency ratio as if it were a carbon footprint and placed other quantities in wage-ratio and working-hour fields. Do not use the earlier versions of those files.
 4. **`schemas/peppol_lcsa_tier3_rules.sch`, `data/sample_tier3_lcsa_ubl21_invoice.xml`, & `data/peppol_bis_validation_report.json`**
    - Executable ISO Schematron validation profile (`LCSA-R0` to `LCSA-R4b`), two-line Peppol BIS Billing 3.0.22-compliant sample UBL 2.1 XML invoice (`0` fatal errors, `0` warnings under SchXslt2 v1.11.4 + Saxon-HE), and controlled validation report across `CEN-EN16931-UBL.sch` and `PEPPOL-EN16931-UBL.sch` (OpenPeppol RFC `PEPPOL-27145`; CEN EN 16931 Issue `#558`).
 
 ## Verification
 
-Run `python src/build_zenodo_dataset_package.py` in the companion code repository (`cross-pillar-price-trap-code`) to regenerate `datapackage.json`, verify all SHA-256 checksums and row counts, and build the standalone upload archive `dist/peppol-lcsa-units-and-procurement-dataset-v1.1.0.zip`.
+Run `python src/build_zenodo_dataset_package.py` in the companion code repository (`cross-pillar-price-trap-code`) to regenerate `datapackage.json`, verify all SHA-256 checksums and row counts, and build the standalone upload archive `dist/peppol-lcsa-units-and-procurement-dataset-v1.2.0.zip`.

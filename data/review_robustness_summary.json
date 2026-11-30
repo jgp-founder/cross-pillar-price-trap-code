@@ -296,8 +296,8 @@
       "case": "European hydrogen (Wulf et al., 2022)",
       "stakeholder_regime": "Global_Simplex",
       "reporting_error_sigma": 0.0,
-      "true_cleaner_fairer_chosen_pct": 87.48,
-      "tier3_cleaner_fairer_chosen_pct_mean": 87.48,
+      "true_cleaner_fairer_chosen_pct": 88.56,
+      "tier3_cleaner_fairer_chosen_pct_mean": 88.56,
       "tier3_wrong_choice_wsm_pct_mean": 0.0,
       "tier3_wrong_choice_wsm_pct_p95": 0.0
     },
@@ -305,37 +305,37 @@
       "case": "European hydrogen (Wulf et al., 2022)",
       "stakeholder_regime": "Global_Simplex",
       "reporting_error_sigma": 0.05,
-      "true_cleaner_fairer_chosen_pct": 87.48,
-      "tier3_cleaner_fairer_chosen_pct_mean": 87.26,
-      "tier3_wrong_choice_wsm_pct_mean": 3.53,
-      "tier3_wrong_choice_wsm_pct_p95": 7.1
+      "true_cleaner_fairer_chosen_pct": 88.56,
+      "tier3_cleaner_fairer_chosen_pct_mean": 88.45,
+      "tier3_wrong_choice_wsm_pct_mean": 3.22,
+      "tier3_wrong_choice_wsm_pct_p95": 6.65
     },
     {
       "case": "European hydrogen (Wulf et al., 2022)",
       "stakeholder_regime": "Global_Simplex",
       "reporting_error_sigma": 0.1,
-      "true_cleaner_fairer_chosen_pct": 87.48,
-      "tier3_cleaner_fairer_chosen_pct_mean": 86.23,
-      "tier3_wrong_choice_wsm_pct_mean": 8.13,
-      "tier3_wrong_choice_wsm_pct_p95": 17.69
+      "true_cleaner_fairer_chosen_pct": 88.56,
+      "tier3_cleaner_fairer_chosen_pct_mean": 87.69,
+      "tier3_wrong_choice_wsm_pct_mean": 7.43,
+      "tier3_wrong_choice_wsm_pct_p95": 16.12
     },
     {
       "case": "European hydrogen (Wulf et al., 2022)",
       "stakeholder_regime": "Global_Simplex",
       "reporting_error_sigma": 0.2,
-      "true_cleaner_fairer_chosen_pct": 87.48,
-      "tier3_cleaner_fairer_chosen_pct_mean": 80.68,
-      "tier3_wrong_choice_wsm_pct_mean": 17.62,
-      "tier3_wrong_choice_wsm_pct_p95": 41.36
+      "true_cleaner_fairer_chosen_pct": 88.56,
+      "tier3_cleaner_fairer_chosen_pct_mean": 82.97,
+      "tier3_wrong_choice_wsm_pct_mean": 16.18,
+      "tier3_wrong_choice_wsm_pct_p95": 35.24
     },
     {
       "case": "European hydrogen (Wulf et al., 2022)",
       "stakeholder_regime": "Global_Simplex",
       "reporting_error_sigma": 0.3,
-      "true_cleaner_fairer_chosen_pct": 87.48,
-      "tier3_cleaner_fairer_chosen_pct_mean": 76.27,
-      "tier3_wrong_choice_wsm_pct_mean": 26.79,
-      "tier3_wrong_choice_wsm_pct_p95": 63.9
+      "true_cleaner_fairer_chosen_pct": 88.56,
+      "tier3_cleaner_fairer_chosen_pct_mean": 78.37,
+      "tier3_wrong_choice_wsm_pct_mean": 25.37,
+      "tier3_wrong_choice_wsm_pct_p95": 63.05
     },
     {
       "case": "European hydrogen (Wulf et al., 2022)",
@@ -351,36 +351,36 @@
       "stakeholder_regime": "Balanced_ESG",
       "reporting_error_sigma": 0.05,
       "true_cleaner_fairer_chosen_pct": 100.0,
-      "tier3_cleaner_fairer_chosen_pct_mean": 99.65,
-      "tier3_wrong_choice_wsm_pct_mean": 2.69,
-      "tier3_wrong_choice_wsm_pct_p95": 8.67
+      "tier3_cleaner_fairer_chosen_pct_mean": 99.89,
+      "tier3_wrong_choice_wsm_pct_mean": 2.71,
+      "tier3_wrong_choice_wsm_pct_p95": 7.31
     },
     {
       "case": "European hydrogen (Wulf et al., 2022)",
       "stakeholder_regime": "Balanced_ESG",
       "reporting_error_sigma": 0.1,
       "true_cleaner_fairer_chosen_pct": 100.0,
-      "tier3_cleaner_fairer_chosen_pct_mean": 95.81,
-      "tier3_wrong_choice_wsm_pct_mean": 8.97,
-      "tier3_wrong_choice_wsm_pct_p95": 39.99
+      "tier3_cleaner_fairer_chosen_pct_mean": 97.36,
+      "tier3_wrong_choice_wsm_pct_mean": 8.06,
+      "tier3_wrong_choice_wsm_pct_p95": 34.91
     },
     {
       "case": "European hydrogen (Wulf et al., 2022)",
       "stakeholder_regime": "Balanced_ESG",
       "reporting_error_sigma": 0.2,
       "true_cleaner_fairer_chosen_pct": 100.0,
-      "tier3_cleaner_fairer_chosen_pct_mean": 87.36,
-      "tier3_wrong_choice_wsm_pct_mean": 22.16,
-      "tier3_wrong_choice_wsm_pct_p95": 76.14
+      "tier3_cleaner_fairer_chosen_pct_mean": 90.1,
+      "tier3_wrong_choice_wsm_pct_mean": 20.5,
+      "tier3_wrong_choice_wsm_pct_p95": 74.98
     },
     {
       "case": "European hydrogen (Wulf et al., 2022)",
       "stakeholder_regime": "Balanced_ESG",
       "reporting_error_sigma": 0.3,
       "true_cleaner_fairer_chosen_pct": 100.0,
-      "tier3_cleaner_fairer_chosen_pct_mean": 84.45,
-      "tier3_wrong_choice_wsm_pct_mean": 30.81,
-      "tier3_wrong_choice_wsm_pct_p95": 97.61
+      "tier3_cleaner_fairer_chosen_pct_mean": 86.79,
+      "tier3_wrong_choice_wsm_pct_mean": 29.65,
+      "tier3_wrong_choice_wsm_pct_p95": 95.64
     }
   ],
   "social_indicator_alternatives": [

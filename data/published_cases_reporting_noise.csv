@@ -1,11 +1,11 @@
 case,stakeholder_regime,reporting_error_sigma,true_cleaner_fairer_chosen_pct,tier3_cleaner_fairer_chosen_pct_mean,tier3_wrong_choice_wsm_pct_mean,tier3_wrong_choice_wsm_pct_p95
-"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.0,87.48,87.48,0.0,0.0
-"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.05,87.48,87.26,3.53,7.1
-"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.1,87.48,86.23,8.13,17.69
-"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.2,87.48,80.68,17.62,41.36
-"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.3,87.48,76.27,26.79,63.9
+"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.0,88.56,88.56,0.0,0.0
+"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.05,88.56,88.45,3.22,6.65
+"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.1,88.56,87.69,7.43,16.12
+"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.2,88.56,82.97,16.18,35.24
+"European hydrogen (Wulf et al., 2022)",Global_Simplex,0.3,88.56,78.37,25.37,63.05
 "European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.0,100.0,100.0,0.0,0.0
-"European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.05,100.0,99.65,2.69,8.67
-"European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.1,100.0,95.81,8.97,39.99
-"European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.2,100.0,87.36,22.16,76.14
-"European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.3,100.0,84.45,30.81,97.61
+"European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.05,100.0,99.89,2.71,7.31
+"European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.1,100.0,97.36,8.06,34.91
+"European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.2,100.0,90.1,20.5,74.98
+"European hydrogen (Wulf et al., 2022)",Balanced_ESG,0.3,100.0,86.79,29.65,95.64

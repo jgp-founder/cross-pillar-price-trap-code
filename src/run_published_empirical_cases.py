@@ -3,6 +3,8 @@
 European pressurized hydrogen (1,000 kg H2 at 30 bar; Germany, Austria, Spain):
   - Wulf, C., Zapp, P., Schreiber, A., & Kuckshinrichs, W. (2022), https://doi.org/10.1007/978-3-030-77127-0_9
     (Table 2: LCA indicators, levelized cost of hydrogen, 23 PSILCA social rows in medium-risk hours per kg)
+  - Wulf, C., Zapp, P., Schreiber, A., & Kuckshinrichs, W. (2021), https://doi.org/10.3390/su13137009
+    (Table 6: climate change per site, which the 2022 chapter prints as identical)
   - Kuckshinrichs, W., Ketelaer, T., & Koj, J. C. (2017), https://doi.org/10.3389/fenrg.2017.00001
     (plant electricity use per kg)
 
@@ -72,9 +74,14 @@ WULF_LCA_14_INDICATORS: dict[str, tuple[float, float, float]] = {
     "Water depletion (m3 world eq.)": (22.0, 22.3, 43.1),
     "Acidification (mMole H+ eq.)": (44.5, 21.6, 50.3),
     "Eutrophication, terrestrial (10 mMole N eq.)": (11.6, 6.5, 12.1),
-    "Climate change (kg CO2 eq)": (29.8, 29.8, 29.8),
+    # The chapter prints 29.8 for all three sites. These values come from the same authors' Wulf et al. (2021),
+    # https://doi.org/10.3390/su13137009 (Table 6), whose pairwise differences (Table 7) agree with them.
+    "Climate change (kg CO2 eq)": (29.8, 10.2, 16.2),
     "Resource depletion (10 mg Sb eq)": (12.9, 3.88, 9.38),
 }
+
+# Climate-change row exactly as printed in Wulf et al. (2022, Table 2); kept for a sensitivity run only.
+CLIMATE_AS_PRINTED_2022: tuple[float, float, float] = (29.8, 29.8, 29.8)
 
 WULF_SLCA_23_INDICATORS_MED_RH: dict[str, tuple[float, float, float]] = {
     "Child labour, total": (0.98, 1.08, 0.60),
@@ -499,6 +506,17 @@ def main() -> None:
             "prop3_p_star_equal_weights": p_star_equal(pi_h, alpha_h, beta_h),
         }
 
+    # Sensitivity: environmental index with the climate-change row as printed in the 2022 chapter
+    as_printed = {**WULF_LCA_14_INDICATORS, "Climate change (kg CO2 eq)": CLIMATE_AS_PRINTED_2022}
+    e_printed = np.array([float(np.mean([v[i] / v[0] for v in as_printed.values()])) for i in range(3)])
+    cost = np.array(H2_LCOH_EUR_PER_KG) * H2_BATCH_KG
+    climate_sensitivity: dict[str, Any] = {"ilcd_14_env_index_vs_DE": [round(float(v), 4) for v in e_printed]}
+    for key, social in (("fair_salary", h2_fair_salary), ("all23_psilca", h2_all23_slca)):
+        s_arr = np.array(social) * H2_BATCH_KG
+        climate_sensitivity[f"results_{key}"] = run_smaa_comparison(
+            W, regimes, h2_opts, e_printed, cost, s_arr, e_printed, cost, s_arr, pro_indices=[1, 2]
+        )
+
     # Flat CSV table for Supporting Information (Online Resource 1)
     rows = []
     case_specs = [
@@ -537,7 +555,9 @@ def main() -> None:
             "sources": [
                 "Wulf, Zapp, Schreiber, & Kuckshinrichs (2022), https://doi.org/10.1007/978-3-030-77127-0_9",
                 "Kuckshinrichs, Ketelaer, & Koj (2017), https://doi.org/10.3389/fenrg.2017.00001",
+                "Wulf, Zapp, Schreiber, & Kuckshinrichs (2021), https://doi.org/10.3390/su13137009 (climate change)",
             ],
+            "sensitivity_climate_as_printed_2022": climate_sensitivity,
             "batch_kg_h2": H2_BATCH_KG,
             "electricity_kwh_per_kg": H2_KWH_PER_KG,
             "lcoh_eur_per_kg": dict(zip(["DE", "AT", "ES"], H2_LCOH_EUR_PER_KG)),

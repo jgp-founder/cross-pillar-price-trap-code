@@ -45,8 +45,398 @@
   "benchmark_1_european_hydrogen": {
     "sources": [
       "Wulf, Zapp, Schreiber, & Kuckshinrichs (2022), https://doi.org/10.1007/978-3-030-77127-0_9",
-      "Kuckshinrichs, Ketelaer, & Koj (2017), https://doi.org/10.3389/fenrg.2017.00001"
+      "Kuckshinrichs, Ketelaer, & Koj (2017), https://doi.org/10.3389/fenrg.2017.00001",
+      "Wulf, Zapp, Schreiber, & Kuckshinrichs (2021), https://doi.org/10.3390/su13137009 (climate change)"
     ],
+    "sensitivity_climate_as_printed_2022": {
+      "ilcd_14_env_index_vs_DE": [
+        1.0,
+        0.5889,
+        0.9814
+      ],
+      "results_fair_salary": {
+        "normalized_pillars": {
+          "Germany (3.64 EUR/kg)": {
+            "E_rel": 1.0,
+            "C_rel": 1.0,
+            "S_rel": 1.0
+          },
+          "Austria (4.22 EUR/kg)": {
+            "E_rel": 0.5889,
+            "C_rel": 1.1593,
+            "S_rel": 1.4158
+          },
+          "Spain (4.31 EUR/kg)": {
+            "E_rel": 0.9814,
+            "C_rel": 1.1841,
+            "S_rel": 0.4212
+          }
+        },
+        "by_regime": {
+          "Global_Simplex": {
+            "Truth": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 13.05,
+                "Austria (4.22 EUR/kg)": 24.89,
+                "Spain (4.31 EUR/kg)": 62.06
+              },
+              "pro_sustainability_b1_pct": 86.95,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier1_UBL_Monetary": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 100.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.0,
+              "wrong_choice_wsm_pct": 86.95,
+              "wrong_choice_topsis_pct": 91.51
+            },
+            "Tier2_UBL_Quantity": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 48.3,
+                "Austria (4.22 EUR/kg)": 51.7,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 51.7,
+              "wrong_choice_wsm_pct": 63.27,
+              "wrong_choice_topsis_pct": 62.53
+            },
+            "Tier3_UBL_ItemProp": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 13.05,
+                "Austria (4.22 EUR/kg)": 24.89,
+                "Spain (4.31 EUR/kg)": 62.06
+              },
+              "pro_sustainability_b1_pct": 86.95,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            }
+          },
+          "Balanced_ESG": {
+            "Truth": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 0.0,
+                "Austria (4.22 EUR/kg)": 1.82,
+                "Spain (4.31 EUR/kg)": 98.18
+              },
+              "pro_sustainability_b1_pct": 100.0,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier1_UBL_Monetary": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 100.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.0,
+              "wrong_choice_wsm_pct": 100.0,
+              "wrong_choice_topsis_pct": 100.0
+            },
+            "Tier2_UBL_Quantity": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 36.62,
+                "Austria (4.22 EUR/kg)": 63.38,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 63.38,
+              "wrong_choice_wsm_pct": 98.18,
+              "wrong_choice_topsis_pct": 94.54
+            },
+            "Tier3_UBL_ItemProp": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 0.0,
+                "Austria (4.22 EUR/kg)": 1.82,
+                "Spain (4.31 EUR/kg)": 98.18
+              },
+              "pro_sustainability_b1_pct": 100.0,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            }
+          },
+          "Climate_Regulator": {
+            "Truth": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 0.0,
+                "Austria (4.22 EUR/kg)": 59.54,
+                "Spain (4.31 EUR/kg)": 40.46
+              },
+              "pro_sustainability_b1_pct": 100.0,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier1_UBL_Monetary": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 100.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.0,
+              "wrong_choice_wsm_pct": 100.0,
+              "wrong_choice_topsis_pct": 100.0
+            },
+            "Tier2_UBL_Quantity": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 0.0,
+                "Austria (4.22 EUR/kg)": 100.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 100.0,
+              "wrong_choice_wsm_pct": 40.46,
+              "wrong_choice_topsis_pct": 32.02
+            },
+            "Tier3_UBL_ItemProp": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 0.0,
+                "Austria (4.22 EUR/kg)": 59.54,
+                "Spain (4.31 EUR/kg)": 40.46
+              },
+              "pro_sustainability_b1_pct": 100.0,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            }
+          },
+          "Worker_MSME_Advocate": {
+            "Truth": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 0.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 100.0
+              },
+              "pro_sustainability_b1_pct": 100.0,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier1_UBL_Monetary": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 100.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.0,
+              "wrong_choice_wsm_pct": 100.0,
+              "wrong_choice_topsis_pct": 100.0
+            },
+            "Tier2_UBL_Quantity": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 70.19,
+                "Austria (4.22 EUR/kg)": 29.81,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 29.81,
+              "wrong_choice_wsm_pct": 100.0,
+              "wrong_choice_topsis_pct": 100.0
+            },
+            "Tier3_UBL_ItemProp": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 0.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 100.0
+              },
+              "pro_sustainability_b1_pct": 100.0,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            }
+          }
+        },
+        "prop1_eq3_predicted_inv_pct": 86.95,
+        "prop1_eq3_observed_inv_pct": 86.95
+      },
+      "results_all23_psilca": {
+        "normalized_pillars": {
+          "Germany (3.64 EUR/kg)": {
+            "E_rel": 1.0,
+            "C_rel": 1.0,
+            "S_rel": 1.0
+          },
+          "Austria (4.22 EUR/kg)": {
+            "E_rel": 0.5889,
+            "C_rel": 1.1593,
+            "S_rel": 1.4505
+          },
+          "Spain (4.31 EUR/kg)": {
+            "E_rel": 0.9814,
+            "C_rel": 1.1841,
+            "S_rel": 1.6059
+          }
+        },
+        "by_regime": {
+          "Global_Simplex": {
+            "Truth": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 65.63,
+                "Austria (4.22 EUR/kg)": 34.37,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 34.37,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier1_UBL_Monetary": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 100.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.0,
+              "wrong_choice_wsm_pct": 34.37,
+              "wrong_choice_topsis_pct": 47.79
+            },
+            "Tier2_UBL_Quantity": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 48.3,
+                "Austria (4.22 EUR/kg)": 51.7,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 51.7,
+              "wrong_choice_wsm_pct": 17.33,
+              "wrong_choice_topsis_pct": 14.93
+            },
+            "Tier3_UBL_ItemProp": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 65.63,
+                "Austria (4.22 EUR/kg)": 34.37,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 34.37,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            }
+          },
+          "Balanced_ESG": {
+            "Truth": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 81.53,
+                "Austria (4.22 EUR/kg)": 18.47,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 18.47,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier1_UBL_Monetary": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 100.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.0,
+              "wrong_choice_wsm_pct": 18.47,
+              "wrong_choice_topsis_pct": 57.85
+            },
+            "Tier2_UBL_Quantity": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 36.62,
+                "Austria (4.22 EUR/kg)": 63.38,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 63.38,
+              "wrong_choice_wsm_pct": 44.91,
+              "wrong_choice_topsis_pct": 42.02
+            },
+            "Tier3_UBL_ItemProp": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 81.53,
+                "Austria (4.22 EUR/kg)": 18.47,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 18.47,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            }
+          },
+          "Climate_Regulator": {
+            "Truth": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 6.18,
+                "Austria (4.22 EUR/kg)": 93.82,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 93.82,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier1_UBL_Monetary": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 100.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.0,
+              "wrong_choice_wsm_pct": 93.82,
+              "wrong_choice_topsis_pct": 100.0
+            },
+            "Tier2_UBL_Quantity": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 0.0,
+                "Austria (4.22 EUR/kg)": 100.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 100.0,
+              "wrong_choice_wsm_pct": 6.18,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier3_UBL_ItemProp": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 6.18,
+                "Austria (4.22 EUR/kg)": 93.82,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 93.82,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            }
+          },
+          "Worker_MSME_Advocate": {
+            "Truth": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 99.38,
+                "Austria (4.22 EUR/kg)": 0.62,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.62,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            },
+            "Tier1_UBL_Monetary": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 100.0,
+                "Austria (4.22 EUR/kg)": 0.0,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.0,
+              "wrong_choice_wsm_pct": 0.62,
+              "wrong_choice_topsis_pct": 8.33
+            },
+            "Tier2_UBL_Quantity": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 70.19,
+                "Austria (4.22 EUR/kg)": 29.81,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 29.81,
+              "wrong_choice_wsm_pct": 29.18,
+              "wrong_choice_topsis_pct": 39.55
+            },
+            "Tier3_UBL_ItemProp": {
+              "b1_pct": {
+                "Germany (3.64 EUR/kg)": 99.38,
+                "Austria (4.22 EUR/kg)": 0.62,
+                "Spain (4.31 EUR/kg)": 0.0
+              },
+              "pro_sustainability_b1_pct": 0.62,
+              "wrong_choice_wsm_pct": 0.0,
+              "wrong_choice_topsis_pct": 0.0
+            }
+          }
+        },
+        "prop1_eq3_predicted_inv_pct": 34.37,
+        "prop1_eq3_observed_inv_pct": 34.37
+      }
+    },
     "batch_kg_h2": 1000.0,
     "electricity_kwh_per_kg": 53.9,
     "lcoh_eur_per_kg": {
@@ -56,8 +446,8 @@
     },
     "ilcd_14_env_index_vs_DE": {
       "DE": 1.0,
-      "AT": 0.5889,
-      "ES": 0.9814
+      "AT": 0.5419,
+      "ES": 0.9488
     },
     "fair_salary_med_rh_per_kg": {
       "DE": 5.46,
@@ -72,15 +462,15 @@
     "prop3_vs_DE": {
       "AT_vs_DE": {
         "pi_premium": 0.1593,
-        "alpha_env_reduction": 0.4111,
+        "alpha_env_reduction": 0.4581,
         "beta_fair_salary_reduction": -0.4158,
         "prop3_p_star_equal_weights": null
       },
       "ES_vs_DE": {
         "pi_premium": 0.1841,
-        "alpha_env_reduction": 0.0186,
+        "alpha_env_reduction": 0.0512,
         "beta_fair_salary_reduction": 0.5788,
-        "prop3_p_star_equal_weights": 0.5719
+        "prop3_p_star_equal_weights": 0.5532
       }
     },
     "results_fair_salary": {
@@ -91,12 +481,12 @@
           "S_rel": 1.0
         },
         "Austria (4.22 EUR/kg)": {
-          "E_rel": 0.5889,
+          "E_rel": 0.5419,
           "C_rel": 1.1593,
           "S_rel": 1.4158
         },
         "Spain (4.31 EUR/kg)": {
-          "E_rel": 0.9814,
+          "E_rel": 0.9488,
           "C_rel": 1.1841,
           "S_rel": 0.4212
         }
@@ -105,11 +495,11 @@
         "Global_Simplex": {
           "Truth": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 13.05,
-              "Austria (4.22 EUR/kg)": 24.89,
-              "Spain (4.31 EUR/kg)": 62.06
+              "Germany (3.64 EUR/kg)": 11.7,
+              "Austria (4.22 EUR/kg)": 26.21,
+              "Spain (4.31 EUR/kg)": 62.09
             },
-            "pro_sustainability_b1_pct": 86.95,
+            "pro_sustainability_b1_pct": 88.3,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           },
@@ -120,26 +510,26 @@
               "Spain (4.31 EUR/kg)": 0.0
             },
             "pro_sustainability_b1_pct": 0.0,
-            "wrong_choice_wsm_pct": 86.95,
-            "wrong_choice_topsis_pct": 91.51
+            "wrong_choice_wsm_pct": 88.3,
+            "wrong_choice_topsis_pct": 92.35
           },
           "Tier2_UBL_Quantity": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 48.3,
-              "Austria (4.22 EUR/kg)": 51.7,
+              "Germany (3.64 EUR/kg)": 45.29,
+              "Austria (4.22 EUR/kg)": 54.71,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 51.7,
-            "wrong_choice_wsm_pct": 63.27,
-            "wrong_choice_topsis_pct": 62.53
+            "pro_sustainability_b1_pct": 54.71,
+            "wrong_choice_wsm_pct": 63.0,
+            "wrong_choice_topsis_pct": 60.73
           },
           "Tier3_UBL_ItemProp": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 13.05,
-              "Austria (4.22 EUR/kg)": 24.89,
-              "Spain (4.31 EUR/kg)": 62.06
+              "Germany (3.64 EUR/kg)": 11.7,
+              "Austria (4.22 EUR/kg)": 26.21,
+              "Spain (4.31 EUR/kg)": 62.09
             },
-            "pro_sustainability_b1_pct": 86.95,
+            "pro_sustainability_b1_pct": 88.3,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           }
@@ -148,8 +538,8 @@
           "Truth": {
             "b1_pct": {
               "Germany (3.64 EUR/kg)": 0.0,
-              "Austria (4.22 EUR/kg)": 1.82,
-              "Spain (4.31 EUR/kg)": 98.18
+              "Austria (4.22 EUR/kg)": 2.51,
+              "Spain (4.31 EUR/kg)": 97.49
             },
             "pro_sustainability_b1_pct": 100.0,
             "wrong_choice_wsm_pct": 0.0,
@@ -167,19 +557,19 @@
           },
           "Tier2_UBL_Quantity": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 36.62,
-              "Austria (4.22 EUR/kg)": 63.38,
+              "Germany (3.64 EUR/kg)": 27.76,
+              "Austria (4.22 EUR/kg)": 72.24,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 63.38,
-            "wrong_choice_wsm_pct": 98.18,
-            "wrong_choice_topsis_pct": 94.54
+            "pro_sustainability_b1_pct": 72.24,
+            "wrong_choice_wsm_pct": 97.49,
+            "wrong_choice_topsis_pct": 90.33
           },
           "Tier3_UBL_ItemProp": {
             "b1_pct": {
               "Germany (3.64 EUR/kg)": 0.0,
-              "Austria (4.22 EUR/kg)": 1.82,
-              "Spain (4.31 EUR/kg)": 98.18
+              "Austria (4.22 EUR/kg)": 2.51,
+              "Spain (4.31 EUR/kg)": 97.49
             },
             "pro_sustainability_b1_pct": 100.0,
             "wrong_choice_wsm_pct": 0.0,
@@ -190,8 +580,8 @@
           "Truth": {
             "b1_pct": {
               "Germany (3.64 EUR/kg)": 0.0,
-              "Austria (4.22 EUR/kg)": 59.54,
-              "Spain (4.31 EUR/kg)": 40.46
+              "Austria (4.22 EUR/kg)": 61.43,
+              "Spain (4.31 EUR/kg)": 38.57
             },
             "pro_sustainability_b1_pct": 100.0,
             "wrong_choice_wsm_pct": 0.0,
@@ -214,14 +604,14 @@
               "Spain (4.31 EUR/kg)": 0.0
             },
             "pro_sustainability_b1_pct": 100.0,
-            "wrong_choice_wsm_pct": 40.46,
-            "wrong_choice_topsis_pct": 32.02
+            "wrong_choice_wsm_pct": 38.57,
+            "wrong_choice_topsis_pct": 27.61
           },
           "Tier3_UBL_ItemProp": {
             "b1_pct": {
               "Germany (3.64 EUR/kg)": 0.0,
-              "Austria (4.22 EUR/kg)": 59.54,
-              "Spain (4.31 EUR/kg)": 40.46
+              "Austria (4.22 EUR/kg)": 61.43,
+              "Spain (4.31 EUR/kg)": 38.57
             },
             "pro_sustainability_b1_pct": 100.0,
             "wrong_choice_wsm_pct": 0.0,
@@ -251,11 +641,11 @@
           },
           "Tier2_UBL_Quantity": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 70.19,
-              "Austria (4.22 EUR/kg)": 29.81,
+              "Germany (3.64 EUR/kg)": 65.65,
+              "Austria (4.22 EUR/kg)": 34.35,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 29.81,
+            "pro_sustainability_b1_pct": 34.35,
             "wrong_choice_wsm_pct": 100.0,
             "wrong_choice_topsis_pct": 100.0
           },
@@ -271,8 +661,8 @@
           }
         }
       },
-      "prop1_eq3_predicted_inv_pct": 86.95,
-      "prop1_eq3_observed_inv_pct": 86.95
+      "prop1_eq3_predicted_inv_pct": 88.3,
+      "prop1_eq3_observed_inv_pct": 88.3
     },
     "results_all23_psilca": {
       "normalized_pillars": {
@@ -282,12 +672,12 @@
           "S_rel": 1.0
         },
         "Austria (4.22 EUR/kg)": {
-          "E_rel": 0.5889,
+          "E_rel": 0.5419,
           "C_rel": 1.1593,
           "S_rel": 1.4505
         },
         "Spain (4.31 EUR/kg)": {
-          "E_rel": 0.9814,
+          "E_rel": 0.9488,
           "C_rel": 1.1841,
           "S_rel": 1.6059
         }
@@ -296,11 +686,11 @@
         "Global_Simplex": {
           "Truth": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 65.63,
-              "Austria (4.22 EUR/kg)": 34.37,
+              "Germany (3.64 EUR/kg)": 62.62,
+              "Austria (4.22 EUR/kg)": 37.38,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 34.37,
+            "pro_sustainability_b1_pct": 37.38,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           },
@@ -311,26 +701,26 @@
               "Spain (4.31 EUR/kg)": 0.0
             },
             "pro_sustainability_b1_pct": 0.0,
-            "wrong_choice_wsm_pct": 34.37,
-            "wrong_choice_topsis_pct": 47.79
+            "wrong_choice_wsm_pct": 37.38,
+            "wrong_choice_topsis_pct": 51.53
           },
           "Tier2_UBL_Quantity": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 48.3,
-              "Austria (4.22 EUR/kg)": 51.7,
+              "Germany (3.64 EUR/kg)": 45.29,
+              "Austria (4.22 EUR/kg)": 54.71,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 51.7,
+            "pro_sustainability_b1_pct": 54.71,
             "wrong_choice_wsm_pct": 17.33,
-            "wrong_choice_topsis_pct": 14.93
+            "wrong_choice_topsis_pct": 14.51
           },
           "Tier3_UBL_ItemProp": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 65.63,
-              "Austria (4.22 EUR/kg)": 34.37,
+              "Germany (3.64 EUR/kg)": 62.62,
+              "Austria (4.22 EUR/kg)": 37.38,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 34.37,
+            "pro_sustainability_b1_pct": 37.38,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           }
@@ -338,11 +728,11 @@
         "Balanced_ESG": {
           "Truth": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 81.53,
-              "Austria (4.22 EUR/kg)": 18.47,
+              "Germany (3.64 EUR/kg)": 74.31,
+              "Austria (4.22 EUR/kg)": 25.69,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 18.47,
+            "pro_sustainability_b1_pct": 25.69,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           },
@@ -353,26 +743,26 @@
               "Spain (4.31 EUR/kg)": 0.0
             },
             "pro_sustainability_b1_pct": 0.0,
-            "wrong_choice_wsm_pct": 18.47,
-            "wrong_choice_topsis_pct": 57.85
+            "wrong_choice_wsm_pct": 25.69,
+            "wrong_choice_topsis_pct": 68.28
           },
           "Tier2_UBL_Quantity": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 36.62,
-              "Austria (4.22 EUR/kg)": 63.38,
+              "Germany (3.64 EUR/kg)": 27.76,
+              "Austria (4.22 EUR/kg)": 72.24,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 63.38,
-            "wrong_choice_wsm_pct": 44.91,
-            "wrong_choice_topsis_pct": 42.02
+            "pro_sustainability_b1_pct": 72.24,
+            "wrong_choice_wsm_pct": 46.55,
+            "wrong_choice_topsis_pct": 31.72
           },
           "Tier3_UBL_ItemProp": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 81.53,
-              "Austria (4.22 EUR/kg)": 18.47,
+              "Germany (3.64 EUR/kg)": 74.31,
+              "Austria (4.22 EUR/kg)": 25.69,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 18.47,
+            "pro_sustainability_b1_pct": 25.69,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           }
@@ -380,11 +770,11 @@
         "Climate_Regulator": {
           "Truth": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 6.18,
-              "Austria (4.22 EUR/kg)": 93.82,
+              "Germany (3.64 EUR/kg)": 2.61,
+              "Austria (4.22 EUR/kg)": 97.39,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 93.82,
+            "pro_sustainability_b1_pct": 97.39,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           },
@@ -395,7 +785,7 @@
               "Spain (4.31 EUR/kg)": 0.0
             },
             "pro_sustainability_b1_pct": 0.0,
-            "wrong_choice_wsm_pct": 93.82,
+            "wrong_choice_wsm_pct": 97.39,
             "wrong_choice_topsis_pct": 100.0
           },
           "Tier2_UBL_Quantity": {
@@ -405,16 +795,16 @@
               "Spain (4.31 EUR/kg)": 0.0
             },
             "pro_sustainability_b1_pct": 100.0,
-            "wrong_choice_wsm_pct": 6.18,
+            "wrong_choice_wsm_pct": 2.61,
             "wrong_choice_topsis_pct": 0.0
           },
           "Tier3_UBL_ItemProp": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 6.18,
-              "Austria (4.22 EUR/kg)": 93.82,
+              "Germany (3.64 EUR/kg)": 2.61,
+              "Austria (4.22 EUR/kg)": 97.39,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 93.82,
+            "pro_sustainability_b1_pct": 97.39,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           }
@@ -422,11 +812,11 @@
         "Worker_MSME_Advocate": {
           "Truth": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 99.38,
-              "Austria (4.22 EUR/kg)": 0.62,
+              "Germany (3.64 EUR/kg)": 98.46,
+              "Austria (4.22 EUR/kg)": 1.54,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 0.62,
+            "pro_sustainability_b1_pct": 1.54,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           },
@@ -437,33 +827,33 @@
               "Spain (4.31 EUR/kg)": 0.0
             },
             "pro_sustainability_b1_pct": 0.0,
-            "wrong_choice_wsm_pct": 0.62,
-            "wrong_choice_topsis_pct": 8.33
+            "wrong_choice_wsm_pct": 1.54,
+            "wrong_choice_topsis_pct": 12.86
           },
           "Tier2_UBL_Quantity": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 70.19,
-              "Austria (4.22 EUR/kg)": 29.81,
+              "Germany (3.64 EUR/kg)": 65.65,
+              "Austria (4.22 EUR/kg)": 34.35,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 29.81,
-            "wrong_choice_wsm_pct": 29.18,
-            "wrong_choice_topsis_pct": 39.55
+            "pro_sustainability_b1_pct": 34.35,
+            "wrong_choice_wsm_pct": 32.81,
+            "wrong_choice_topsis_pct": 40.51
           },
           "Tier3_UBL_ItemProp": {
             "b1_pct": {
-              "Germany (3.64 EUR/kg)": 99.38,
-              "Austria (4.22 EUR/kg)": 0.62,
+              "Germany (3.64 EUR/kg)": 98.46,
+              "Austria (4.22 EUR/kg)": 1.54,
               "Spain (4.31 EUR/kg)": 0.0
             },
-            "pro_sustainability_b1_pct": 0.62,
+            "pro_sustainability_b1_pct": 1.54,
             "wrong_choice_wsm_pct": 0.0,
             "wrong_choice_topsis_pct": 0.0
           }
         }
       },
-      "prop1_eq3_predicted_inv_pct": 34.37,
-      "prop1_eq3_observed_inv_pct": 34.37
+      "prop1_eq3_predicted_inv_pct": 37.38,
+      "prop1_eq3_observed_inv_pct": 37.38
     }
   }
 }

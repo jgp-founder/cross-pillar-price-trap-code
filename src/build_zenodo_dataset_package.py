@@ -1,5 +1,5 @@
 """Build and validate a Frictionless Data Package v1.0 (`datapackage.json`) and a standalone,
-checksum-verified Zenodo Dataset archive (`dist/peppol-lcsa-units-and-procurement-dataset-v1.1.0.zip`)
+checksum-verified Zenodo Dataset archive (`dist/peppol-lcsa-units-and-procurement-dataset-v1.2.0.zip`)
 packaging the reusable empirical data products of JIE Study 3:
 
   1. 2,162-unit UN/ECE Rec 20/21 LCSA usability concordance (`data/unece_rec20_lcsa_concordance.csv`)
@@ -22,8 +22,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DP = ROOT / "datapackage.json"
 DIST_DIR = ROOT / "dist"
-OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.1.0.zip"
-OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.2.0.zip"
+OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.2.0.zip"
+OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.3.0.zip"
 ZENODO_META = ROOT / ".zenodo.dataset.json"
 ZENODO_SW_META = ROOT / ".zenodo.json"
 
@@ -129,7 +129,7 @@ def main() -> None:
             description=(
                 "Selection shares and wrong-choice rates across Truth, Tier 1 (spend), Tier 2 (supplier environmental data + "
                 "spend-based social score), and Tier 3 (published results carried in Peppol-valid item attributes) for "
-                "European electrolytic hydrogen (Wulf et al., 2022)."
+                "European electrolytic hydrogen (Wulf et al., 2022; climate change per site from Wulf et al., 2021)."
             ),
             fields=[
                 {"name": "benchmark", "type": "string", "description": "Published case and indicator specification"},
@@ -171,7 +171,7 @@ def main() -> None:
             fmt="json",
             mediatype="application/json",
             title="Detailed JSON Summary & Peppol XML Audit of the Published 3-Pillar LCSA Case",
-            description="Verbatim published indicators, XML validation status, and full regime-by-tier SMAA results.",
+            description="Published indicators (climate change per site from Wulf et al., 2021), XML validation status, and full regime-by-tier SMAA results.",
         ),
         file_resource(
             name="peppol-lcsa-tier3-schematron-rules",
@@ -214,7 +214,7 @@ def main() -> None:
             "Peppol / UN/ECE Rec 20-21 LCSA Unit Concordance (2,162 Codes), 30,323-Item OCDS Public-Procurement "
             "Unit Audit, and Validated UBL 2.1 Sustainability Benchmark Invoices"
         ),
-        "version": "1.1.0",
+        "version": "1.2.0",
         "created": "2026-11-27",
         "id": "https://doi.org/10.5281/zenodo.24575849",
         "homepage": "https://github.com/jgp-founder/cross-pillar-price-trap-code",
@@ -264,7 +264,7 @@ def main() -> None:
     zenodo_meta = {
         "upload_type": "dataset",
         "title": datapackage["title"],
-        "version": "1.1.0",
+        "version": "1.2.0",
         "publication_date": "2026-11-30",
         "creators": [
             {
@@ -309,7 +309,7 @@ def main() -> None:
             digest = hashlib.sha256(zf.read(res["path"])).hexdigest()
             assert f"sha256:{digest}" == res["hash"], f"Hash mismatch in ZIP for {res['path']}"
 
-    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.2.0.zip`) from tracked git files
+    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.3.0.zip`) from tracked git files
     sw_meta = {
         "upload_type": "software",
         "title": (
@@ -317,7 +317,7 @@ def main() -> None:
             "'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based "
             "Life Cycle Sustainability Assessment'"
         ),
-        "version": "1.2.0",
+        "version": "1.3.0",
         "publication_date": "2026-11-30",
         "creators": zenodo_meta["creators"],
         "license": "MIT",
