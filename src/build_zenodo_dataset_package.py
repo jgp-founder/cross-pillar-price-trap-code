@@ -318,9 +318,24 @@ def main() -> None:
             "Life Cycle Sustainability Assessment'"
         ),
         "version": "1.4.0",
-        "publication_date": "2026-11-30",
+        # No publication_date: Zenodo's GitHub integration then dates each version by its GitHub release
         "creators": zenodo_meta["creators"],
         "license": "MIT",
+        # Zenodo's GitHub integration reads these on every release; it adds the release-tag link itself
+        "related_identifiers": [
+            {
+                "identifier": "10.5281/zenodo.24575849",
+                "relation": "isSupplementedBy",
+                "resource_type": "dataset",
+                "scheme": "doi",
+            },
+            {
+                "identifier": "https://github.com/jgp-founder/cross-pillar-price-trap-code",
+                "relation": "isSupplementTo",
+                "resource_type": "software",
+                "scheme": "url",
+            },
+        ],
         "keywords": datapackage["keywords"] + ["EXIOBASE 3", "SMAA"],
         "description": (
             "End-to-end reproducibility code, SymPy symbolic proofs, OpenPeppol BIS Billing 3.0.22 Saxon-HE "
