@@ -28,6 +28,14 @@
     </sch:rule>
   </sch:pattern>
 
+  <sch:pattern id="LCSA-R1b-supplier-pcf">
+    <sch:rule context="cac:AdditionalItemProperty[starts-with(cbc:Name,'LCSA_PCF') or cbc:NameCode='LCSA_PCF']">
+      <sch:assert id="LCSA-R1b" test="(cbc:Name='LCSA_PCF_KGCO2E' or (cbc:NameCode='LCSA_PCF' and cbc:ValueQuantity/@unitCode='KGM')) and number(cbc:Value) &gt; 0">
+        LCSA-R1b: LCSA_PCF must report line carbon footprint in kg CO2e (LCSA_PCF_KGCO2E) with a positive cbc:Value.
+      </sch:assert>
+    </sch:rule>
+  </sch:pattern>
+
   <sch:pattern id="LCSA-R2-labor-hours">
     <sch:rule context="cac:AdditionalItemProperty[starts-with(cbc:Name,'SLCA_WORK_HOURS') or cbc:NameCode='SLCA_WORK_HOURS']">
       <sch:assert id="LCSA-R2" test="(cbc:Name='SLCA_WORK_HOURS_HUR' or (cbc:NameCode='SLCA_WORK_HOURS' and cbc:ValueQuantity/@unitCode='HUR')) and number(cbc:Value) &gt; 0">

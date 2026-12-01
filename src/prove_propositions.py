@@ -7,11 +7,45 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import numpy as np
 import sympy as sp
 
 ROOT = Path(__file__).resolve().parents[1]
 
 OUT_PATH = ROOT / "data" / "symbolic_proofs_verified.json"
+
+
+def selection_threshold(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi: np.ndarray) -> tuple[int, float]:
+    """Truly best supplier t and the coverage above which the blended estimate also picks it.
+    w = (w_E, w_C, w_S); arrays hold one entry per supplier (baseline-relative alpha, beta, pi)."""
+    B = w[0] * (alpha + pi) + w[2] * (beta + pi)
+    t = int(np.argmin(1.0 + pi - B))
+    cheaper = pi < pi[t]
+    if not cheaper.any():
+        return t, 0.0
+    return t, float(np.max((pi[t] - pi[cheaper]) / (B[t] - B[cheaper])))
+
+
+def verify_selection_threshold(n: int = 20_000, seed: int = 20261126) -> dict[str, int]:
+    """Brute-force check of the iff on random supplier sets: the estimate picks t at coverage p
+    exactly when p exceeds the threshold (draws within 1e-9 of the threshold are skipped)."""
+    rng = np.random.default_rng(seed)
+    checked = failures = 0
+    for _ in range(n):
+        J = int(rng.integers(2, 9))
+        alpha, beta = rng.uniform(-0.6, 0.9, J), rng.uniform(-0.6, 0.9, J)
+        pi = rng.uniform(-0.4, 0.6, J)
+        w = rng.dirichlet([1.0, 1.0, 1.0])
+        t, p_sel = selection_threshold(w, alpha, beta, pi)
+        for p_try in (float(rng.uniform()), min(1.0, p_sel + 1e-6), max(0.0, p_sel - 1e-6), 1.0):
+            if abs(p_try - p_sel) < 1e-9:
+                continue
+            U = 1.0 + pi - p_try * (w[0] * (alpha + pi) + w[2] * (beta + pi))
+            picks_t = int(np.argmin(U)) == t
+            checked += 1
+            failures += picks_t != (p_try > p_sel)
+    assert failures == 0, failures
+    return {"random_supplier_sets": n, "coverage_checks": checked, "failures": int(failures)}
 
 
 def main() -> None:
@@ -44,7 +78,7 @@ def main() -> None:
     # -------------------------------------------------------------------------
     # PROPOSITION 1: Cross-Pillar Dominance Inversion under Spend-Based LCSA
     # -------------------------------------------------------------------------
-    # Under Tier 0 (gross spend S_gross = Q * P0 * (1 + pi_i + tau_i)) or Tier 1 (basic-price spend S_basic = Q * P0 * (1 + pi_i)):
+    # Under Tier 0 (gross spend G_j = Q * P0 * (1 + pi_j) * (1 + tau_j)) or Tier 1 (basic-price spend S_basic = Q * P0 * (1 + pi_j)):
     # Let us prove Tier 1 first (even AFTER perfect tax/freight unbundling tau_f = tau_b = 0!):
     S_basic_base = Q * P0
     S_basic_fair = Q * P0 * (1 + pi)
@@ -83,8 +117,8 @@ def main() -> None:
     # Even simpler: factor pi out:
     delta_disutility_t1_factored = sp.factor(delta_disutility_t1)
 
-    # Also check general Tier 0 with unequal tax/freight wedges tau_f, tau_b:
-    ratio_all_t0 = sp.simplify((1 + pi + tau_f) / (1 + tau_b))
+    # Also check general Tier 0 with unequal multiplicative tax/freight wedges tau_f, tau_b:
+    ratio_all_t0 = sp.simplify((1 + pi) * (1 + tau_f) / (1 + tau_b))
 
     # Ground-truth weighted disutility difference (Fair minus Base, normalized to Base = 1):
     # Fair beats Base in truth iff delta_true < 0:
@@ -153,6 +187,28 @@ def main() -> None:
     # Also solve minimum p_Q* needed just to make estimated E_fair < E_base (environmental directionality flip):
     p_Q_flip_E = sp.simplify(sp.solve(sp.Eq(rel_E_partial, 1), p_Q)[0])
     p_L_flip_S = sp.simplify(sp.solve(sp.Eq(rel_S_partial, 1), p_L)[0])
+
+    # -------------------------------------------------------------------------
+    # PROPOSITION 3(b): several suppliers (common coverage p, accurate covered data)
+    # U_j(p) = (1 + pi_j) - p * B_j, with B_j = w_E (alpha_j + pi_j) + w_S (beta_j + pi_j)
+    # -------------------------------------------------------------------------
+    w_C3 = 1 - w_E - w_S
+    pi_j, al_j, be_j = sp.symbols("pi_j alpha_j beta_j", real=True)
+    pi_t, al_t, be_t = sp.symbols("pi_t alpha_t beta_t", real=True)
+
+    def _blended(pi_x, al_x, be_x):
+        return (
+            w_E * (p * (1 - al_x) + (1 - p) * (1 + pi_x))
+            + w_C3 * (1 + pi_x)
+            + w_S * (p * (1 - be_x) + (1 - p) * (1 + pi_x))
+        )
+
+    B_j = w_E * (al_j + pi_j) + w_S * (be_j + pi_j)
+    B_t = w_E * (al_t + pi_t) + w_S * (be_t + pi_t)
+    assert sp.expand(_blended(pi_j, al_j, be_j) - ((1 + pi_j) - p * B_j)) == 0
+    gap = sp.expand(_blended(pi_j, al_j, be_j) - _blended(pi_t, al_t, be_t))
+    assert sp.expand(gap - (p * (B_t - B_j) - (pi_t - pi_j))) == 0
+    selection_checks = verify_selection_threshold()
 
     # -------------------------------------------------------------------------
     # EXTENSIONS: Rank-1 Matrix Collapse, SMAA Inversion Identity,
@@ -324,6 +380,11 @@ def main() -> None:
             "min_pL_given_full_pQ": str(p_L_star_given_pQ1),
             "latex_p_star_sym": sp.latex(p_star_sym),
             "latex_pQ_flip_E": sp.latex(p_Q_flip_E),
+        },
+        "proposition_3b_selection": {
+            "blended_score": "(1 + pi_j) - p * (w_E*(alpha_j + pi_j) + w_S*(beta_j + pi_j))",
+            "threshold": "max(0, max over suppliers j cheaper than t of (pi_t - pi_j)/(B_t - B_j))",
+            **selection_checks,
         },
         "analytical_extensions": {
             "tier1_rank_ratio_norm": int(U_ratio.rank()),

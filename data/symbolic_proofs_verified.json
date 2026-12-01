@@ -5,7 +5,7 @@
       "C_hat_ratio": "pi + 1",
       "S_hat_ratio": "pi + 1"
     },
-    "tier0_ratio_with_tax_freight_wedges": "(pi + tau_f + 1)/(tau_b + 1)",
+    "tier0_ratio_with_tax_freight_wedges": "(pi + 1)*(tau_f + 1)/(tau_b + 1)",
     "relative_bias_multiplier_E": "(-pi - 1)/(alpha - 1)",
     "relative_bias_multiplier_S": "(-pi - 1)/(beta - 1)",
     "weighted_disutility_gap_tier1": "pi*(w_C + w_E + w_S)",
@@ -30,6 +30,13 @@
     "min_pL_given_full_pQ": "(-alpha*w_E + pi*w_C + pi*w_S)/(w_S*(beta + pi))",
     "latex_p_star_sym": "\\frac{\\pi}{\\alpha w_{E} + \\beta w_{S} + \\pi w_{E} + \\pi w_{S}}",
     "latex_pQ_flip_E": "\\frac{\\pi}{\\alpha + \\pi}"
+  },
+  "proposition_3b_selection": {
+    "blended_score": "(1 + pi_j) - p * (w_E*(alpha_j + pi_j) + w_S*(beta_j + pi_j))",
+    "threshold": "max(0, max over suppliers j cheaper than t of (pi_t - pi_j)/(B_t - B_j))",
+    "random_supplier_sets": 20000,
+    "coverage_checks": 71518,
+    "failures": 0
   },
   "analytical_extensions": {
     "tier1_rank_ratio_norm": 1,

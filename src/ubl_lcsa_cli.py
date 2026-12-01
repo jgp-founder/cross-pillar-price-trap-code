@@ -8,14 +8,15 @@ Usage:
 
 For each UBL 2.1 XML invoice (and aggregated across a batch), the tool:
   1. Validates official OASIS UBL-Invoice-2.1.xsd conformance (W3C XMLSchema);
-  2. Evaluates the 4-pattern ISO Schematron governance profile (LCSA-R1..R4b);
+  2. Evaluates the 6-pattern ISO Schematron governance profile (LCSA-R0..R4b);
   3. Audits line-level unitCode semantics against the 2,162-code UN/ECE Rec 20/21 concordance;
   4. Computes spend-weighted environmental completeness (p_Q) and labor/wage completeness (p_L)
      both before (Tier 2 native) and after (Tier 3 AdditionalItemProperty) remediation;
   5. Compares coverage with the Proposition 3 (Eq. 8) threshold for each claim and reports permitted vs.
      prohibited claims. Environment-and-cost comparisons use w_S = 0 and hours-and-cost tracking uses
      w_E = 0, each with the buyer's remaining weights rescaled; three-score ranking uses the buyer's
-     weights, with 0.75 as a cautious default floor.
+     weights, with 0.75 as a cautious default floor. Rival bids (--bid) add the several-supplier threshold
+     of Proposition 3(b), Eq. 9.
 """
 from __future__ import annotations
 
@@ -79,7 +80,8 @@ def _first_text(el: ET._Element, xpath: str, default: str = "") -> str:
     return (txt or "").strip()
 
 
-# Supplier-specific environmental data: the supplier's own footprint (line total, kg CO2e) or energy inputs.
+# Supplier-specific environmental data: line carbon footprint (kg CO2e) or metered energy use (for
+# electricity-dominated services or processes such as electrolysis paired with a grid/supplier factor).
 SUPPLIER_ENV_CODES = {"LCSA_PCF", "LCSA_ENERGY_USE"}
 LCSA_KEYS = PHYSICAL_PROP_CODES | {"LCSA_PCF", "SLCA_WORK_HOURS", "SLCA_WAGE_RATIO"}
 
@@ -124,6 +126,24 @@ def compute_prop3_threshold(
     }
 
 
+def compute_selection_threshold(
+    bids: list[tuple[float, float, float]],
+    pi: float,
+    alpha: float,
+    beta: float,
+    w_e: float,
+    w_s: float,
+) -> float:
+    """Proposition 3(b), Eq. 9: coverage above which the estimate picks the truly best supplier among this
+    supplier (alpha, beta, pi), the sector-average reference (0, 0, 0) and the other bids (alpha, beta, pi)."""
+    options = [(alpha, beta, pi), (0.0, 0.0, 0.0), *bids]
+    B = [w_e * (a + p) + w_s * (b + p) for a, b, p in options]
+    t = min(range(len(options)), key=lambda j: 1.0 + options[j][2] - B[j])
+    pi_t = options[t][2]
+    ratios = [(pi_t - o[2]) / (B[t] - B[j]) for j, o in enumerate(options) if o[2] < pi_t]
+    return round(max([0.0, *ratios]), 4)
+
+
 def _covers(p: float, threshold: float) -> bool:
     """Coverage must exceed the threshold; full coverage always qualifies (estimate equals truth)."""
     return p > threshold or p >= 1.0
@@ -143,16 +163,27 @@ def classify_decision_readiness(
             "permitted_uses": ["None — fix UBL 2.1 XMLSchema syntax errors first"],
             "prohibited_uses": ["All spend-based or hybrid LCSA calculations"],
         }
-    floor = max(thresholds["three_score_cautious_default"], thresholds["p_star_three_score"])
+    has_bids = "p_star_selection" in thresholds
+    floor = max(
+        thresholds["three_score_cautious_default"],
+        thresholds["p_star_three_score"],
+        thresholds.get("p_star_selection", 0.0),
+    )
     if p_q >= floor and p_l >= floor and not failed_rules:
         return {
             "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",
             "permitted_uses": [
-                "Within-sector comparative supplier selection & MCDA/SMAA tenders",
-                "Comparison on emissions, cost, working hours and wage level (verified supplier data only)",
+                (
+                    "Within-sector selection among the listed bids (Eq. 9)"
+                    if has_bids
+                    else "Comparing this supplier with the sector-average reference supplier (Eq. 8); "
+                    "list rival bids with --bid before choosing among several suppliers"
+                ),
+                "Comparison on emissions, cost, and working hours, with wage ratios carried and checked (not yet used in scoring)",
             ],
             "prohibited_uses": [
                 "Claiming cradle-to-gate Tier-2+ primary differentiation without upstream DPP linkage",
+                "Claims on UNEP (2020) social subcategories beyond working time and fair salary, or regulatory compliance claims",
             ],
         }
     if _covers(p_q, thresholds["p_Q_env_cost_min"]):
@@ -330,11 +361,14 @@ def audit_batch(
     beta: float = 0.44,
     w_e: float = 1.0 / 3.0,
     w_s: float = 1.0 / 3.0,
+    bids: list[tuple[float, float, float]] | None = None,
 ) -> dict[str, Any]:
     xsd = ET.XMLSchema(ET.parse(str(ensure_full_ubl_xsd_tree())))
     sch = isoschematron.Schematron(ET.parse(str(SCH_PATH)), store_report=True, store_schematron=False)
     concordance = load_concordance()
     thresholds = compute_prop3_threshold(pi=pi, alpha=alpha, beta=beta, w_e=w_e, w_s=w_s)
+    if bids:
+        thresholds["p_star_selection"] = compute_selection_threshold(bids, pi, alpha, beta, w_e, w_s)
 
     xml_files: list[Path] = []
     for p in paths:
@@ -388,11 +422,19 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--beta", type=float, default=0.44, help="Expected social risk reduction beta (default: 0.44)")
     parser.add_argument("--w-e", type=float, default=1.0 / 3.0, help="Buyer's environmental weight (default: 1/3)")
     parser.add_argument("--w-s", type=float, default=1.0 / 3.0, help="Buyer's social weight (default: 1/3)")
+    parser.add_argument("--bid", action="append", default=[], metavar="ALPHA,BETA,PI",
+                        help="A rival bid as alpha,beta,pi relative to the sector average (repeatable)")
     parser.add_argument("--json-out", type=str, default="", help="Optional path to save full JSON diagnostic report")
     parser.add_argument("--self-test", action="store_true", help="Run deterministic self-test on sample Tier 3 UBL invoice")
     args = parser.parse_args(argv)
     if args.w_e < 0 or args.w_s < 0 or args.w_e + args.w_s > 1 + 1e-9:
         parser.error("--w-e and --w-s must be non-negative and sum to at most 1")
+    bids = []
+    for text in args.bid:
+        parts = text.split(",")
+        if len(parts) != 3:
+            parser.error("--bid expects ALPHA,BETA,PI, for example --bid=0.36,0.04,0.13")
+        bids.append((float(parts[0]), float(parts[1]), float(parts[2])))
 
     if args.self_test or not args.paths:
         res = audit_batch([SAMPLE_XML], pi=args.pi, alpha=args.alpha, beta=args.beta, w_e=args.w_e, w_s=args.w_s)
@@ -403,6 +445,9 @@ def main(argv: list[str] | None = None) -> None:
         assert classify_decision_readiness(True, [], 0.65, 0.0, 0.0, t)["achieved_tier"].startswith("Tier 1")
         assert classify_decision_readiness(True, [], 0.0, 0.0, 0.60, t)["achieved_tier"].startswith("Tier 2 (Work")
         assert classify_decision_readiness(True, [], 0.80, 0.80, 0.80, t)["achieved_tier"].startswith("Tier 3")
+        # Eq. 9: with no rival beyond the reference it equals Eq. 8.
+        third = 1.0 / 3.0
+        assert compute_selection_threshold([], 0.18, 0.34, 0.44, third, third) == t["p_star_three_score"]
         inv = res["invoice_reports"][0]
         assert inv["ubl21_xsd_valid"] is True
         assert inv["schematron_failed_rules"] == []
@@ -419,7 +464,8 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     res = audit_batch(
-        [Path(p) for p in args.paths], pi=args.pi, alpha=args.alpha, beta=args.beta, w_e=args.w_e, w_s=args.w_s
+        [Path(p) for p in args.paths], pi=args.pi, alpha=args.alpha, beta=args.beta, w_e=args.w_e, w_s=args.w_s,
+        bids=bids,
     )
     out_str = json.dumps(res, indent=2)
     if args.json_out:

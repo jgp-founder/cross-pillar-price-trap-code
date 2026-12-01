@@ -5,7 +5,7 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
   1. Symbolic verification of Propositions 1-3 & Corollary 1 (SymPy)
   2. Audit & classification of 2,162 OpenPeppol UN/ECE Rec 20/21 unit codes
   3. OASIS UBL 2.1 XMLSchema validation & 5-Tier XPath audit
-  4. Executable Schematron profile build + verification (sample passes, 5 mutations rejected),
+  4. Executable Schematron profile build + verification (sample passes, 6 mutations rejected),
      plus official Peppol BIS Billing 3.0.22 (CEN EN 16931 + PEPPOL) validation of the LCSA encodings
   5. 2024 EXIOBASE v3.11.2 9,800-sector multi-pillar LCSA table construction
   6. Seed-locked Monte Carlo LCSA + SMAA simulation and the sensitivity grid
@@ -34,6 +34,7 @@ CORE_SCRIPTS = [
     "src/run_published_empirical_cases.py",
     "src/run_strengthening_upgrades.py",
     "src/run_review_robustness.py",
+    "src/run_input_sensitivity.py",
     "src/build_zenodo_dataset_package.py",
     "src/generate_jie_figures_and_tables.py",
 ]

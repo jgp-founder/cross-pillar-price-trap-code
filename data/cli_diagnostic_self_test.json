@@ -45,11 +45,12 @@
       "decision_governance": {
         "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",
         "permitted_uses": [
-          "Within-sector comparative supplier selection & MCDA/SMAA tenders",
-          "Comparison on emissions, cost, working hours and wage level (verified supplier data only)"
+          "Comparing this supplier with the sector-average reference supplier (Eq. 8); list rival bids with --bid before choosing among several suppliers",
+          "Comparison on emissions, cost, and working hours, with wage ratios carried and checked (not yet used in scoring)"
         ],
         "prohibited_uses": [
-          "Claiming cradle-to-gate Tier-2+ primary differentiation without upstream DPP linkage"
+          "Claiming cradle-to-gate Tier-2+ primary differentiation without upstream DPP linkage",
+          "Claims on UNEP (2020) social subcategories beyond working time and fair salary, or regulatory compliance claims"
         ]
       },
       "lines": [

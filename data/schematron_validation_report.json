@@ -23,6 +23,13 @@
       ],
       "expected_rule": "LCSA-R1"
     },
+    "pcf_wrong_unit": {
+      "xsd_valid": true,
+      "schematron_failed_rules": [
+        "LCSA-R1b"
+      ],
+      "expected_rule": "LCSA-R1b"
+    },
     "work_hours_wrong_unit": {
       "xsd_valid": true,
       "schematron_failed_rules": [

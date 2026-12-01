@@ -2,8 +2,8 @@
 
 Builds schemas/peppol_lcsa_tier3_rules.sch (ISO Schematron, XSLT-1 compatible XPath) whose code
 allowlists are derived from data/unece_rec20_lcsa_concordance.csv, then verifies with lxml:
-  * the Tier 3 sample invoice passes official UBL 2.1 XSD *and* all four LCSA rules;
-  * five mutated invoices stay XSD-valid yet are rejected by exactly the intended rule.
+  * the Tier 3 sample invoice passes official UBL 2.1 XSD *and* all LCSA rules;
+  * six mutated invoices stay XSD-valid yet are rejected by exactly the intended rule.
 
 Writes data/schematron_validation_report.json.
 """
@@ -86,6 +86,14 @@ def build_schematron() -> dict:
     </sch:rule>
   </sch:pattern>
 
+  <sch:pattern id="LCSA-R1b-supplier-pcf">
+    <sch:rule context="cac:AdditionalItemProperty[starts-with(cbc:Name,'LCSA_PCF') or cbc:NameCode='LCSA_PCF']">
+      <sch:assert id="LCSA-R1b" test="(cbc:Name='LCSA_PCF_KGCO2E' or (cbc:NameCode='LCSA_PCF' and cbc:ValueQuantity/@unitCode='KGM')) and number(cbc:Value) &gt; 0">
+        LCSA-R1b: LCSA_PCF must report line carbon footprint in kg CO2e (LCSA_PCF_KGCO2E) with a positive cbc:Value.
+      </sch:assert>
+    </sch:rule>
+  </sch:pattern>
+
   <sch:pattern id="LCSA-R2-labor-hours">
     <sch:rule context="cac:AdditionalItemProperty[starts-with(cbc:Name,'SLCA_WORK_HOURS') or cbc:NameCode='SLCA_WORK_HOURS']">
       <sch:assert id="LCSA-R2" test="(cbc:Name='SLCA_WORK_HOURS_HUR' or (cbc:NameCode='SLCA_WORK_HOURS' and cbc:ValueQuantity/@unitCode='HUR')) and number(cbc:Value) &gt; 0">
@@ -125,6 +133,8 @@ def mutate(doc, name: str):
     if name == "drop_physical_mass_property":
         for e in q(f"{line1}//cac:AdditionalItemProperty[starts-with(cbc:Name,'LCSA_NET_MASS')]"):
             e.getparent().remove(e)
+    elif name == "pcf_wrong_unit":
+        q(f"{line1}//cac:AdditionalItemProperty[starts-with(cbc:Name,'LCSA_PCF')]/cbc:Name")[0].text = "LCSA_PCF_TONNE"
     elif name == "work_hours_wrong_unit":
         q(f"{line1}//cac:AdditionalItemProperty[starts-with(cbc:Name,'SLCA_WORK_HOURS')]/cbc:Name")[0].text = "SLCA_WORK_HOURS_C62"
     elif name == "wage_ratio_without_origin_country":
@@ -142,6 +152,7 @@ def mutate(doc, name: str):
 EXPECTED = {
     "item_attribute_without_value": "LCSA-R0",
     "drop_physical_mass_property": "LCSA-R1",
+    "pcf_wrong_unit": "LCSA-R1b",
     "work_hours_wrong_unit": "LCSA-R2",
     "wage_ratio_without_origin_country": "LCSA-R3",
     "tax_does_not_reconcile": "LCSA-R4a",
@@ -173,7 +184,7 @@ def main() -> None:
     out = {"schematron_file": SCH_PATH.relative_to(ROOT).as_posix(), "materiality_eur": MATERIALITY_EUR, **meta,
            "all_checks_passed": True, "results": results}
     REPORT.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print("Schematron profile built and verified (sample passes; 5/5 mutations caught by intended rule).")
+    print("Schematron profile built and verified (sample passes; 6/6 mutations caught by intended rule).")
     print(json.dumps(out, indent=2))
 
 

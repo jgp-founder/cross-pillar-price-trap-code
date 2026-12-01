@@ -209,6 +209,7 @@ def main() -> None:
         "products_count": int(out_reset["sector"].nunique()),
         "active_cells_gt_1meur": int(len(active)),
         "global_median_ghg_kgco2e_per_eur": float(active["ghg_kgco2e_per_eur"].median()),
+        "global_p90_p10_ratio_ghg": float(active["ghg_kgco2e_per_eur"].quantile(0.90) / max(1e-9, active["ghg_kgco2e_per_eur"].quantile(0.10))),
         "global_iqr_ratio_ghg": float(active["ghg_kgco2e_per_eur"].quantile(0.90) / max(1e-9, active["ghg_kgco2e_per_eur"].quantile(0.10))),
         "global_median_work_hours_per_eur": float(active["work_hours_total_per_eur"].median()),
         "global_p90_p10_ratio_work_hours": float(active["work_hours_total_per_eur"].quantile(0.90) / max(1e-9, active["work_hours_total_per_eur"].quantile(0.10))),

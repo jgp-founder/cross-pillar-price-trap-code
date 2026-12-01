@@ -227,9 +227,13 @@ def simulate_archetype(
     pQ_override: float | None = None,
     pL_override: float | None = None,
     pi_override: np.ndarray | None = None,
+    cfg_override: dict | None = None,
+    common_tax: bool = False,
+    jitter_scale: float = 1.0,
 ) -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]]:
     """Simulate (E, C, S) matrices of shape (n_trials, 5) for Ground Truth and Tiers 0, 0.5, 1, 2, 3."""
-    cfg = ARCHETYPES[arch_key]
+    # cfg_override, common_tax and jitter_scale serve the input-sensitivity runs; defaults leave results unchanged
+    cfg = {**ARCHETYPES[arch_key], **(cfg_override or {})}
     true_sec = get_sector_params(exio, region, cfg["exio_sector"])
     confusers = [get_sector_params(exio, region, cs) for cs in cfg["confuser_sectors"]]
     freight_sec = get_sector_params(exio, region, "Other land transportation services")
@@ -244,9 +248,9 @@ def simulate_archetype(
     pi = np.array([s[4] for s in SUPPLIERS])[None, :] if pi_override is None else pi_override
 
     # Small realistic supplier-level idiosyncratic variation (+/- 4% physical/price jitter)
-    jitter_e = rng.lognormal(0.0, 0.035, size=(n_trials, J))
-    jitter_s = rng.lognormal(0.0, 0.035, size=(n_trials, J))
-    jitter_p = rng.normal(0.0, 0.015, size=(n_trials, J))
+    jitter_e = rng.lognormal(0.0, 0.035 * jitter_scale, size=(n_trials, J))
+    jitter_s = rng.lognormal(0.0, 0.035 * jitter_scale, size=(n_trials, J))
+    jitter_p = rng.normal(0.0, 0.015 * jitter_scale, size=(n_trials, J))
 
     pi_eff = pi + jitter_p
     basic_line_spend = base_spend * (1.0 + pi_eff)  # Net producer price x Q
@@ -255,7 +259,7 @@ def simulate_archetype(
     fr_min, fr_max = cfg["freight_wedge_range"]
     tx_min, tx_max = cfg["tax_wedge_range"]
     freight_eur = base_spend * rng.uniform(fr_min, fr_max, size=(n_trials, J))
-    tax_rate = rng.uniform(tx_min, tx_max, size=(n_trials, J))
+    tax_rate = rng.uniform(tx_min, tx_max, size=(n_trials, 1 if common_tax else J))
     gross_payable = (basic_line_spend + freight_eur) * (1.0 + tax_rate)
 
     # 1. GROUND TRUTH (True physical E-LCA + True Environmental LCC net of transfer tax + True S-LCA risk hours)

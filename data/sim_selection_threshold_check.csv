@@ -1,0 +1,9 @@
+stakeholder_regime,coverage_rule,weight_draws_evaluated,wrong_choice_pct,eq9_threshold_median,eq9_threshold_p90
+Global_Simplex,pairwise,45313,66.52,0.488,0.84
+Global_Simplex,max_pairwise,45313,14.07,0.488,0.84
+Global_Simplex,default_075,45313,19.01,0.488,0.84
+Global_Simplex,selection,45313,0.0,0.488,0.84
+Balanced_ESG,pairwise,50000,19.52,0.483,0.601
+Balanced_ESG,max_pairwise,50000,0.0,0.483,0.601
+Balanced_ESG,default_075,50000,0.31,0.483,0.601
+Balanced_ESG,selection,50000,0.0,0.483,0.601

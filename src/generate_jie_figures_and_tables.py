@@ -115,75 +115,64 @@ def make_fig1() -> None:
     n_unusable = rec20["syntactic_valid_but_lcsa_unusable_total"]
     pct_unusable = rec20["syntactic_valid_but_lcsa_unusable_pct"]
     ax1.axvspan(0, 1650, ymin=1.0 - 3.0 / len(categories), ymax=1.0, color="#FDECEC", alpha=0.30, zorder=0)
-    ax1.text(
-        640,
-        4.9,
-        f"{pct_unusable:.1f}% of the code list\n({n_unusable:,} valid codes) carries\nno extensive physical or\nworker-hour quantity",
-        fontsize=8.1,
-        color=PALETTE["vermilion_text"],
-        bbox=dict(boxstyle="round,pad=0.38", facecolor="#FFF5F5", edgecolor="#D55E00", lw=0.85),
-    )
 
-    # Panel B: EXIOBASE v3.11.2 (2024) positive active country-product cells in log-log GHG vs. Work Hours space
+    # Panel B: EXIOBASE v3.11.2 (2024) 2D log-space Gaussian KDE highest-density contours (50% core & 90% envelope)
+    # Uses aggregated probability-mass contours only (no raw sector data points or single-sector coefficients plotted).
+    from matplotlib.lines import Line2D
+    from scipy.stats import gaussian_kde
+
     global_south = {"WA", "ID", "IN", "CN", "BR", "MX", "ZA", "WL", "WM", "WF"}
     is_gs = active["region"].isin(global_south)
     n_oecd = int((~is_gs).sum())
     n_gs = int(is_gs.sum())
 
-    ax2.scatter(
-        active.loc[~is_gs, "ghg_kgco2e_per_eur"],
-        active.loc[~is_gs, "work_hours_total_per_eur"],
-        s=9,
-        alpha=0.24,
-        marker="o",
-        color=PALETTE["blue"],
-        label=f"OECD / EU / Rest of World (n = {n_oecd:,})",
-        rasterized=True,
-    )
-    ax2.scatter(
-        active.loc[is_gs, "ghg_kgco2e_per_eur"],
-        active.loc[is_gs, "work_hours_total_per_eur"],
-        s=12,
-        alpha=0.38,
-        marker="^",
-        color=PALETTE["amber"],
-        label=f"ASEAN / RoW APAC & Global South (n = {n_gs:,})",
-        rasterized=True,
-    )
+    gx = np.linspace(-4.0, 2.0, 180)
+    gy = np.linspace(-4.0, 0.55, 180)
+    GX, GY = np.meshgrid(gx, gy)
+    grid_coords = np.vstack([GX.ravel(), GY.ravel()])
+    X_lin, Y_lin = 10.0 ** GX, 10.0 ** GY
 
-    # Highlight the 4 WA benchmark archetypes with distinct diamond marker
-    wa_arch = [
-        ("Vegetables, fruit, nuts", "A1 Agri-Food", (0.9, 1.5)),
-        ("Paper and paper products", "A2 Packaging", (0.0004, 0.5)),
-        ("Other land transportation services", "A3 Land Freight", (1.0, 0.012)),
-        ("Other business services (74)", "A4 Business/IT", (0.0003, 0.012)),
+    def hdr_levels(Z: np.ndarray, probs: tuple[float, ...]) -> list[float]:
+        flat = Z.ravel()
+        order = np.argsort(flat)[::-1]
+        csum = np.cumsum(flat[order]) / flat.sum()
+        return [float(flat[order[min(int(np.searchsorted(csum, p)), len(flat) - 1)]]) for p in probs]
+
+    groups = [
+        (~is_gs, f"OECD / EU / Rest of World (n = {n_oecd:,})", PALETTE["blue"], "#004C78", "--", "///", 0.20),
+        (is_gs, f"ASEAN / RoW APAC & Global South (n = {n_gs:,})", PALETTE["amber"], "#9A4E00", "-.", "\\\\\\", 0.24),
     ]
-    for idx_w, (sec_name, short_lbl, (tx, ty)) in enumerate(wa_arch):
-        r = active[(active["region"] == "WA") & (active["sector"] == sec_name)].iloc[0]
-        x0, y0 = float(r["ghg_kgco2e_per_eur"]), float(r["work_hours_total_per_eur"])
-        ax2.scatter(
-            [x0], [y0], s=70, marker="D", color=PALETTE["vermilion"], edgecolor="black", linewidth=0.9, zorder=6,
-            label="Product groups studied (A1–A4)" if idx_w == 0 else None,
+    legend_items = []
+    for mask, lbl, fill_col, edge_col, outer_ls, hatch_pat, alpha_fill in groups:
+        lx = np.log10(active.loc[mask, "ghg_kgco2e_per_eur"].to_numpy())
+        ly = np.log10(active.loc[mask, "work_hours_total_per_eur"].to_numpy())
+        kde = gaussian_kde(np.vstack([lx, ly]))
+        Z = kde(grid_coords).reshape(GX.shape)
+        lvl50, lvl90 = hdr_levels(Z, (0.50, 0.90))
+
+        cf_core = ax2.contourf(
+            X_lin, Y_lin, Z, levels=[lvl50, float(Z.max()) * 1.01],
+            colors=[fill_col], alpha=alpha_fill, hatches=[hatch_pat], zorder=3,
         )
-        ax2.annotate(
-            f"{short_lbl} (WA)",
-            xy=(x0, y0),
-            xytext=(tx, ty),
-            fontsize=8.0,
-            fontweight="bold",
-            color="#7F1D1D",
-            arrowprops=dict(arrowstyle="->", color="#7F1D1D", lw=0.8),
-            zorder=7,
+        for coll in getattr(cf_core, "collections", []):
+            coll.set_edgecolor(edge_col)
+            coll.set_linewidth(0.0)
+        ax2.contour(X_lin, Y_lin, Z, levels=[lvl50], colors=[edge_col], linewidths=1.7, linestyles="-", zorder=5)
+        ax2.contour(X_lin, Y_lin, Z, levels=[lvl90], colors=[edge_col], linewidths=1.25, linestyles=outer_ls, zorder=4)
+        legend_items.append(
+            Patch(facecolor=fill_col, edgecolor=edge_col, hatch=hatch_pat, alpha=0.55,
+                  label=f"{lbl}\n50% core (solid) & 90% contour ({'dashed' if outer_ls == '--' else 'dash-dot'})")
         )
+
 
     ax2.set_xscale("log")
     ax2.set_yscale("log")
     ax2.set_xlim(1e-4, 1e2)
-    ax2.set_ylim(1e-4, 3.0)
+    ax2.set_ylim(1e-5, 3.5)
     ax2.set_xlabel("Greenhouse Gas Emissions per Euro (kg CO$_2$e / EUR, EXIOBASE 2024)")
     ax2.set_ylabel("Working Hours per Euro (hours / EUR)")
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
-    ax2.legend(loc="lower left", frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
+    ax2.legend(handles=legend_items, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.6)
     ax2.grid(True, which="major", ls=":", alpha=0.4)
 
     save_fig(fig, "fig1_rec20_audit_and_exiobase_space")
@@ -218,15 +207,6 @@ def make_fig2() -> None:
     ax1.legend(lines, [ln.get_label() for ln in lines], loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0)
     ax1.set_title("a", loc="left", pad=6, fontsize=11.0, fontweight="bold")
     ax1.grid(True, ls=":", alpha=0.4)
-    ax1.annotate(
-        "Precision–Inversion Paradox:\nat 100% accuracy, S1 wins\n(Cross-Pillar Price Trap)",
-        xy=(100, 99.5),
-        xytext=(64, 74),
-        fontsize=8.0,
-        color=PALETTE["vermilion_text"],
-        arrowprops=dict(arrowstyle="->", color=PALETTE["vermilion_text"], lw=0.9),
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="#FFF5F5", edgecolor="#D55E00", lw=0.7),
-    )
 
     # Panel B: Corollary 1 — Social-Weighting Backfire in Tier 2 (Agri-Food, pQ=1, pL=0)
     tier_styles = [
@@ -246,15 +226,6 @@ def make_fig2() -> None:
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
     ax2.legend(loc="center left", bbox_to_anchor=(0.19, 0.63), frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
     ax2.grid(True, ls=":", alpha=0.4)
-    ax2.annotate(
-        "Social-Weighting Backfire:\nsocial weight displacing\nenvironmental weight drives\nS5\'s Tier 2 wins to 0%",
-        xy=(0.65, 0.5),
-        xytext=(0.43, 24),
-        fontsize=8.0,
-        color=PALETTE["vermilion_text"],
-        arrowprops=dict(arrowstyle="->", color=PALETTE["vermilion_text"], lw=0.9),
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="#FFF5F5", edgecolor="#D55E00", lw=0.7),
-    )
 
     save_fig(fig, "fig2_ai_paradox_and_social_backfire")
 

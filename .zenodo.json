@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "ubl-lcsa-pricetrap: Code, schema validation, and EXIOBASE 3.11.2 simulation benchmark for 'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based Life Cycle Sustainability Assessment'",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "creators": [
     {
       "name": "Pardiñas, John Goyena",

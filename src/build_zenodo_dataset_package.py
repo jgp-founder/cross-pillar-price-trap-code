@@ -1,5 +1,5 @@
 """Build and validate a Frictionless Data Package v1.0 (`datapackage.json`) and a standalone,
-checksum-verified Zenodo Dataset archive (`dist/peppol-lcsa-units-and-procurement-dataset-v1.2.0.zip`)
+checksum-verified Zenodo Dataset archive (`dist/peppol-lcsa-units-and-procurement-dataset-v1.2.1.zip`)
 packaging the reusable empirical data products of JIE Study 3:
 
   1. 2,162-unit UN/ECE Rec 20/21 LCSA usability concordance (`data/unece_rec20_lcsa_concordance.csv`)
@@ -22,8 +22,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DP = ROOT / "datapackage.json"
 DIST_DIR = ROOT / "dist"
-OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.2.0.zip"
-OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.4.0.zip"
+OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.2.1.zip"
+OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.4.1.zip"
 ZENODO_META = ROOT / ".zenodo.dataset.json"
 ZENODO_SW_META = ROOT / ".zenodo.json"
 
@@ -179,7 +179,7 @@ def main() -> None:
             fmt="sch",
             mediatype="application/xml",
             title="Executable ISO Schematron Rules (LCSA-R0 to LCSA-R4b) for Peppol/UBL 2.1 Invoices",
-            description="Zero-schema-extension business rules enforcing BR-54 compliance, dual units on count traps, working hours, wage ratio, and tax/freight reconciliation.",
+            description="Zero-schema-extension business rules enforcing BR-54 compliance, dual units on count traps, supplier footprint unit syntax (LCSA-R1b), working hours, wage ratio, and tax/freight reconciliation.",
         ),
         file_resource(
             name="sample-tier3-lcsa-ubl21-invoice",
@@ -214,7 +214,7 @@ def main() -> None:
             "Peppol / UN/ECE Rec 20-21 LCSA Unit Concordance (2,162 Codes), 30,323-Item OCDS Public-Procurement "
             "Unit Audit, and Validated UBL 2.1 Sustainability Benchmark Invoices"
         ),
-        "version": "1.2.0",
+        "version": "1.2.1",
         "created": "2026-11-27",
         "id": "https://doi.org/10.5281/zenodo.24575849",
         "homepage": "https://github.com/jgp-founder/cross-pillar-price-trap-code",
@@ -264,8 +264,8 @@ def main() -> None:
     zenodo_meta = {
         "upload_type": "dataset",
         "title": datapackage["title"],
-        "version": "1.2.0",
-        "publication_date": "2026-11-30",
+        "version": "1.2.1",
+        "publication_date": "2026-12-01",
         "creators": [
             {
                 "name": "Pardiñas, John Goyena",
@@ -309,7 +309,7 @@ def main() -> None:
             digest = hashlib.sha256(zf.read(res["path"])).hexdigest()
             assert f"sha256:{digest}" == res["hash"], f"Hash mismatch in ZIP for {res['path']}"
 
-    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.4.0.zip`) from tracked git files
+    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.4.1.zip`) from tracked git files
     sw_meta = {
         "upload_type": "software",
         "title": (
@@ -317,7 +317,7 @@ def main() -> None:
             "'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based "
             "Life Cycle Sustainability Assessment'"
         ),
-        "version": "1.4.0",
+        "version": "1.4.1",
         # No publication_date: Zenodo's GitHub integration then dates each version by its GitHub release
         "creators": zenodo_meta["creators"],
         "license": "MIT",
