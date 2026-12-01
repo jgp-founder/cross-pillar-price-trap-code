@@ -1,6 +1,6 @@
 """Extract all satellite/factor F.txt tables AND Z.txt (via parallel HTTP Range chunks)
-from official EXIOBASE v3.11.2 IOT_2024_pxp.zip (DOI: 10.5281/zenodo.23039074),
-and compute exact 2024 Leontief cradle-to-gate total multipliers M = S (I - A)^{-1}
+from official EXIOBASE v3.11.2 IOT_2023_pxp.zip (DOI: 10.5281/zenodo.23039074),
+and compute exact 2023 Leontief cradle-to-gate total multipliers M = S (I - A)^{-1}
 across all 9,800 country-product sectors (49 regions x 200 products) for:
   - E-LCA: GHG GWP100 (CO2 + CH4*29.8 + N2O*273 + SF6*25200 / IPCC AR6), Blue Water, Material
   - LCC / Value-Added: Taxes less subsidies, Low/Med/High-skill wages, Operating surplus
@@ -19,9 +19,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 
-URL = "https://zenodo.org/records/23039074/files/IOT_2024_pxp.zip?download=1"
-OUT_DIR = ROOT / "data" / "exiobase_2024_pxp"
-MULTIPLIERS_CSV = ROOT / "data" / "exiobase_v3_11_2_2024_lcsa_multipliers.csv"
+URL = "https://zenodo.org/records/23039074/files/IOT_2023_pxp.zip?download=1"
+OUT_DIR = ROOT / "data" / "exiobase_2023_pxp"
+MULTIPLIERS_CSV = ROOT / "data" / "exiobase_v3_11_2_2023_lcsa_multipliers.csv"
 
 
 def fetch_range(url: str, start: int, end: int, retries: int = 4) -> bytes:

@@ -75,7 +75,7 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
 
 def make_fig1() -> None:
     rec20 = json.loads((DATA_DIR / "unece_rec20_summary.json").read_text(encoding="utf-8"))
-    exio = pd.read_csv(DATA_DIR / "exiobase_2024_9800_sectors_lcsa.csv")
+    exio = pd.read_csv(DATA_DIR / "exiobase_2023_9800_sectors_lcsa.csv")
     active = exio[(exio["gross_output_meur"] > 1.0) & (exio["ghg_kgco2e_per_eur"] > 1e-5) & (exio["work_hours_total_per_eur"] > 1e-5)].copy()
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(5.8, 8.9), gridspec_kw={"height_ratios": [1.0, 1.1]})  # JIE: <=174 mm wide incl. labels
@@ -116,7 +116,7 @@ def make_fig1() -> None:
     pct_unusable = rec20["syntactic_valid_but_lcsa_unusable_pct"]
     ax1.axvspan(0, 1650, ymin=1.0 - 3.0 / len(categories), ymax=1.0, color="#FDECEC", alpha=0.30, zorder=0)
 
-    # Panel B: EXIOBASE v3.11.2 (2024) 2D log-space Gaussian KDE highest-density contours (50% core & 90% envelope)
+    # Panel B: EXIOBASE v3.11.2 (2023) 2D log-space Gaussian KDE highest-density contours (50% core & 90% envelope)
     # Uses aggregated probability-mass contours only (no raw sector data points or single-sector coefficients plotted).
     from matplotlib.lines import Line2D
     from scipy.stats import gaussian_kde
@@ -169,7 +169,7 @@ def make_fig1() -> None:
     ax2.set_yscale("log")
     ax2.set_xlim(1e-4, 1e2)
     ax2.set_ylim(1e-5, 3.5)
-    ax2.set_xlabel("Greenhouse Gas Emissions per Euro (kg CO$_2$e / EUR, EXIOBASE 2024)")
+    ax2.set_xlabel("Greenhouse Gas Emissions per Euro (kg CO$_2$e / EUR, EXIOBASE 2023)")
     ax2.set_ylabel("Working Hours per Euro (hours / EUR)")
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
     ax2.legend(handles=legend_items, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.6)
@@ -246,7 +246,7 @@ def make_fig3() -> None:
     from src.run_lcsa_smaa_simulation import simulate_archetype, evaluate_smaa_winners, SUPPLIERS
 
     rng = np.random.default_rng(20261126)
-    exio = pd.read_csv(DATA_DIR / "exiobase_2024_9800_sectors_lcsa.csv")
+    exio = pd.read_csv(DATA_DIR / "exiobase_2023_9800_sectors_lcsa.csv")
     # Use A1 Agri-Food (82% KGM in Tier 2) with 600 trials per grid point so Tier 2's partial recovery AND S-backfire are vividly visible!
     sim = simulate_archetype(rng, exio, "WA", "A1_AgriFood", n_trials=600)
 
@@ -451,7 +451,7 @@ def make_fig4() -> None:
     ax1.set_ylabel("Spending with Working-Time and Wage Data, $p_L$ (%)")
     ax1.set_title("a", loc="left", pad=6, fontsize=11.0, fontweight="bold")
 
-    # Panel B: Cross-Regional Robustness across 6 EXIOBASE 2024 Regions
+    # Panel B: Cross-Regional Robustness across 6 EXIOBASE 2023 Regions
     reg_agg = reg_df.groupby(["region", "tier"], as_index=False)["decision_inversion_rate"].mean()
     region_order = ["WA", "ID", "IN", "CN", "DE", "US"]
     region_labels = ["WA\n(Rest of\nAsia-Pacific)", "ID\n(Indonesia)", "IN\n(India)", "CN\n(China)", "DE\n(Germany)", "US\n(USA)"]

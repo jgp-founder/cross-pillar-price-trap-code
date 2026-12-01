@@ -4,73 +4,73 @@
   "tier2_hur_beta_capture": 0.55,
   "global_simplex_mean_across_4_archetypes": {
     "Tier05_AI_GL": {
-      "b1_S1_lowcost": 0.7922,
-      "b1_S5_integrated": 0.0318,
-      "b1_pro_sustainability_sum": 0.1022,
-      "decision_inversion_rate_wsm": 0.8972,
-      "decision_inversion_rate_topsis": 0.8873,
-      "s5_malar_E": 0.69,
+      "b1_S1_lowcost": 0.7816,
+      "b1_S5_integrated": 0.032,
+      "b1_pro_sustainability_sum": 0.105,
+      "decision_inversion_rate_wsm": 0.8968,
+      "decision_inversion_rate_topsis": 0.8842,
+      "s5_malar_E": 0.6896,
       "s5_malar_C": 0.0672,
-      "s5_malar_S": 0.833,
-      "mean_regret_wsm": 0.2876,
-      "random_choice_regret": 0.1515,
-      "wrong_choices_among_improved_share": 0.0784
+      "s5_malar_S": 0.9052,
+      "mean_regret_wsm": 0.2853,
+      "random_choice_regret": 0.1513,
+      "wrong_choices_among_improved_share": 0.081
     },
     "Tier0_GL_Gross": {
-      "b1_S1_lowcost": 0.477,
-      "b1_S5_integrated": 0.0728,
-      "b1_pro_sustainability_sum": 0.2659,
-      "decision_inversion_rate_wsm": 0.8594,
-      "decision_inversion_rate_topsis": 0.8389,
-      "s5_malar_E": 0.9774,
+      "b1_S1_lowcost": 0.4554,
+      "b1_S5_integrated": 0.0692,
+      "b1_pro_sustainability_sum": 0.2486,
+      "decision_inversion_rate_wsm": 0.8666,
+      "decision_inversion_rate_topsis": 0.8386,
+      "s5_malar_E": 0.9534,
       "s5_malar_C": 0.0672,
-      "s5_malar_S": 1.0107,
-      "mean_regret_wsm": 0.2185,
-      "random_choice_regret": 0.1515,
-      "wrong_choices_among_improved_share": 0.2161
+      "s5_malar_S": 1.3802,
+      "mean_regret_wsm": 0.2188,
+      "random_choice_regret": 0.1513,
+      "wrong_choices_among_improved_share": 0.2005
     },
     "Tier1_UBL_Monetary": {
-      "b1_S1_lowcost": 0.9996,
+      "b1_S1_lowcost": 0.9999,
       "b1_S5_integrated": 0.0,
       "b1_pro_sustainability_sum": 0.0,
       "decision_inversion_rate_wsm": 0.9232,
-      "decision_inversion_rate_topsis": 0.919,
-      "s5_malar_E": 0.5428,
+      "decision_inversion_rate_topsis": 0.9189,
+      "s5_malar_E": 0.546,
       "s5_malar_C": 0.0,
-      "s5_malar_S": 0.701,
-      "mean_regret_wsm": 0.333,
-      "random_choice_regret": 0.1515,
+      "s5_malar_S": 0.6964,
+      "mean_regret_wsm": 0.3327,
+      "random_choice_regret": 0.1513,
       "wrong_choices_among_improved_share": 0.0
     },
     "Tier2_UBL_Quantity": {
-      "b1_S1_lowcost": 0.7951,
-      "b1_S5_integrated": 0.0351,
-      "b1_pro_sustainability_sum": 0.1685,
-      "decision_inversion_rate_wsm": 0.8522,
-      "decision_inversion_rate_topsis": 0.8315,
-      "s5_malar_E": 0.3817,
+      "b1_S1_lowcost": 0.799,
+      "b1_S5_integrated": 0.0354,
+      "b1_pro_sustainability_sum": 0.1658,
+      "decision_inversion_rate_wsm": 0.8504,
+      "decision_inversion_rate_topsis": 0.8294,
+      "s5_malar_E": 0.3848,
       "s5_malar_C": 0.0,
-      "s5_malar_S": 0.6143,
-      "mean_regret_wsm": 0.2554,
-      "random_choice_regret": 0.1515,
-      "wrong_choices_among_improved_share": 0.124
+      "s5_malar_S": 0.6111,
+      "mean_regret_wsm": 0.257,
+      "random_choice_regret": 0.1513,
+      "wrong_choices_among_improved_share": 0.1186
     },
     "Tier3_UBL_ItemProp": {
       "b1_S1_lowcost": 0.0854,
-      "b1_S5_integrated": 0.6154,
-      "b1_pro_sustainability_sum": 0.8926,
-      "decision_inversion_rate_wsm": 0.1141,
-      "decision_inversion_rate_topsis": 0.0988,
-      "s5_malar_E": 0.0403,
+      "b1_S5_integrated": 0.6162,
+      "b1_pro_sustainability_sum": 0.8925,
+      "decision_inversion_rate_wsm": 0.1128,
+      "decision_inversion_rate_topsis": 0.0984,
+      "s5_malar_E": 0.0406,
       "s5_malar_C": 0.0,
-      "s5_malar_S": 0.0516,
+      "s5_malar_S": 0.0512,
       "mean_regret_wsm": 0.0014,
-      "random_choice_regret": 0.1515,
-      "wrong_choices_among_improved_share": 0.8426
+      "random_choice_regret": 0.1513,
+      "wrong_choices_among_improved_share": 0.8404
     },
     "Truth": {
       "b1_S1_lowcost": 0.0768,
-      "b1_S5_integrated": 0.6453,
+      "b1_S5_integrated": 0.6459,
       "b1_pro_sustainability_sum": 0.9048,
       "decision_inversion_rate_wsm": 0.0,
       "decision_inversion_rate_topsis": 0.0,
@@ -78,50 +78,50 @@
       "s5_malar_C": 0.0,
       "s5_malar_S": 0.0,
       "mean_regret_wsm": 0.0,
-      "random_choice_regret": 0.1515,
+      "random_choice_regret": 0.1513,
       "wrong_choices_among_improved_share": null
     }
   },
   "worker_advocate_mean_across_4_archetypes": {
     "Tier05_AI_GL": {
-      "b1_S1_lowcost": 0.7836,
-      "b1_S4_fairwage": 0.0361,
-      "b1_S5_integrated": 0.0332,
-      "b1_pro_sustainability_sum": 0.109,
-      "decision_inversion_rate_wsm": 0.966
+      "b1_S1_lowcost": 0.775,
+      "b1_S4_fairwage": 0.0371,
+      "b1_S5_integrated": 0.0331,
+      "b1_pro_sustainability_sum": 0.1112,
+      "decision_inversion_rate_wsm": 0.9654
     },
     "Tier0_GL_Gross": {
-      "b1_S1_lowcost": 0.4617,
-      "b1_S4_fairwage": 0.0985,
-      "b1_S5_integrated": 0.0759,
-      "b1_pro_sustainability_sum": 0.268,
-      "decision_inversion_rate_wsm": 0.9174
+      "b1_S1_lowcost": 0.4448,
+      "b1_S4_fairwage": 0.0905,
+      "b1_S5_integrated": 0.0705,
+      "b1_pro_sustainability_sum": 0.2497,
+      "decision_inversion_rate_wsm": 0.9228
     },
     "Tier1_UBL_Monetary": {
-      "b1_S1_lowcost": 1.0,
+      "b1_S1_lowcost": 0.9998,
       "b1_S4_fairwage": 0.0,
       "b1_S5_integrated": 0.0,
       "b1_pro_sustainability_sum": 0.0,
       "decision_inversion_rate_wsm": 1.0
     },
     "Tier2_UBL_Quantity": {
-      "b1_S1_lowcost": 0.7342,
-      "b1_S4_fairwage": 0.1366,
-      "b1_S5_integrated": 0.0604,
-      "b1_pro_sustainability_sum": 0.228,
-      "decision_inversion_rate_wsm": 0.8882
+      "b1_S1_lowcost": 0.7367,
+      "b1_S4_fairwage": 0.1293,
+      "b1_S5_integrated": 0.0625,
+      "b1_pro_sustainability_sum": 0.2226,
+      "decision_inversion_rate_wsm": 0.8843
     },
     "Tier3_UBL_ItemProp": {
       "b1_S1_lowcost": 0.0,
-      "b1_S4_fairwage": 0.2982,
-      "b1_S5_integrated": 0.7018,
+      "b1_S4_fairwage": 0.2981,
+      "b1_S5_integrated": 0.7019,
       "b1_pro_sustainability_sum": 1.0,
-      "decision_inversion_rate_wsm": 0.109
+      "decision_inversion_rate_wsm": 0.1064
     },
     "Truth": {
       "b1_S1_lowcost": 0.0,
-      "b1_S4_fairwage": 0.2672,
-      "b1_S5_integrated": 0.7328,
+      "b1_S4_fairwage": 0.2676,
+      "b1_S5_integrated": 0.7324,
       "b1_pro_sustainability_sum": 1.0,
       "decision_inversion_rate_wsm": 0.0
     }

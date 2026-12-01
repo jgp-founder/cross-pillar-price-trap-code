@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DP = ROOT / "datapackage.json"
 DIST_DIR = ROOT / "dist"
 OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.2.1.zip"
-OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.4.1.zip"
+OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.5.0.zip"
 ZENODO_META = ROOT / ".zenodo.dataset.json"
 ZENODO_SW_META = ROOT / ".zenodo.json"
 
@@ -309,7 +309,7 @@ def main() -> None:
             digest = hashlib.sha256(zf.read(res["path"])).hexdigest()
             assert f"sha256:{digest}" == res["hash"], f"Hash mismatch in ZIP for {res['path']}"
 
-    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.4.1.zip`) from tracked git files
+    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.5.0.zip`) from tracked git files
     sw_meta = {
         "upload_type": "software",
         "title": (
@@ -317,7 +317,7 @@ def main() -> None:
             "'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based "
             "Life Cycle Sustainability Assessment'"
         ),
-        "version": "1.4.1",
+        "version": "1.5.0",
         # No publication_date: Zenodo's GitHub integration then dates each version by its GitHub release
         "creators": zenodo_meta["creators"],
         "license": "MIT",
@@ -340,7 +340,7 @@ def main() -> None:
         "description": (
             "End-to-end reproducibility code, SymPy symbolic proofs, OpenPeppol BIS Billing 3.0.22 Saxon-HE "
             "validation harness, ubl_lcsa_cli.py diagnostic tool, EXIOBASE v3.11.2 9,800-sector SMAA simulation "
-            "scripts, and publication figure builders for JIE Study 3 ('ubl-lcsa-pricetrap')."
+            "scripts, and publication figure builders for JIE Study 3 ('ubl-lcsa-pricetrap'). Version 1.5.0 moves the analysis from the EXIOBASE 2024 to the 2023 tables, on the EXIOBASE team's advice, and leaves one cell with no recorded working hours out of the cross-regional check."
         ),
     }
     ZENODO_SW_META.write_text(json.dumps(sw_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -379,7 +379,7 @@ def main() -> None:
     # EXIOBASE licence: no original or derived coefficients or data points may be redistributed.
     redistributed = [
         rel for rel in sw_paths
-        if rel.startswith(("data/exiobase_2024_", "figures/fig1_"))
+        if rel.startswith(("data/exiobase_", "figures/fig1_"))
     ]
     assert not redistributed, f"EXIOBASE-derived files must not be tracked: {redistributed}"
     for rel in sw_paths:

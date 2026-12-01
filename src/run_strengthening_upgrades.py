@@ -4,8 +4,8 @@ the RNG draw sequence of `run_lcsa_smaa_simulation.py` (keeping all existing tab
   1. Non-Compensatory Outranking (PROMETHEE II, Type V linear thresholds following Wulf et al., 2021,
      and Type I usual criterion) across both the 4 EXIOBASE archetypes (5,000 trials each) and the
      the published hydrogen LCSA case (European electrolytic H2).
-  2. Cradle-to-Gate Upstream Hybrid-LCA De-Pricing (theta_1 < 1) using the exact 2024 EXIOBASE v3.11.2
-     9,800 x 9,800 Leontief (I - A)^{-1} direct-share ratios (`data/exiobase_2024_leontief_theta1.csv`),
+  2. Cradle-to-Gate Upstream Hybrid-LCA De-Pricing (theta_1 < 1) using the exact 2023 EXIOBASE v3.11.2
+     9,800 x 9,800 Leontief (I - A)^{-1} direct-share ratios (`data/exiobase_2023_leontief_theta1.csv`),
      contrasting Tier 1 spend-based cradle-to-gate, naive spend-fallback upstream hybrid, and
      Tier 3 physical-anchor (`LCSA_NET_MASS_KGM`) hybrid LCA.
   3. Tier 3 Strategic Supplier Misreporting & Audit Tolerance Sweep (5% to 30% greenwashing distortion
@@ -34,7 +34,7 @@ import run_published_empirical_cases as emp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
-THETA1_CSV = DATA_DIR / "exiobase_2024_leontief_theta1.csv"
+THETA1_CSV = DATA_DIR / "exiobase_2023_leontief_theta1.csv"
 
 OUT_PROM_SIM = DATA_DIR / "sim_promethee_outranking.csv"
 OUT_PROM_EMP = DATA_DIR / "published_cases_promethee.csv"
@@ -197,7 +197,7 @@ def run_promethee_empirical_cases() -> pd.DataFrame:
 
 
 def run_hybrid_upstream_theta1_check(theta_df: pd.DataFrame) -> pd.DataFrame:
-    """Evaluate cradle-to-gate LCSA supplier selection using exact EXIOBASE 2024 Leontief theta_1 shares."""
+    """Evaluate cradle-to-gate LCSA supplier selection using exact EXIOBASE 2023 Leontief theta_1 shares."""
     rng = np.random.default_rng(sim.SEED + 41)
     n_trials = 4000
     J = len(sim.SUPPLIERS)

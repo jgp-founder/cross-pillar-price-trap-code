@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "ubl-lcsa-pricetrap: Code, schema validation, and EXIOBASE 3.11.2 simulation benchmark for 'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based Life Cycle Sustainability Assessment'",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "creators": [
     {
       "name": "Pardiñas, John Goyena",
@@ -36,5 +36,5 @@
     "EXIOBASE 3",
     "SMAA"
   ],
-  "description": "End-to-end reproducibility code, SymPy symbolic proofs, OpenPeppol BIS Billing 3.0.22 Saxon-HE validation harness, ubl_lcsa_cli.py diagnostic tool, EXIOBASE v3.11.2 9,800-sector SMAA simulation scripts, and publication figure builders for JIE Study 3 ('ubl-lcsa-pricetrap')."
+  "description": "End-to-end reproducibility code, SymPy symbolic proofs, OpenPeppol BIS Billing 3.0.22 Saxon-HE validation harness, ubl_lcsa_cli.py diagnostic tool, EXIOBASE v3.11.2 9,800-sector SMAA simulation scripts, and publication figure builders for JIE Study 3 ('ubl-lcsa-pricetrap'). Version 1.5.0 moves the analysis from the EXIOBASE 2024 to the 2023 tables, on the EXIOBASE team's advice, and leaves one cell with no recorded working hours out of the cross-regional check."
 }

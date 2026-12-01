@@ -4,41 +4,41 @@
       "error_correlation_rho": 0.0,
       "classifier_accuracy": 0.5,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 92.23,
-      "s1_chosen_pct": 44.92,
-      "pro_s3_s5_chosen_pct": 28.32
+      "wrong_choice_wsm_pct": 92.68,
+      "s1_chosen_pct": 43.05,
+      "pro_s3_s5_chosen_pct": 26.64
     },
     {
       "error_correlation_rho": 0.0,
       "classifier_accuracy": 0.6,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 92.23,
-      "s1_chosen_pct": 49.49,
-      "pro_s3_s5_chosen_pct": 26.23
+      "wrong_choice_wsm_pct": 92.47,
+      "s1_chosen_pct": 47.35,
+      "pro_s3_s5_chosen_pct": 24.99
     },
     {
       "error_correlation_rho": 0.0,
       "classifier_accuracy": 0.7,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 93.14,
-      "s1_chosen_pct": 56.7,
-      "pro_s3_s5_chosen_pct": 21.99
+      "wrong_choice_wsm_pct": 93.15,
+      "s1_chosen_pct": 54.28,
+      "pro_s3_s5_chosen_pct": 21.64
     },
     {
       "error_correlation_rho": 0.0,
       "classifier_accuracy": 0.8,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 94.77,
-      "s1_chosen_pct": 66.64,
-      "pro_s3_s5_chosen_pct": 17.34
+      "wrong_choice_wsm_pct": 94.63,
+      "s1_chosen_pct": 64.73,
+      "pro_s3_s5_chosen_pct": 17.54
     },
     {
       "error_correlation_rho": 0.0,
       "classifier_accuracy": 0.9,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 96.97,
-      "s1_chosen_pct": 80.74,
-      "pro_s3_s5_chosen_pct": 9.87
+      "wrong_choice_wsm_pct": 96.81,
+      "s1_chosen_pct": 79.12,
+      "pro_s3_s5_chosen_pct": 10.3
     },
     {
       "error_correlation_rho": 0.0,
@@ -52,41 +52,41 @@
       "error_correlation_rho": 0.5,
       "classifier_accuracy": 0.5,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 96.0,
-      "s1_chosen_pct": 71.75,
-      "pro_s3_s5_chosen_pct": 14.26
+      "wrong_choice_wsm_pct": 96.12,
+      "s1_chosen_pct": 71.06,
+      "pro_s3_s5_chosen_pct": 13.34
     },
     {
       "error_correlation_rho": 0.5,
       "classifier_accuracy": 0.6,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 96.27,
-      "s1_chosen_pct": 74.52,
-      "pro_s3_s5_chosen_pct": 12.68
+      "wrong_choice_wsm_pct": 96.25,
+      "s1_chosen_pct": 73.45,
+      "pro_s3_s5_chosen_pct": 12.34
     },
     {
       "error_correlation_rho": 0.5,
       "classifier_accuracy": 0.7,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 97.0,
-      "s1_chosen_pct": 78.16,
-      "pro_s3_s5_chosen_pct": 10.84
+      "wrong_choice_wsm_pct": 96.93,
+      "s1_chosen_pct": 77.16,
+      "pro_s3_s5_chosen_pct": 10.85
     },
     {
       "error_correlation_rho": 0.5,
       "classifier_accuracy": 0.8,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 97.38,
-      "s1_chosen_pct": 82.43,
-      "pro_s3_s5_chosen_pct": 8.9
+      "wrong_choice_wsm_pct": 97.29,
+      "s1_chosen_pct": 81.48,
+      "pro_s3_s5_chosen_pct": 9.0
     },
     {
       "error_correlation_rho": 0.5,
       "classifier_accuracy": 0.9,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 98.58,
-      "s1_chosen_pct": 90.41,
-      "pro_s3_s5_chosen_pct": 4.8
+      "wrong_choice_wsm_pct": 98.5,
+      "s1_chosen_pct": 89.73,
+      "pro_s3_s5_chosen_pct": 5.04
     },
     {
       "error_correlation_rho": 0.5,
@@ -100,41 +100,41 @@
       "error_correlation_rho": 0.9,
       "classifier_accuracy": 0.5,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 99.09,
-      "s1_chosen_pct": 93.36,
-      "pro_s3_s5_chosen_pct": 2.91
+      "wrong_choice_wsm_pct": 99.11,
+      "s1_chosen_pct": 93.07,
+      "pro_s3_s5_chosen_pct": 2.84
     },
     {
       "error_correlation_rho": 0.9,
       "classifier_accuracy": 0.6,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 99.13,
-      "s1_chosen_pct": 93.76,
-      "pro_s3_s5_chosen_pct": 2.78
+      "wrong_choice_wsm_pct": 99.18,
+      "s1_chosen_pct": 93.64,
+      "pro_s3_s5_chosen_pct": 2.67
     },
     {
       "error_correlation_rho": 0.9,
       "classifier_accuracy": 0.7,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 99.39,
-      "s1_chosen_pct": 95.32,
-      "pro_s3_s5_chosen_pct": 2.22
+      "wrong_choice_wsm_pct": 99.41,
+      "s1_chosen_pct": 95.04,
+      "pro_s3_s5_chosen_pct": 2.27
     },
     {
       "error_correlation_rho": 0.9,
       "classifier_accuracy": 0.8,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 99.54,
-      "s1_chosen_pct": 96.23,
-      "pro_s3_s5_chosen_pct": 1.64
+      "wrong_choice_wsm_pct": 99.49,
+      "s1_chosen_pct": 95.95,
+      "pro_s3_s5_chosen_pct": 1.68
     },
     {
       "error_correlation_rho": 0.9,
       "classifier_accuracy": 0.9,
       "stakeholder_regime": "Balanced_ESG",
-      "wrong_choice_wsm_pct": 99.68,
-      "s1_chosen_pct": 97.66,
-      "pro_s3_s5_chosen_pct": 0.99
+      "wrong_choice_wsm_pct": 99.66,
+      "s1_chosen_pct": 97.49,
+      "pro_s3_s5_chosen_pct": 1.02
     },
     {
       "error_correlation_rho": 0.9,
@@ -200,7 +200,7 @@
       "stakeholder_regime": "Balanced_ESG",
       "s1_chosen_pct": 0.01,
       "pro_s3_s5_chosen_pct": 99.92,
-      "wrong_choice_wsm_pct": 5.8
+      "wrong_choice_wsm_pct": 5.64
     },
     {
       "s1_misreporting_pct": 0,
@@ -208,7 +208,7 @@
       "stakeholder_regime": "Balanced_ESG",
       "s1_chosen_pct": 0.0,
       "pro_s3_s5_chosen_pct": 99.91,
-      "wrong_choice_wsm_pct": 6.08
+      "wrong_choice_wsm_pct": 5.96
     },
     {
       "s1_misreporting_pct": 5,
@@ -216,79 +216,79 @@
       "stakeholder_regime": "Balanced_ESG",
       "s1_chosen_pct": 0.09,
       "pro_s3_s5_chosen_pct": 99.84,
-      "wrong_choice_wsm_pct": 6.07
+      "wrong_choice_wsm_pct": 6.14
     },
     {
       "s1_misreporting_pct": 5,
       "misreporting_mode": "Collusive_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 0.46,
-      "pro_s3_s5_chosen_pct": 99.48,
-      "wrong_choice_wsm_pct": 6.18
+      "s1_chosen_pct": 0.45,
+      "pro_s3_s5_chosen_pct": 99.49,
+      "wrong_choice_wsm_pct": 6.06
     },
     {
       "s1_misreporting_pct": 10,
       "misreporting_mode": "Mass_Overreport_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 0.66,
-      "pro_s3_s5_chosen_pct": 99.3,
-      "wrong_choice_wsm_pct": 6.66
+      "s1_chosen_pct": 0.65,
+      "pro_s3_s5_chosen_pct": 99.31,
+      "wrong_choice_wsm_pct": 6.71
     },
     {
       "s1_misreporting_pct": 10,
       "misreporting_mode": "Collusive_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 4.68,
-      "pro_s3_s5_chosen_pct": 95.31,
-      "wrong_choice_wsm_pct": 9.95
+      "s1_chosen_pct": 4.7,
+      "pro_s3_s5_chosen_pct": 95.29,
+      "wrong_choice_wsm_pct": 9.88
     },
     {
       "s1_misreporting_pct": 15,
       "misreporting_mode": "Mass_Overreport_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 2.2,
-      "pro_s3_s5_chosen_pct": 97.77,
-      "wrong_choice_wsm_pct": 8.26
+      "s1_chosen_pct": 2.21,
+      "pro_s3_s5_chosen_pct": 97.76,
+      "wrong_choice_wsm_pct": 8.18
     },
     {
       "s1_misreporting_pct": 15,
       "misreporting_mode": "Collusive_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 16.54,
-      "pro_s3_s5_chosen_pct": 83.46,
-      "wrong_choice_wsm_pct": 21.04
+      "s1_chosen_pct": 16.59,
+      "pro_s3_s5_chosen_pct": 83.41,
+      "wrong_choice_wsm_pct": 21.08
     },
     {
       "s1_misreporting_pct": 20,
       "misreporting_mode": "Mass_Overreport_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 5.01,
-      "pro_s3_s5_chosen_pct": 94.97,
-      "wrong_choice_wsm_pct": 10.71
+      "s1_chosen_pct": 5.04,
+      "pro_s3_s5_chosen_pct": 94.94,
+      "wrong_choice_wsm_pct": 10.65
     },
     {
       "s1_misreporting_pct": 20,
       "misreporting_mode": "Collusive_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 37.96,
-      "pro_s3_s5_chosen_pct": 62.04,
-      "wrong_choice_wsm_pct": 40.8
+      "s1_chosen_pct": 37.98,
+      "pro_s3_s5_chosen_pct": 62.02,
+      "wrong_choice_wsm_pct": 40.79
     },
     {
       "s1_misreporting_pct": 30,
       "misreporting_mode": "Mass_Overreport_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 11.79,
-      "pro_s3_s5_chosen_pct": 88.21,
-      "wrong_choice_wsm_pct": 16.74
+      "s1_chosen_pct": 11.87,
+      "pro_s3_s5_chosen_pct": 88.13,
+      "wrong_choice_wsm_pct": 16.68
     },
     {
       "s1_misreporting_pct": 30,
       "misreporting_mode": "Collusive_Unverified",
       "stakeholder_regime": "Balanced_ESG",
-      "s1_chosen_pct": 93.54,
-      "pro_s3_s5_chosen_pct": 6.46,
-      "wrong_choice_wsm_pct": 93.61
+      "s1_chosen_pct": 93.66,
+      "pro_s3_s5_chosen_pct": 6.34,
+      "wrong_choice_wsm_pct": 93.73
     }
   ],
   "published_cases_reporting_noise": [
@@ -388,25 +388,25 @@
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Truth",
-      "s1_chosen_pct": 8.1,
-      "pro_s3_s5_chosen_pct": 90.07,
+      "s1_chosen_pct": 8.15,
+      "pro_s3_s5_chosen_pct": 90.04,
       "wrong_choice_wsm_pct": 0.0
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 48.07,
-      "pro_s3_s5_chosen_pct": 26.0,
-      "wrong_choice_wsm_pct": 86.64
+      "s1_chosen_pct": 45.86,
+      "pro_s3_s5_chosen_pct": 24.44,
+      "wrong_choice_wsm_pct": 87.3
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 79.38,
-      "pro_s3_s5_chosen_pct": 10.31,
-      "wrong_choice_wsm_pct": 89.12
+      "s1_chosen_pct": 78.2,
+      "pro_s3_s5_chosen_pct": 10.43,
+      "wrong_choice_wsm_pct": 89.11
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
@@ -414,23 +414,23 @@
       "tier": "Tier1_UBL_Monetary",
       "s1_chosen_pct": 99.99,
       "pro_s3_s5_chosen_pct": 0.0,
-      "wrong_choice_wsm_pct": 91.9
+      "wrong_choice_wsm_pct": 91.85
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 79.61,
-      "pro_s3_s5_chosen_pct": 16.65,
-      "wrong_choice_wsm_pct": 84.81
+      "s1_chosen_pct": 79.91,
+      "pro_s3_s5_chosen_pct": 16.46,
+      "wrong_choice_wsm_pct": 84.61
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier3_UBL_ItemProp",
-      "s1_chosen_pct": 8.99,
-      "pro_s3_s5_chosen_pct": 88.67,
-      "wrong_choice_wsm_pct": 10.97
+      "s1_chosen_pct": 8.95,
+      "pro_s3_s5_chosen_pct": 88.72,
+      "wrong_choice_wsm_pct": 10.98
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
@@ -444,17 +444,17 @@
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 45.42,
-      "pro_s3_s5_chosen_pct": 27.45,
-      "wrong_choice_wsm_pct": 92.83
+      "s1_chosen_pct": 43.18,
+      "pro_s3_s5_chosen_pct": 25.78,
+      "wrong_choice_wsm_pct": 93.16
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 77.74,
-      "pro_s3_s5_chosen_pct": 11.06,
-      "wrong_choice_wsm_pct": 96.69
+      "s1_chosen_pct": 76.24,
+      "pro_s3_s5_chosen_pct": 11.56,
+      "wrong_choice_wsm_pct": 96.37
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
@@ -468,9 +468,9 @@
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 81.75,
-      "pro_s3_s5_chosen_pct": 11.86,
-      "wrong_choice_wsm_pct": 98.19
+      "s1_chosen_pct": 82.11,
+      "pro_s3_s5_chosen_pct": 11.58,
+      "wrong_choice_wsm_pct": 98.08
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
@@ -478,7 +478,7 @@
       "tier": "Tier3_UBL_ItemProp",
       "s1_chosen_pct": 0.0,
       "pro_s3_s5_chosen_pct": 99.92,
-      "wrong_choice_wsm_pct": 6.34
+      "wrong_choice_wsm_pct": 6.17
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
@@ -492,23 +492,23 @@
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 46.79,
-      "pro_s3_s5_chosen_pct": 25.91,
-      "wrong_choice_wsm_pct": 92.57
+      "s1_chosen_pct": 44.8,
+      "pro_s3_s5_chosen_pct": 24.18,
+      "wrong_choice_wsm_pct": 93.08
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 78.51,
-      "pro_s3_s5_chosen_pct": 10.78,
-      "wrong_choice_wsm_pct": 96.44
+      "s1_chosen_pct": 77.54,
+      "pro_s3_s5_chosen_pct": 10.8,
+      "wrong_choice_wsm_pct": 96.47
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier1_UBL_Monetary",
-      "s1_chosen_pct": 100.0,
+      "s1_chosen_pct": 99.99,
       "pro_s3_s5_chosen_pct": 0.0,
       "wrong_choice_wsm_pct": 100.0
     },
@@ -516,9 +516,9 @@
       "social_indicator": "Hours_at_risk_of_low_pay",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 73.48,
-      "pro_s3_s5_chosen_pct": 22.69,
-      "wrong_choice_wsm_pct": 89.3
+      "s1_chosen_pct": 73.71,
+      "pro_s3_s5_chosen_pct": 22.16,
+      "wrong_choice_wsm_pct": 88.88
     },
     {
       "social_indicator": "Hours_at_risk_of_low_pay",
@@ -526,31 +526,31 @@
       "tier": "Tier3_UBL_ItemProp",
       "s1_chosen_pct": 0.0,
       "pro_s3_s5_chosen_pct": 100.0,
-      "wrong_choice_wsm_pct": 10.49
+      "wrong_choice_wsm_pct": 10.08
     },
     {
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Truth",
-      "s1_chosen_pct": 8.12,
-      "pro_s3_s5_chosen_pct": 90.03,
+      "s1_chosen_pct": 8.16,
+      "pro_s3_s5_chosen_pct": 89.99,
       "wrong_choice_wsm_pct": 0.0
     },
     {
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 48.16,
-      "pro_s3_s5_chosen_pct": 25.97,
-      "wrong_choice_wsm_pct": 86.5
+      "s1_chosen_pct": 46.03,
+      "pro_s3_s5_chosen_pct": 24.42,
+      "wrong_choice_wsm_pct": 87.2
     },
     {
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 79.46,
-      "pro_s3_s5_chosen_pct": 10.29,
-      "wrong_choice_wsm_pct": 89.07
+      "s1_chosen_pct": 78.24,
+      "pro_s3_s5_chosen_pct": 10.44,
+      "wrong_choice_wsm_pct": 89.09
     },
     {
       "social_indicator": "Total_working_hours",
@@ -558,23 +558,23 @@
       "tier": "Tier1_UBL_Monetary",
       "s1_chosen_pct": 99.98,
       "pro_s3_s5_chosen_pct": 0.0,
-      "wrong_choice_wsm_pct": 91.88
+      "wrong_choice_wsm_pct": 91.84
     },
     {
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 79.54,
-      "pro_s3_s5_chosen_pct": 16.7,
-      "wrong_choice_wsm_pct": 84.73
+      "s1_chosen_pct": 79.84,
+      "pro_s3_s5_chosen_pct": 16.53,
+      "wrong_choice_wsm_pct": 84.59
     },
     {
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier3_UBL_ItemProp",
-      "s1_chosen_pct": 9.02,
-      "pro_s3_s5_chosen_pct": 88.65,
-      "wrong_choice_wsm_pct": 11.02
+      "s1_chosen_pct": 9.0,
+      "pro_s3_s5_chosen_pct": 88.66,
+      "wrong_choice_wsm_pct": 11.01
     },
     {
       "social_indicator": "Total_working_hours",
@@ -588,17 +588,17 @@
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 45.52,
-      "pro_s3_s5_chosen_pct": 27.34,
-      "wrong_choice_wsm_pct": 92.84
+      "s1_chosen_pct": 43.11,
+      "pro_s3_s5_chosen_pct": 25.89,
+      "wrong_choice_wsm_pct": 93.11
     },
     {
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 77.81,
-      "pro_s3_s5_chosen_pct": 11.04,
-      "wrong_choice_wsm_pct": 96.69
+      "s1_chosen_pct": 76.29,
+      "pro_s3_s5_chosen_pct": 11.54,
+      "wrong_choice_wsm_pct": 96.37
     },
     {
       "social_indicator": "Total_working_hours",
@@ -612,9 +612,9 @@
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 81.7,
-      "pro_s3_s5_chosen_pct": 11.82,
-      "wrong_choice_wsm_pct": 98.18
+      "s1_chosen_pct": 81.97,
+      "pro_s3_s5_chosen_pct": 11.64,
+      "wrong_choice_wsm_pct": 98.08
     },
     {
       "social_indicator": "Total_working_hours",
@@ -622,7 +622,7 @@
       "tier": "Tier3_UBL_ItemProp",
       "s1_chosen_pct": 0.0,
       "pro_s3_s5_chosen_pct": 99.91,
-      "wrong_choice_wsm_pct": 6.37
+      "wrong_choice_wsm_pct": 6.3
     },
     {
       "social_indicator": "Total_working_hours",
@@ -636,17 +636,17 @@
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 46.81,
-      "pro_s3_s5_chosen_pct": 25.93,
-      "wrong_choice_wsm_pct": 92.59
+      "s1_chosen_pct": 44.72,
+      "pro_s3_s5_chosen_pct": 24.28,
+      "wrong_choice_wsm_pct": 93.07
     },
     {
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 78.54,
-      "pro_s3_s5_chosen_pct": 10.76,
-      "wrong_choice_wsm_pct": 96.45
+      "s1_chosen_pct": 77.54,
+      "pro_s3_s5_chosen_pct": 10.8,
+      "wrong_choice_wsm_pct": 96.47
     },
     {
       "social_indicator": "Total_working_hours",
@@ -660,9 +660,9 @@
       "social_indicator": "Total_working_hours",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 73.29,
-      "pro_s3_s5_chosen_pct": 22.77,
-      "wrong_choice_wsm_pct": 89.34
+      "s1_chosen_pct": 73.62,
+      "pro_s3_s5_chosen_pct": 22.25,
+      "wrong_choice_wsm_pct": 88.98
     },
     {
       "social_indicator": "Total_working_hours",
@@ -670,55 +670,55 @@
       "tier": "Tier3_UBL_ItemProp",
       "s1_chosen_pct": 0.0,
       "pro_s3_s5_chosen_pct": 100.0,
-      "wrong_choice_wsm_pct": 10.49
+      "wrong_choice_wsm_pct": 10.08
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Truth",
-      "s1_chosen_pct": 8.24,
-      "pro_s3_s5_chosen_pct": 89.83,
+      "s1_chosen_pct": 8.31,
+      "pro_s3_s5_chosen_pct": 89.73,
       "wrong_choice_wsm_pct": 0.0
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 48.01,
-      "pro_s3_s5_chosen_pct": 26.02,
-      "wrong_choice_wsm_pct": 86.32
+      "s1_chosen_pct": 45.79,
+      "pro_s3_s5_chosen_pct": 24.5,
+      "wrong_choice_wsm_pct": 86.93
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 79.35,
-      "pro_s3_s5_chosen_pct": 10.29,
-      "wrong_choice_wsm_pct": 89.01
+      "s1_chosen_pct": 78.15,
+      "pro_s3_s5_chosen_pct": 10.44,
+      "wrong_choice_wsm_pct": 88.94
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier1_UBL_Monetary",
-      "s1_chosen_pct": 99.82,
+      "s1_chosen_pct": 99.8,
       "pro_s3_s5_chosen_pct": 0.0,
-      "wrong_choice_wsm_pct": 91.76
+      "wrong_choice_wsm_pct": 91.69
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 78.76,
-      "pro_s3_s5_chosen_pct": 16.8,
-      "wrong_choice_wsm_pct": 84.28
+      "s1_chosen_pct": 79.0,
+      "pro_s3_s5_chosen_pct": 16.51,
+      "wrong_choice_wsm_pct": 83.94
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Global_Simplex",
       "tier": "Tier3_UBL_ItemProp",
-      "s1_chosen_pct": 9.06,
-      "pro_s3_s5_chosen_pct": 88.49,
-      "wrong_choice_wsm_pct": 10.65
+      "s1_chosen_pct": 9.09,
+      "pro_s3_s5_chosen_pct": 88.43,
+      "wrong_choice_wsm_pct": 10.42
     },
     {
       "social_indicator": "Low_skilled_working_hours",
@@ -732,23 +732,23 @@
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 45.48,
-      "pro_s3_s5_chosen_pct": 27.41,
-      "wrong_choice_wsm_pct": 92.73
+      "s1_chosen_pct": 43.14,
+      "pro_s3_s5_chosen_pct": 25.81,
+      "wrong_choice_wsm_pct": 93.14
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 77.76,
-      "pro_s3_s5_chosen_pct": 11.05,
-      "wrong_choice_wsm_pct": 96.74
+      "s1_chosen_pct": 76.19,
+      "pro_s3_s5_chosen_pct": 11.64,
+      "wrong_choice_wsm_pct": 96.39
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier1_UBL_Monetary",
-      "s1_chosen_pct": 99.96,
+      "s1_chosen_pct": 99.94,
       "pro_s3_s5_chosen_pct": 0.0,
       "wrong_choice_wsm_pct": 100.0
     },
@@ -756,9 +756,9 @@
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Balanced_ESG",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 80.79,
-      "pro_s3_s5_chosen_pct": 12.05,
-      "wrong_choice_wsm_pct": 97.87
+      "s1_chosen_pct": 80.78,
+      "pro_s3_s5_chosen_pct": 11.96,
+      "wrong_choice_wsm_pct": 97.58
     },
     {
       "social_indicator": "Low_skilled_working_hours",
@@ -766,7 +766,7 @@
       "tier": "Tier3_UBL_ItemProp",
       "s1_chosen_pct": 0.0,
       "pro_s3_s5_chosen_pct": 99.85,
-      "wrong_choice_wsm_pct": 6.79
+      "wrong_choice_wsm_pct": 6.76
     },
     {
       "social_indicator": "Low_skilled_working_hours",
@@ -780,23 +780,23 @@
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier0_GL_Gross",
-      "s1_chosen_pct": 46.64,
-      "pro_s3_s5_chosen_pct": 26.1,
-      "wrong_choice_wsm_pct": 92.4
+      "s1_chosen_pct": 44.83,
+      "pro_s3_s5_chosen_pct": 24.23,
+      "wrong_choice_wsm_pct": 92.9
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier05_AI_GL",
-      "s1_chosen_pct": 78.48,
-      "pro_s3_s5_chosen_pct": 10.8,
-      "wrong_choice_wsm_pct": 96.41
+      "s1_chosen_pct": 77.44,
+      "pro_s3_s5_chosen_pct": 10.9,
+      "wrong_choice_wsm_pct": 96.44
     },
     {
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier1_UBL_Monetary",
-      "s1_chosen_pct": 99.79,
+      "s1_chosen_pct": 99.69,
       "pro_s3_s5_chosen_pct": 0.0,
       "wrong_choice_wsm_pct": 100.0
     },
@@ -804,9 +804,9 @@
       "social_indicator": "Low_skilled_working_hours",
       "stakeholder_regime": "Worker_MSME_Advocate",
       "tier": "Tier2_UBL_Quantity",
-      "s1_chosen_pct": 72.72,
-      "pro_s3_s5_chosen_pct": 22.33,
-      "wrong_choice_wsm_pct": 88.58
+      "s1_chosen_pct": 72.99,
+      "pro_s3_s5_chosen_pct": 21.37,
+      "wrong_choice_wsm_pct": 88.16
     },
     {
       "social_indicator": "Low_skilled_working_hours",
@@ -814,14 +814,14 @@
       "tier": "Tier3_UBL_ItemProp",
       "s1_chosen_pct": 0.0,
       "pro_s3_s5_chosen_pct": 100.0,
-      "wrong_choice_wsm_pct": 9.72
+      "wrong_choice_wsm_pct": 9.12
     }
   ],
   "social_indicator_rank_correlation": {
-    "n_active_sectors": 7367,
+    "n_active_sectors": 7398,
     "spearman_vs_main_indicator": {
       "Total_working_hours": 0.9968,
-      "Low_skilled_working_hours": 0.9326
+      "Low_skilled_working_hours": 0.9314
     }
   }
 }

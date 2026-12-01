@@ -1,14 +1,14 @@
-"""Compute exact 2024 EXIOBASE v3.11.2 (9,800 x 9,800) Leontief cradle-to-gate multipliers
+"""Compute exact 2023 EXIOBASE v3.11.2 (9,800 x 9,800) Leontief cradle-to-gate multipliers
 and direct tier-1 supplier shares theta_1 = d_k / m_k^total for GHG emissions, total working
 hours, and low-wage social risk hours.
 
 The output table is not distributed with this repository (EXIOBASE licence). If a locally built
-`data/exiobase_2024_leontief_theta1.csv` is already present, this script validates its schema and
+`data/exiobase_2023_leontief_theta1.csv` is already present, this script validates its schema and
 summary statistics in <1 second without network access.
 If absent (or `--recompute` is passed), it streams `Z.txt` from Zenodo record 23039074
-(`IOT_2024_pxp.zip`) in parallel HTTP Range chunks, decompresses row-by-row in memory without
+(`IOT_2023_pxp.zip`) in parallel HTTP Range chunks, decompresses row-by-row in memory without
 writing a 702 MB intermediate file, solves `(I - A^T) m = d` across all 9,800 sectors, and
-writes `data/exiobase_2024_leontief_theta1.csv` and `data/exiobase_2024_leontief_summary.json`.
+writes `data/exiobase_2023_leontief_theta1.csv` and `data/exiobase_2023_leontief_summary.json`.
 """
 from __future__ import annotations
 
@@ -28,9 +28,9 @@ import fetch_exiobase_multipliers as fem  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
-EXIO_CSV = DATA_DIR / "exiobase_2024_9800_sectors_lcsa.csv"
-OUT_CSV = DATA_DIR / "exiobase_2024_leontief_theta1.csv"
-OUT_JSON = DATA_DIR / "exiobase_2024_leontief_summary.json"
+EXIO_CSV = DATA_DIR / "exiobase_2023_9800_sectors_lcsa.csv"
+OUT_CSV = DATA_DIR / "exiobase_2023_leontief_theta1.csv"
+OUT_JSON = DATA_DIR / "exiobase_2023_leontief_summary.json"
 
 
 def stream_z_matrix(url: str, entry: dict, n_sectors: int = 9800, chunk_mb: int = 16, workers: int = 8) -> np.ndarray:
@@ -116,7 +116,7 @@ def summarize_and_save(df: pd.DataFrame) -> dict:
         }
 
     summary = {
-        "exiobase_version": "3.11.2 (2024 PxP, 9800x9800 Leontief inverse)",
+        "exiobase_version": "3.11.2 (2023 PxP, 9800x9800 Leontief inverse)",
         "active_sectors_evaluated": int(len(active)),
         "theta1_ghg_quantiles": {
             "p10": round(float(valid_e["theta1_ghg"].quantile(0.10)), 4),

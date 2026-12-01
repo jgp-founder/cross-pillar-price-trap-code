@@ -1,13 +1,13 @@
 """Master one-command reproducibility script for JIE Study 3 ('ubl-lcsa-pricetrap').
 
 Reproduces end-to-end (run from any location; all paths are relative to this file):
-  0. Fetch EXIOBASE 3.11.2 (2024 PxP) if the raw extract is absent (network required, large download)
+  0. Fetch EXIOBASE 3.11.2 (2023 PxP) if the raw extract is absent (network required, large download)
   1. Symbolic verification of Propositions 1-3 & Corollary 1 (SymPy)
   2. Audit & classification of 2,162 OpenPeppol UN/ECE Rec 20/21 unit codes
   3. OASIS UBL 2.1 XMLSchema validation & 5-Tier XPath audit
   4. Executable Schematron profile build + verification (sample passes, 6 mutations rejected),
      plus official Peppol BIS Billing 3.0.22 (CEN EN 16931 + PEPPOL) validation of the LCSA encodings
-  5. 2024 EXIOBASE v3.11.2 9,800-sector multi-pillar LCSA table construction
+  5. 2023 EXIOBASE v3.11.2 9,800-sector multi-pillar LCSA table construction
   6. Seed-locked Monte Carlo LCSA + SMAA simulation and the sensitivity grid
   7. Publication Figures 1-4 (PDF + 600-DPI PNG)
 """
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-RAW = ROOT / "data" / "exiobase_2024_pxp" / "x.txt"
+RAW = ROOT / "data" / "exiobase_2023_pxp" / "x.txt"
 CORE_SCRIPTS = [
     "src/prove_propositions.py",
     "src/classify_rec20_units.py",
@@ -27,7 +27,7 @@ CORE_SCRIPTS = [
     "src/validate_schematron.py",
     "src/validate_peppol_bis.py",
     "src/ubl_lcsa_cli.py",
-    "src/build_exiobase_2024_lcsa_table.py",
+    "src/build_exiobase_2023_lcsa_table.py",
     "src/compute_exiobase_leontief_theta1.py",
     "src/run_lcsa_smaa_simulation.py",
     "src/run_sensitivity.py",

@@ -1,4 +1,4 @@
-"""Build the verified 9,800-sector (49 regions x 200 products) 2024 EXIOBASE v3.11.2
+"""Build the verified 9,800-sector (49 regions x 200 products) 2023 EXIOBASE v3.11.2
 multi-pillar LCSA intensity dataset directly from extracted Zenodo record 10.5281/zenodo.23039074.
 
 Computes for every (region, product) pair with positive gross output x > 0:
@@ -27,9 +27,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 
-EXIO_DIR = ROOT / "data" / "exiobase_2024_pxp"
-OUT_CSV = ROOT / "data" / "exiobase_2024_9800_sectors_lcsa.csv"
-OUT_SUMMARY = ROOT / "data" / "exiobase_2024_summary.json"
+EXIO_DIR = ROOT / "data" / "exiobase_2023_pxp"
+OUT_CSV = ROOT / "data" / "exiobase_2023_9800_sectors_lcsa.csv"
+OUT_SUMMARY = ROOT / "data" / "exiobase_2023_summary.json"
 
 
 def read_exio_matrix(path: Path) -> pd.DataFrame:
@@ -203,7 +203,7 @@ def main() -> None:
     (EXIO_DIR / "sector_names_200.json").write_text(json.dumps(sectors, indent=2), encoding="utf-8")
 
     summary = {
-        "exiobase_version": "3.11.2 (2024 PxP, DOI: 10.5281/zenodo.23039074)",
+        "exiobase_version": "3.11.2 (2023 PxP, DOI: 10.5281/zenodo.23039074)",
         "total_country_product_cells": int(len(out_reset)),
         "regions_count": int(out_reset["region"].nunique()),
         "products_count": int(out_reset["sector"].nunique()),

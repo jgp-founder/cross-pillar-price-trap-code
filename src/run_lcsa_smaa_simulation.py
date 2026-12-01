@@ -1,5 +1,5 @@
 """Reproducible Multi-Pillar LCSA + Stochastic Multi-Criteria Acceptability Analysis (SMAA)
-simulation engine anchored to 2024 EXIOBASE v3.11.2 (DOI: 10.5281/zenodo.23039074) and
+simulation engine anchored to 2023 EXIOBASE v3.11.2 (DOI: 10.5281/zenodo.23039074) and
 audited OASIS UBL 2.1 / UN/ECE Rec 20 schemas.
 
 Outputs machine-readable CSV & JSON results in data/:
@@ -7,7 +7,7 @@ Outputs machine-readable CSV & JSON results in data/:
   - sim_tier05_ai_accuracy_sweep.csv    (Tier 0.5 AI/NLP classifier accuracy 50%->100% sweep)
   - sim_tier2_social_backfire_curve.csv (Empirical verification of Corollary 1 across w_S in [0, 0.9])
   - sim_completeness_grid_pQpL.csv      (Proposition 3 completeness surface & archetype trajectories)
-  - sim_cross_regional_robustness.csv   (6-region EXIOBASE 2024 check: WA, ID, IN, CN, DE, US)
+  - sim_cross_regional_robustness.csv   (6-region EXIOBASE 2023 check: WA, ID, IN, CN, DE, US)
   - sim_headline_metrics.json           (Exact numbers cited in manuscript text and Table 3)
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 
 DATA_DIR = ROOT / "data"
-EXIO_CSV = DATA_DIR / "exiobase_2024_9800_sectors_lcsa.csv"
+EXIO_CSV = DATA_DIR / "exiobase_2023_9800_sectors_lcsa.csv"
 
 SEED = 20261126
 
@@ -500,7 +500,7 @@ def main() -> None:
     pd.DataFrame(grid_rows).to_csv(DATA_DIR / "sim_completeness_grid_pQpL.csv", index=False)
 
     # -------------------------------------------------------------------------
-    # 5. Cross-Regional Robustness Check across 6 EXIOBASE 2024 Regions
+    # 5. Cross-Regional Robustness Check across 6 EXIOBASE 2023 Regions
     # -------------------------------------------------------------------------
     reg_rows = []
     for reg in ["WA", "ID", "IN", "CN", "DE", "US"]:
@@ -521,6 +521,12 @@ def main() -> None:
                     }
                 )
     reg_df = pd.DataFrame(reg_rows)
+    # A true sector with output but no recorded working hours (IN business services in the 2023 tables) is a
+    # data gap, not a low social burden: drop it after simulating, so other cells keep the same random draws.
+    gap = [(r, k) for r in reg_df["region"].unique() for k in ARCHETYPES
+           if not (exio.loc[(exio["region"] == r) & (exio["sector"] == ARCHETYPES[k]["exio_sector"]), "work_hours_total_per_eur"] > 0).all()]
+    print("Cross-regional cells left out (no recorded working hours):", gap)
+    reg_df = reg_df[[(r, k) not in gap for r, k in zip(reg_df["region"], reg_df["archetype"])]]
     reg_df.to_csv(DATA_DIR / "sim_cross_regional_robustness.csv", index=False)
 
     # Print crisp summary for verification
