@@ -201,7 +201,7 @@ def make_fig2() -> None:
     l3 = ax1_r.plot(x_acc, ai_agg["malar_S_sector_level"], ":^", color=PALETTE["teal_text"], lw=2.0, ms=5, label="Social-score error, conventional supplier (right)")
     ax1_r.set_ylabel("Conventional Supplier Social Error |ln($\\hat{S}/S$)|", color=PALETTE["teal_text"])
     ax1_r.tick_params(axis="y", colors=PALETTE["teal_text"])
-    ax1_r.set_ylim(0.0, 0.90)
+    ax1_r.set_ylim(0.0, 1.10)
 
     lines = l1 + l2 + l3
     ax1.legend(lines, [ln.get_label() for ln in lines], loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0)
