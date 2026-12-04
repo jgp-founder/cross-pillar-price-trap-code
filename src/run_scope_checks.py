@@ -15,7 +15,6 @@ Only shares, rates and ratios are written; no EXIOBASE coefficient is exported.
 """
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -24,6 +23,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_lcsa_smaa_simulation as sim  # noqa: E402
+import run_published_empirical_cases as h2  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -147,16 +147,20 @@ def run_cross_country(exio: pd.DataFrame) -> pd.DataFrame:
 # 2. Hydrogen case with country-specific factors
 # ---------------------------------------------------------------------------------------------------------
 def run_hydrogen_country(exio: pd.DataFrame) -> pd.DataFrame:
-    summary = json.loads((DATA / "published_empirical_cases_summary.json").read_text(encoding="utf-8"))
-    case = summary["benchmark_1_european_hydrogen"]
+    # Same inputs as the main hydrogen case (unrounded published values, invoice-rounded amounts), so the
+    # common-factor rows reproduce its shares exactly.
+    env = np.array([np.mean([v[i] / v[0] for v in h2.WULF_LCA_14_INDICATORS.values()]) for i in range(3)])
+    env_invoiced = np.array([round(float(v), 6) for v in env])
+    lcoh = np.array(h2.H2_LCOH_EUR_PER_KG)
+    billed = np.array([round(h2.H2_BATCH_KG * v / h2.H2_BUNDLES, 2) for v in h2.H2_LCOH_EUR_PER_KG])
+    salary = np.array(h2.WULF_SLCA_23_INDICATORS_MED_RH["Fair salary"])
+    all23 = np.array([round(sum(v[i] for v in h2.WULF_SLCA_23_INDICATORS_MED_RH.values()), 2) for i in range(3)])
     weights = sim.sample_stakeholder_weights(np.random.default_rng(sim.SEED), 10_000, "Global_Simplex")
     rows = []
-    for indicator, key in (("Fair salary", "results_fair_salary"), ("All 23 social rows", "results_all23_psilca")):
-        pillars = case[key]["normalized_pillars"]
-        sites = list(pillars)
-        assert [s.split()[0] for s in sites] == ["Germany", "Austria", "Spain"], sites
-        E_true, C, S_true = (np.array([pillars[s][c] for s in sites]) for c in ("E_rel", "C_rel", "S_rel"))
-        truth = np.argmin(weights @ np.vstack([E_true, C, S_true]), axis=1)
+    for indicator, social in (("Fair salary", salary), ("All 23 social rows", all23)):
+        truth = np.argmin(weights @ np.vstack([env / env[0], lcoh / lcoh[0], social / social[0]]), axis=1)
+        C = billed / billed[0]
+        E_item = env_invoiced / env_invoiced[0]
         for factor_name, sector in (("One common factor", None), ("Country factors: Chemicals nec", "Chemicals nec"),
                                     ("Country factors: Electricity nec", "Electricity nec")):
             if sector is None:
@@ -165,7 +169,7 @@ def run_hydrogen_country(exio: pd.DataFrame) -> pd.DataFrame:
                 t = exio[exio["sector"] == sector].set_index("region").loc[["DE", "AT", "ES"]]
                 fe = t["ghg_kgco2e_per_eur"].to_numpy() / t["ghg_kgco2e_per_eur"].iloc[0]
                 fs = t["slca_risk_hours_per_eur"].to_numpy() / t["slca_risk_hours_per_eur"].iloc[0]
-            for tier, E, S in (("Tier 1", C * fe, C * fs), ("Tier 2", E_true, C * fs)):
+            for tier, E, S in (("Tier 1", C * fe, C * fs), ("Tier 2", E_item, C * fs)):
                 pick = np.argmin(weights @ np.vstack([E, C, S]), axis=1)
                 rows.append({
                     "social_indicator": indicator, "factors": factor_name, "tier": tier,

@@ -139,8 +139,8 @@ def make_fig1() -> None:
         return [float(flat[order[min(int(np.searchsorted(csum, p)), len(flat) - 1)]]) for p in probs]
 
     groups = [
-        (~is_gs, f"OECD / EU / Rest of World (n = {n_oecd:,})", PALETTE["blue"], "#004C78", "--", "///", 0.20),
-        (is_gs, f"ASEAN / RoW APAC & Global South (n = {n_gs:,})", PALETTE["amber"], "#9A4E00", "-.", "\\\\\\", 0.24),
+        (~is_gs, f"Other 39 regions (n = {n_oecd:,})", PALETTE["blue"], "#004C78", "--", "///", 0.20),
+        (is_gs, f"10 regions listed in caption (n = {n_gs:,})", PALETTE["amber"], "#9A4E00", "-.", "\\\\\\", 0.24),
     ]
     legend_items = []
     for mask, lbl, fill_col, edge_col, outer_ls, hatch_pat, alpha_fill in groups:
