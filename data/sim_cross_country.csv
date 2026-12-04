@@ -1,0 +1,27 @@
+supplier_countries,country_differences,stakeholder_regime,tier,wrong_choice_pct,cheapest_chosen_pct,improved_chosen_pct,improved_true_best_pct,cheapest_lowest_on_all_pct,regret,random_regret,countries
+One country (WA),not real,Global_Simplex,Tier 1,92.23,99.96,0.0,90.24,99.88,0.3332,0.1517,1.0
+One country (WA),not real,Global_Simplex,Tier 3,11.27,8.62,89.07,90.24,0.0,0.0013,0.1517,1.0
+One country (WA),not real,Balanced_ESG,Tier 1,100.0,99.96,0.0,99.97,99.88,0.3181,0.1356,1.0
+One country (WA),not real,Balanced_ESG,Tier 3,6.22,0.01,99.91,99.97,0.0,0.0008,0.1356,1.0
+One country (WA),real,Global_Simplex,Tier 1,92.23,99.96,0.0,90.24,99.88,0.3332,0.1517,1.0
+One country (WA),real,Global_Simplex,Tier 3,11.27,8.62,89.07,90.24,0.0,0.0013,0.1517,1.0
+One country (WA),real,Balanced_ESG,Tier 1,100.0,99.96,0.0,99.97,99.88,0.3181,0.1356,1.0
+One country (WA),real,Balanced_ESG,Tier 3,6.22,0.01,99.91,99.97,0.0,0.0008,0.1356,1.0
+EU-27 suppliers,not real,Global_Simplex,Tier 1,84.25,38.39,31.73,90.24,8.33,0.1937,0.1517,26.0
+EU-27 suppliers,not real,Global_Simplex,Tier 3,13.11,8.04,89.78,90.24,0.0,0.0021,0.1517,26.0
+EU-27 suppliers,not real,Balanced_ESG,Tier 1,90.6,35.86,32.26,99.97,8.33,0.1899,0.1356,26.0
+EU-27 suppliers,not real,Balanced_ESG,Tier 3,8.04,0.0,99.93,99.97,0.0,0.0017,0.1356,26.0
+EU-27 suppliers,real,Global_Simplex,Tier 1,36.32,38.39,31.73,61.94,8.33,0.0556,1.4325,26.0
+EU-27 suppliers,real,Global_Simplex,Tier 3,3.27,17.42,60.46,61.94,1.11,0.0005,1.4325,26.0
+EU-27 suppliers,real,Balanced_ESG,Tier 1,40.09,35.86,32.26,66.42,8.33,0.0581,1.3522,26.0
+EU-27 suppliers,real,Balanced_ESG,Tier 3,3.58,12.65,64.68,66.42,1.11,0.0005,1.3522,26.0
+All EXIOBASE regions,not real,Global_Simplex,Tier 1,82.98,36.05,35.8,90.24,10.46,0.1855,0.1517,47.75
+All EXIOBASE regions,not real,Global_Simplex,Tier 3,16.5,8.2,89.56,90.24,0.0,0.0034,0.1517,47.75
+All EXIOBASE regions,not real,Balanced_ESG,Tier 1,88.8,33.74,36.64,99.97,10.46,0.1815,0.1356,47.75
+All EXIOBASE regions,not real,Balanced_ESG,Tier 3,11.29,0.01,99.88,99.97,0.0,0.0031,0.1356,47.75
+All EXIOBASE regions,real,Global_Simplex,Tier 1,28.47,36.05,35.8,59.12,10.46,0.0386,1.8148,47.75
+All EXIOBASE regions,real,Global_Simplex,Tier 3,2.48,20.08,58.02,59.12,2.32,0.0003,1.8148,47.75
+All EXIOBASE regions,real,Balanced_ESG,Tier 1,30.68,33.74,36.64,62.36,10.46,0.0391,1.8082,47.75
+All EXIOBASE regions,real,Balanced_ESG,Tier 3,2.94,16.62,61.02,62.36,2.32,0.0004,1.8082,47.75
+EU-27 suppliers,pairwise condition,any,Tier 1,,,,,33.73,,,
+All EXIOBASE regions,pairwise condition,any,Tier 1,,,,,36.45,,,

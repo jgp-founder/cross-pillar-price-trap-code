@@ -230,9 +230,10 @@ def simulate_archetype(
     cfg_override: dict | None = None,
     common_tax: bool = False,
     jitter_scale: float = 1.0,
+    s_kappa: np.ndarray | None = None,
 ) -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]]:
     """Simulate (E, C, S) matrices of shape (n_trials, 5) for Ground Truth and Tiers 0, 0.5, 1, 2, 3."""
-    # cfg_override, common_tax and jitter_scale serve the input-sensitivity runs; defaults leave results unchanged
+    # cfg_override, common_tax, jitter_scale and s_kappa serve the input-sensitivity runs; defaults leave results unchanged
     cfg = {**ARCHETYPES[arch_key], **(cfg_override or {})}
     true_sec = get_sector_params(exio, region, cfg["exio_sector"])
     confusers = [get_sector_params(exio, region, cs) for cs in cfg["confuser_sectors"]]
@@ -320,6 +321,9 @@ def simulate_archetype(
     pQ_t3 = 0.95 if pQ_override is None else pQ_override
     pL_t3 = 0.95 if pL_override is None else pL_override
     S_line_full = base_spend * true_sec["slca"] * (1.0 - beta) * jitter_s * meas_noise_s
+    # s_kappa, shape (J,): scale of each supplier's social estimator against the sector-indicator value (run_scope_checks)
+    if s_kappa is not None:
+        S_line_full = S_line_full * s_kappa[None, :]
     E_t3 = pQ_t3 * E_line_phys + (1.0 - pQ_t3) * E_line_spend + freight_eur * freight_sec["ghg"]
     C_t3 = C_t1
     S_t3 = pL_t3 * S_line_full + (1.0 - pL_t3) * S_line_spend + freight_eur * freight_sec["slca"]

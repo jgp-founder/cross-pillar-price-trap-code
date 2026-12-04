@@ -172,7 +172,7 @@ def make_fig1() -> None:
     ax2.set_xlabel("Greenhouse Gas Emissions per Euro (kg CO$_2$e / EUR, EXIOBASE 2023)")
     ax2.set_ylabel("Working Hours per Euro (hours / EUR)")
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
-    ax2.legend(handles=legend_items, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=7.6)
+    ax2.legend(handles=legend_items, loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0)
     ax2.grid(True, which="major", ls=":", alpha=0.4)
 
     save_fig(fig, "fig1_rec20_audit_and_exiobase_space")

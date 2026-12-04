@@ -1,0 +1,45 @@
+case,theta,wage_channel,stakeholder_regime,kappa_min,kappa_max,wrong_choice_pct,improved_chosen_pct,improved_true_best_pct
+estimator,0.6,0.0,Global_Simplex,1.0,1.0,10.95,88.89,90.18
+estimator,0.6,0.0,Balanced_ESG,1.0,1.0,5.97,99.93,99.98
+estimator,0.6,0.5,Global_Simplex,0.708,1.891,14.45,87.3,90.18
+estimator,0.6,0.5,Balanced_ESG,0.708,1.891,7.8,97.62,99.98
+estimator,0.6,1.0,Global_Simplex,0.708,2.12,14.73,87.47,90.18
+estimator,0.6,1.0,Balanced_ESG,0.708,2.12,7.79,97.62,99.98
+estimator,0.8,0.0,Global_Simplex,1.0,1.0,10.95,88.89,90.18
+estimator,0.8,0.0,Balanced_ESG,1.0,1.0,5.97,99.93,99.98
+estimator,0.8,0.5,Global_Simplex,0.488,3.008,22.1,80.77,90.18
+estimator,0.8,0.5,Balanced_ESG,0.488,3.008,16.58,87.57,99.98
+estimator,0.8,1.0,Global_Simplex,0.488,3.783,22.59,80.96,90.18
+estimator,0.8,1.0,Balanced_ESG,0.488,3.783,16.6,87.57,99.98
+estimator,1.0,0.0,Global_Simplex,1.0,1.0,10.95,88.89,90.18
+estimator,1.0,0.0,Balanced_ESG,1.0,1.0,5.97,99.93,99.98
+estimator,1.0,0.5,Global_Simplex,0.253,2.455,13.84,92.37,90.18
+estimator,1.0,0.5,Balanced_ESG,0.253,2.455,4.88,100.0,99.98
+estimator,1.0,1.0,Global_Simplex,0.253,3.574,14.68,92.58,90.18
+estimator,1.0,1.0,Balanced_ESG,0.253,3.574,5.32,100.0,99.98
+estimator,1.2,0.0,Global_Simplex,1.0,1.0,10.95,88.89,90.18
+estimator,1.2,0.0,Balanced_ESG,1.0,1.0,5.97,99.93,99.98
+estimator,1.2,0.5,Global_Simplex,0.261,1.903,14.17,91.82,90.18
+estimator,1.2,0.5,Balanced_ESG,0.261,1.903,5.0,99.97,99.98
+estimator,1.2,1.0,Global_Simplex,0.262,3.366,14.79,91.95,90.18
+estimator,1.2,1.0,Balanced_ESG,0.262,3.366,4.88,99.97,99.98
+estimator,1.4,0.0,Global_Simplex,1.0,1.0,10.95,88.89,90.18
+estimator,1.4,0.0,Balanced_ESG,1.0,1.0,5.97,99.93,99.98
+estimator,1.4,0.5,Global_Simplex,0.271,2.069,12.78,91.25,90.18
+estimator,1.4,0.5,Balanced_ESG,0.271,2.069,5.0,99.97,99.98
+estimator,1.4,1.0,Global_Simplex,0.272,3.158,15.23,91.96,90.18
+estimator,1.4,1.0,Balanced_ESG,0.272,3.158,5.9,99.97,99.98
+uniform kappa 0.8,,,Global_Simplex,0.8,1.0,12.86,88.14,90.18
+uniform kappa 0.8,,,Balanced_ESG,0.8,1.0,7.73,99.95,99.98
+uniform kappa 0.9,,,Global_Simplex,0.9,1.0,11.49,88.73,90.18
+uniform kappa 0.9,,,Balanced_ESG,0.9,1.0,6.53,99.96,99.98
+uniform kappa 1.0,,,Global_Simplex,1.0,1.0,10.95,88.89,90.18
+uniform kappa 1.0,,,Balanced_ESG,1.0,1.0,5.97,99.93,99.98
+uniform kappa 1.1,,,Global_Simplex,1.0,1.1,11.83,88.57,90.18
+uniform kappa 1.1,,,Balanced_ESG,1.0,1.1,6.17,99.83,99.98
+uniform kappa 1.2,,,Global_Simplex,1.0,1.2,13.67,87.74,90.18
+uniform kappa 1.2,,,Balanced_ESG,1.0,1.2,6.71,99.57,99.98
+uniform kappa 1.4,,,Global_Simplex,1.0,1.4,19.13,84.32,90.18
+uniform kappa 1.4,,,Balanced_ESG,1.0,1.4,9.08,97.9,99.98
+uniform kappa 1.6,,,Global_Simplex,1.0,1.6,26.48,77.69,90.18
+uniform kappa 1.6,,,Balanced_ESG,1.0,1.6,15.41,91.59,99.98
