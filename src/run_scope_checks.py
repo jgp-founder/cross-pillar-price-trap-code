@@ -1,4 +1,4 @@
-"""Scope checks behind Online Resource 1, Sections S13-S15.
+"""Scope checks behind Online Resource 1, Sections S9, S11 and S16.
 
 1. Suppliers in different countries (S13). Each supplier's spending is mapped to the sector factor of its own
    country, drawn from the EXIOBASE regions. Two limiting assumptions about the truth bracket reality:

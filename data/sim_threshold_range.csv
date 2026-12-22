@@ -1,0 +1,13 @@
+scenario,premium_scale,improvement_scale,stakeholder_regime,eq9_median,eq9_p90,share_zero_threshold_pct,tier3_wrong_choice_pct
+main,1.0,1.0,Global_Simplex,0.488,0.84,9.4,11.29
+main,1.0,1.0,Balanced_ESG,0.483,0.601,0.0,6.15
+premiums_x0.5,0.5,1.0,Global_Simplex,0.379,0.757,5.8,10.08
+premiums_x0.5,0.5,1.0,Balanced_ESG,0.358,0.465,0.0,4.39
+premiums_x1.5,1.5,1.0,Global_Simplex,0.594,0.904,10.3,12.52
+premiums_x1.5,1.5,1.0,Balanced_ESG,0.622,0.779,0.0,8.66
+improvements_x0.5,1.0,0.5,Global_Simplex,0.677,0.92,10.3,20.79
+improvements_x0.5,1.0,0.5,Balanced_ESG,0.717,0.878,0.0,22.31
+improvements_x1.5,1.0,1.5,Global_Simplex,0.414,0.791,6.5,6.05
+improvements_x1.5,1.0,1.5,Balanced_ESG,0.392,0.499,0.0,1.15
+premiums_x1.5_improvements_x0.5,1.5,0.5,Global_Simplex,0.724,0.934,10.3,20.82
+premiums_x1.5_improvements_x0.5,1.5,0.5,Balanced_ESG,0.81,0.947,0.0,24.74

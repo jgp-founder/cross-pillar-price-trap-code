@@ -1,4 +1,4 @@
-"""Tier 3 choices when item-detail coverage differs between bidders (Online Resource 1, Section S19).
+"""Tier 3 choices when item-detail coverage differs between bidders (Online Resource 1, Section S13).
 
 Same call order and seed as the main run of run_lcsa_smaa_simulation.py (5,000 tenders per product
 group, region WA), so every scenario uses the same suppliers and weights and the first reproduces the

@@ -1,4 +1,4 @@
-"""Execute the three methodological strengthening extensions for JIE Study 3 without altering
+"""Execute the three methodological strengthening extensions for Study 3 without altering
 the RNG draw sequence of `run_lcsa_smaa_simulation.py` (keeping all existing tables/figures bit-exact):
 
   1. Non-Compensatory Outranking (PROMETHEE II, Type V linear thresholds following Wulf et al., 2021,

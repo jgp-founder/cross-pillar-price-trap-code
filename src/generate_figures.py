@@ -1,10 +1,10 @@
-"""Generate publication-grade, JIE-accessible figures (vector PDF + 600-DPI PNG).
+"""Generate publication-grade, colour-blind-safe figures (vector PDF + 600-DPI PNG).
 
-Visuals produced (4 Figures + 4 Tables in manuscript = 8 total visuals, the JIE limit):
-  - figures/fig1_rec20_audit_and_exiobase_space.{pdf,png}
-  - figures/fig2_ai_paradox_and_social_backfire.{pdf,png}
-  - figures/fig3_ternary_smaa_simplex.{pdf,png}
-  - figures/fig4_completeness_surface_and_regions.{pdf,png}
+Figures produced (manuscript number in brackets):
+  - figures/fig1_rec20_audit_and_exiobase_space.{pdf,png} [Fig. S1]
+  - figures/fig2_ai_paradox_and_social_backfire.{pdf,png} [Fig. 1]
+  - figures/fig3_ternary_smaa_simplex.{pdf,png} [Fig. S2]
+  - figures/fig4_completeness_surface_and_regions.{pdf,png} [Fig. S3]
 """
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ plt.rcParams.update(
 )
 
 
-JIE_WIDTH_IN = 174.0 / 25.4  # journal two-column figure width
+WIDTH_IN = 174.0 / 25.4  # journal two-column figure width
 
 
 def save_fig(fig: plt.Figure, stem: str) -> None:
@@ -65,8 +65,8 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     fig.canvas.draw()
     tight = fig.get_tightbbox(fig.canvas.get_renderer()).padded(0.04)
-    assert tight.width <= JIE_WIDTH_IN, f"{stem}: content is {tight.width * 25.4:.1f} mm wide"
-    page = Bbox.from_bounds(tight.x0 - (JIE_WIDTH_IN - tight.width) / 2.0, tight.y0, JIE_WIDTH_IN, tight.height)
+    assert tight.width <= WIDTH_IN, f"{stem}: content is {tight.width * 25.4:.1f} mm wide"
+    page = Bbox.from_bounds(tight.x0 - (WIDTH_IN - tight.width) / 2.0, tight.y0, WIDTH_IN, tight.height)
     fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches=page)
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=600, bbox_inches=page)
     plt.close(fig)
@@ -78,7 +78,7 @@ def make_fig1() -> None:
     exio = pd.read_csv(DATA_DIR / "exiobase_2023_9800_sectors_lcsa.csv")
     active = exio[(exio["gross_output_meur"] > 1.0) & (exio["ghg_kgco2e_per_eur"] > 1e-5) & (exio["work_hours_total_per_eur"] > 1e-5)].copy()
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(5.8, 8.9), gridspec_kw={"height_ratios": [1.0, 1.1]})  # JIE: <=174 mm wide incl. labels
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(5.8, 8.9), gridspec_kw={"height_ratios": [1.0, 1.1]})  # journal: <=174 mm wide incl. labels
     fig.subplots_adjust(hspace=0.30)
 
     # Panel A: Horizontal bar breakdown of 2,162 UN/ECE Rec 20 + 21 unit codes
@@ -182,7 +182,7 @@ def make_fig2() -> None:
     ai_df = pd.read_csv(DATA_DIR / "sim_tier05_ai_accuracy_sweep.csv")
     bf_df = pd.read_csv(DATA_DIR / "sim_tier2_social_backfire_curve.csv")
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 8.4))  # JIE: <=174 mm wide
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 8.4))  # journal: <=174 mm wide
     fig.subplots_adjust(hspace=0.32)
 
     # Panel A: Tier 0.5 AI Accuracy Sweep (mean across 4 archetypes)
@@ -286,7 +286,7 @@ def make_fig3() -> None:
         ("Tier3_UBL_ItemProp", "d"),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(6.7, 7.9))  # JIE: <=174 mm wide
+    fig, axes = plt.subplots(2, 2, figsize=(6.7, 7.9))  # journal: <=174 mm wide
     fig.subplots_adjust(hspace=0.16, wspace=0.10, bottom=0.17)
 
     h = np.sqrt(3.0) / 2.0
@@ -378,7 +378,7 @@ def make_fig4() -> None:
     grid_df = pd.read_csv(DATA_DIR / "sim_completeness_grid_pQpL.csv")
     reg_df = pd.read_csv(DATA_DIR / "sim_cross_regional_robustness.csv")
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 8.9))  # JIE: <=174 mm wide
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 8.9))  # journal: <=174 mm wide
     fig.subplots_adjust(hspace=0.30)
 
     # Panel A: 2D Completeness Heatmap (p_Q vs p_L)
@@ -493,7 +493,7 @@ def main() -> None:
     make_fig2()
     make_fig3()
     make_fig4()
-    print("All 4 JIE figures generated cleanly.")
+    print("All 4 figures generated cleanly.")
 
 
 if __name__ == "__main__":

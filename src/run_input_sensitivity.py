@@ -1,4 +1,4 @@
-"""Two checks behind Online Resource 1, Sections S11 and S12.
+"""Two checks behind Online Resource 1, Sections S12 and S5.
 
 1. Choosing among several suppliers (Proposition 3(b), Eq. 9). Noise-free, freight-free comparison of the
    five supplier profiles when covered data are accurate and all suppliers share one coverage p. Four
