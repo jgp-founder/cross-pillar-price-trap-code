@@ -231,9 +231,10 @@ def simulate_archetype(
     common_tax: bool = False,
     jitter_scale: float = 1.0,
     s_kappa: np.ndarray | None = None,
+    meas_noise: float = 0.04,
 ) -> dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]]:
     """Simulate (E, C, S) matrices of shape (n_trials, 5) for Ground Truth and Tiers 0, 0.5, 1, 2, 3."""
-    # cfg_override, common_tax, jitter_scale and s_kappa serve the input-sensitivity runs; defaults leave results unchanged
+    # cfg_override, common_tax, jitter_scale, s_kappa and meas_noise serve the input-sensitivity runs; defaults leave results unchanged
     cfg = {**ARCHETYPES[arch_key], **(cfg_override or {})}
     true_sec = get_sector_params(exio, region, cfg["exio_sector"])
     confusers = [get_sector_params(exio, region, cs) for cs in cfg["confuser_sectors"]]
@@ -302,8 +303,8 @@ def simulate_archetype(
     pQ = cfg["tier2_pQ_default"] if pQ_override is None else pQ_override
     pL = cfg["tier2_pL_default"] if pL_override is None else pL_override
 
-    meas_noise_e = rng.lognormal(0.0, 0.04, size=(n_trials, J))
-    meas_noise_s = rng.lognormal(0.0, 0.04, size=(n_trials, J))
+    meas_noise_e = rng.lognormal(0.0, meas_noise, size=(n_trials, J))
+    meas_noise_s = rng.lognormal(0.0, meas_noise, size=(n_trials, J))
 
     E_line_phys = base_spend * true_sec["ghg"] * (1.0 - alpha) * jitter_e * meas_noise_e
     E_line_spend = basic_line_spend * true_sec["ghg"]
