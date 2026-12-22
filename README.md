@@ -1,10 +1,10 @@
 # ubl-lcsa-pricetrap
 
-Replication code for *When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap in Spend-Based Life Cycle Sustainability Assessment*.
+Replication code for *Higher Price, Worse Score: A Price Trap in Spend-Based Social Risk Assessment of Suppliers*.
 
 **Author:** John Goyena Pardiñas, Independent Researcher, Daraga, Albay, Philippines
 
-- **Software Repository & DOI:** `https://github.com/jgp-founder/cross-pillar-price-trap-code` · `https://doi.org/10.5281/zenodo.24648167` (all versions; current version 1.6.1)
+- **Software Repository & DOI:** `https://github.com/jgp-founder/cross-pillar-price-trap-code` · `https://doi.org/10.5281/zenodo.24648167` (all versions; current version 1.7.0)
 - **Standalone Dataset DOI (CC-BY-4.0):** `https://doi.org/10.5281/zenodo.24575849` (all versions; current version 1.2.1)
 
 ## Reproduce End-to-End
@@ -37,6 +37,7 @@ Audit any UBL 2.1 XML invoice or directory of invoices for 3-pillar LCSA readine
 - `data/` — Empirical OCDS unit breakdown, simulation & sensitivity CSV/JSON outputs, and validation reports
 - `src/` — Symbolic proofs, OCDS empirical audit, UBL parser, Schematron builder/tests, reusable `ubl_lcsa_cli.py` diagnostic CLI, 5-tier LCSA + SMAA engine, sensitivity suites, and figure builder
 - `figures/` — Vector PDF and 600-DPI PNG figures (Figure 1 is built locally; see below)
+  File names and manuscript figures: `fig1` = Fig. 1, `fig2` = Fig. 2, `fig4` = Fig. 3, `fig3` = Fig. S1 (Online Resource 1)
 
 ## EXIOBASE data and licence
 

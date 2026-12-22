@@ -1,4 +1,4 @@
-"""Master one-command reproducibility script for JIE Study 3 ('ubl-lcsa-pricetrap').
+"""Master one-command reproducibility script for Study 3 ('ubl-lcsa-pricetrap').
 
 Reproduces end-to-end (run from any location; all paths are relative to this file):
   0. Fetch EXIOBASE 3.11.2 (2023 PxP) if the raw extract is absent (network required, large download)
@@ -49,7 +49,7 @@ def main() -> None:
     for rel in scripts:
         print(f"\n>>> Running {rel} ...")
         subprocess.run([sys.executable, str(ROOT / rel)], check=True, cwd=ROOT)
-    print("\nAll public JIE Study 3 checks, data tables, and figures verified!")
+    print("\nAll public Study 3 checks, data tables, and figures verified!")
 
 
 if __name__ == "__main__":
