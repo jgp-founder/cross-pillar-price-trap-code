@@ -84,7 +84,7 @@ def make_fig1() -> None:
     # Panel A: Horizontal bar breakdown of 2,162 UN/ECE Rec 20 + 21 unit codes
     categories = [
         ("Technical Units and Rates\n(degrees, volts, %, ...)", rec20["class_counts"]["INTENSIVE_RATE_OR_TECHNICAL"], PALETTE["grey"], "///"),
-        ("Count Traps: Counts, Lots,\nPackages, Money (piece, lump sum)", rec20["class_counts"]["SYNTACTIC_COUNT_PACKAGING_TRAP"], PALETTE["vermilion"], "xxx"),
+        ("Counts, Lots, Packages,\nMoney (piece, lump sum)", rec20["class_counts"]["SYNTACTIC_COUNT_PACKAGING_TRAP"], PALETTE["vermilion"], "xxx"),
         ("Calendar, Rental or Machine Time\n(day, month, year; no worker count)", rec20["class_counts"]["NON_LABOUR_TIME_DURATION"], "#B8B8B8", "|||"),
         ("Length, Area, Transport Distance\n(m, m², km, tonne-km)", rec20["class_counts"]["PHYSICAL_EXTENT_TRANSPORT"], PALETTE["blue"], "..."),
         ("Mass\n(kg, tonne, gram, pound)", rec20["class_counts"]["PHYSICAL_MASS"], PALETTE["teal"], "\\\\\\"),
@@ -213,7 +213,7 @@ def make_fig2() -> None:
         ("Truth", "True data", PALETTE["navy"], "-", "o"),
         ("Tier3_UBL_ItemProp", "Tier 3: item details", PALETTE["teal_text"], "--", "s"),
         ("Tier2_UBL_Quantity", "Tier 2: supplier footprints, social score from spending", PALETTE["vermilion"], "-", "^"),
-        ("Tier1_UBL_Monetary", "Tier 1: itemized amounts (Price Trap)", PALETTE["grey"], ":", "d"),
+        ("Tier1_UBL_Monetary", "Tier 1: itemized amounts (price trap)", PALETTE["grey"], ":", "d"),
     ]
     for t_key, lbl, col, ls, mk in tier_styles:
         sub = bf_df[bf_df["tier"] == t_key]
@@ -394,7 +394,7 @@ def make_fig4() -> None:
 
     # Overlay the packaging Tier 2 position (the surface is computed for packaging) and the Tier 3 target
     pts_t2 = [
-        ("A2 Packaging\n(Tier 2: count trap)", 18, 0, (6, 22), "s"),
+        ("A2 Packaging\n(Tier 2: piece-coded)", 18, 0, (6, 22), "s"),
     ]
     for lbl, px, py, (ox, oy), mk in pts_t2:
         ax1.scatter([px], [py], s=70, marker=mk, color=PALETTE["vermilion"], edgecolor="white", linewidth=1.1, zorder=6)

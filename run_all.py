@@ -11,6 +11,7 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
   6. Seed-locked Monte Carlo LCSA + SMAA simulation and the sensitivity grid
   6b. Scope checks: suppliers in different countries, random supplier profiles, social estimator
   6c. Seed-to-seed spread of the main-run wrong-choice rates (ten seeds)
+  6d. Unequal item-detail coverage between bidders
   7. Publication Figures 1-4 (PDF + 600-DPI PNG)
 """
 from __future__ import annotations
@@ -39,6 +40,7 @@ CORE_SCRIPTS = [
     "src/run_input_sensitivity.py",
     "src/run_scope_checks.py",
     "src/run_seed_check.py",
+    "src/run_unequal_coverage.py",
     "src/build_zenodo_dataset_package.py",
     "src/generate_jie_figures_and_tables.py",
 ]
