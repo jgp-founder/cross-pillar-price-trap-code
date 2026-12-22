@@ -10,6 +10,7 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
   5. 2023 EXIOBASE v3.11.2 9,800-sector multi-pillar LCSA table construction
   6. Seed-locked Monte Carlo LCSA + SMAA simulation and the sensitivity grid
   6b. Scope checks: suppliers in different countries, random supplier profiles, social estimator
+  6c. Seed-to-seed spread of the main-run wrong-choice rates (ten seeds)
   7. Publication Figures 1-4 (PDF + 600-DPI PNG)
 """
 from __future__ import annotations
@@ -37,6 +38,7 @@ CORE_SCRIPTS = [
     "src/run_review_robustness.py",
     "src/run_input_sensitivity.py",
     "src/run_scope_checks.py",
+    "src/run_seed_check.py",
     "src/build_zenodo_dataset_package.py",
     "src/generate_jie_figures_and_tables.py",
 ]
