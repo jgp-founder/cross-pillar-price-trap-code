@@ -478,6 +478,10 @@ def main() -> None:
                     "s5_beats_baseline_prob": round(s5_beats_baseline, 4),
                     "s5_win_prob_5supplier": round(float(np.mean(win5 == 4)), 4),
                     "s1_lowcost_win_prob_5supplier": round(float(np.mean(win5 == 0)), 4),
+                    "s2_win_prob_5supplier": round(float(np.mean(win5 == 1)), 4),
+                    "s3_win_prob_5supplier": round(float(np.mean(win5 == 2)), 4),
+                    "s4_win_prob_5supplier": round(float(np.mean(win5 == 3)), 4),
+                    "improved_win_prob_5supplier": round(float(np.mean(win5 >= 2)), 4),
                 }
             )
     pd.DataFrame(backfire_rows).to_csv(DATA_DIR / "sim_tier2_social_backfire_curve.csv", index=False)

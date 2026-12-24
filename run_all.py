@@ -14,7 +14,8 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
   6d. Unequal item-detail coverage between bidders
   6e. Range of the coverage threshold over scaled supplier profiles
   6f. Tier 1 errors under other price patterns; Tier 3 choices under noisier supplier data
-  6g. Observed coal-delivery check, from the prepared table (raw-file rebuild: see src/run_coal_check.py)
+  6g. Backfire without hourly billing or missing footprints; margin needed above the coverage threshold
+  6h. Observed coal-delivery check, from the prepared table (raw-file rebuild: see src/run_coal_check.py)
   7. Publication Figures 1-4 (PDF + 600-DPI PNG)
 """
 from __future__ import annotations
@@ -47,6 +48,8 @@ CORE_SCRIPTS = [
     "src/run_threshold_range.py",
     "src/run_price_scenarios.py",
     "src/run_tier3_noise.py",
+    "src/run_backfire_check.py",
+    "src/run_threshold_margin.py",
     "src/run_coal_check.py",
     "src/build_zenodo_dataset_package.py",
     "src/generate_figures.py",

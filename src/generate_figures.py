@@ -210,21 +210,24 @@ def make_fig2() -> None:
 
     # Panel B: Corollary 1 — Social-Weighting Backfire in Tier 2 (Agri-Food, pQ=1, pL=0)
     tier_styles = [
-        ("Truth", "True data", PALETTE["navy"], "-", "o"),
-        ("Tier3_UBL_ItemProp", "Tier 3: item details", PALETTE["teal_text"], "--", "s"),
-        ("Tier2_UBL_Quantity", "Tier 2: supplier footprints, social score from spending", PALETTE["vermilion"], "-", "^"),
-        ("Tier1_UBL_Monetary", "Tier 1: itemized amounts (price trap)", PALETTE["grey"], ":", "d"),
+        ("Truth", "S5, true data", PALETTE["navy"], "-", "o"),
+        ("Tier3_UBL_ItemProp", "S5, Tier 3: item details", PALETTE["teal_text"], "--", "s"),
+        ("Tier2_UBL_Quantity", "S5, Tier 2: supplier footprints, social score from spending", PALETTE["vermilion"], "-", "^"),
+        ("Tier1_UBL_Monetary", "S5, Tier 1: itemized amounts (price trap)", PALETTE["grey"], ":", "d"),
     ]
     for t_key, lbl, col, ls, mk in tier_styles:
         sub = bf_df[bf_df["tier"] == t_key]
         ax2.plot(sub["w_S"], sub["s5_win_prob_5supplier"] * 100.0, linestyle=ls, marker=mk, color=col, lw=2.1, ms=4.5, label=lbl)
+    t2 = bf_df[bf_df["tier"] == "Tier2_UBL_Quantity"]
+    ax2.plot(t2["w_S"], t2["improved_win_prob_5supplier"] * 100.0, linestyle="-.", marker="v", color=PALETTE["amber"], lw=2.1, ms=4.5,
+             label="S3–S5 together, Tier 2")
 
     ax2.set_xlabel("Weight on Social Impact ($w_S$; environment weight twice the cost weight)")
-    ax2.set_ylabel("Tenders Won by S5, Both Improvements (%)")
+    ax2.set_ylabel("Share of Tenders Won (%)")
     ax2.set_ylim(-4, 105)
     ax2.set_xlim(0.03, 0.87)
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
-    ax2.legend(loc="center left", bbox_to_anchor=(0.19, 0.63), frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
     ax2.grid(True, ls=":", alpha=0.4)
 
     save_fig(fig, "fig2_ai_paradox_and_social_backfire")

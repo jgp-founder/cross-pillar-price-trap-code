@@ -1,7 +1,7 @@
 """Seed-to-seed spread of the main-run wrong-choice rates (Online Resource 1, Table S8).
 
 Repeats the main simulation of run_lcsa_smaa_simulation.py (same call order, 5,000 tenders per
-product group, region WA) under ten seeds. The first seed is the main one and reproduces Table 3.
+product group, region WA) under ten seeds. The first seed is the main one and reproduces Table 1.
 Writes data/sim_seed_check.csv.
 """
 from __future__ import annotations

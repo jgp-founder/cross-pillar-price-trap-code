@@ -1,4 +1,4 @@
-"""Range of the Eq. (9) coverage threshold and of Tier 3 errors over scaled supplier profiles (Table 2; Section S12).
+"""Range of the Eq. (9) coverage threshold and of Tier 3 errors over scaled supplier profiles (Table 3; Section S12).
 
 Positive premiums (S3-S5) or improvements (S3-S5) are scaled by 0.5 or 1.5; S1 and S2 stay as in the main run.
 Thresholds use 50,000 weight draws per regime. Tier 3 errors repeat the call order and seed of the main run

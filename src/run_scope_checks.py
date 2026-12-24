@@ -316,7 +316,7 @@ def run_social_estimator(exio: pd.DataFrame) -> pd.DataFrame:
         for channel in (0.0, 0.5, 1.0):
             record("estimator", theta, channel,
                    {a: estimator_kappa(*sector_inputs[a], theta, channel) for a in sim.ARCHETYPES})
-    # Uniform kappa on every supplier other than the sector-average reference (Section 5.3 of the main text)
+    # Uniform kappa on every supplier other than the sector-average reference (Section S16)
     for kappa in (0.8, 0.9, 1.0, 1.1, 1.2, 1.4, 1.6):
         vector = np.where(np.arange(len(sim.SUPPLIERS)) == 1, 1.0, kappa)
         record(f"uniform kappa {kappa}", "", "", {a: vector for a in sim.ARCHETYPES})

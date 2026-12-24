@@ -3,7 +3,8 @@
 Brazil's federal agencies report the monthly salary and total monthly cost of every outsourced worker. Suppliers are
 compared when they provide the same occupation at the same weekly hours to the same agency office. Pay and cost are
 medians over a supplier's workers. p-values reshuffle pay within comparisons. Salary is part of cost, so the
-"built-in" columns give the share expected if non-pay cost were unrelated to pay.
+"built-in" columns give the share expected if non-pay cost were unrelated to pay, and the "proportional" columns the
+share expected if the ratio of cost to pay were unrelated to pay (a mark-up proportional to pay).
 
   python src/run_brazil_pay_check.py <folder>     needs python-calamine
 
@@ -79,11 +80,15 @@ def compare(x: pd.DataFrame, cell: list[str]) -> dict:
     shuffle = lambda v: v[np.lexsort((rng.random(len(v)), cid))]  # noqa: E731
     each, dearer, pairs = shares(pay, cost)
     not_best, not_best_chance, lowest, lowest_chance = each.mean(0)
-    null, built_in = np.empty((N_SHUFFLES, 3)), np.empty(N_SHUFFLES)
+    null, built_in, markup = np.empty((N_SHUFFLES, 3)), np.empty(N_SHUFFLES), np.empty(N_SHUFFLES)
     for i in range(N_SHUFFLES):
         e, d, _ = shares(shuffle(pay), cost)
         null[i] = e[:, 0].mean(), e[:, 2].mean(), d
         built_in[i] = shares(pay, pay + shuffle(cost - pay))[0][:, 2].mean()
+    rng_markup = np.random.default_rng(SEED + 1)  # separate generator: leaves the results above unchanged
+    for i in range(N_SHUFFLES):
+        ratio = (cost / pay)[np.lexsort((rng_markup.random(len(pay)), cid))]
+        markup[i] = shares(pay, pay * ratio)[0][:, 2].mean()
     centre, seen = null.mean(0), np.array([not_best, lowest, dearer])
     p_values = (1 + (np.abs(null - centre) >= np.abs(seen - centre)).sum(0)) / (1 + N_SHUFFLES)
 
@@ -97,7 +102,9 @@ def compare(x: pd.DataFrame, cell: list[str]) -> dict:
             "offices": g.office.nunique(), "cheapest_not_best_payer_pct": not_best, "not_best_chance_pct": not_best_chance,
             "cheapest_pays_least_pct": lowest, "pays_least_chance_pct": lowest_chance,
             "pays_least_built_in_pct": built_in.mean(), "built_in_low_pct": np.percentile(built_in, 2.5),
-            "built_in_high_pct": np.percentile(built_in, 97.5), "gap_low_pct": low, "gap_high_pct": high,
+            "built_in_high_pct": np.percentile(built_in, 97.5),
+            "pays_least_proportional_pct": markup.mean(), "proportional_low_pct": np.percentile(markup, 2.5),
+            "proportional_high_pct": np.percentile(markup, 97.5), "gap_low_pct": low, "gap_high_pct": high,
             "pairs": pairs, "better_payer_dearer_pct": dearer, "median_pay_shortfall_pct": np.median(shortfall),
             "p_not_best": p_values[0], "p_pays_least": p_values[1], "p_dearer": p_values[2]}
 
