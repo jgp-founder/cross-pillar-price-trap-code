@@ -4,7 +4,7 @@ Replication code for *Higher Price, Worse Score: A Price Trap in Spend-Based Soc
 
 **Author:** John Goyena Pardiñas, Independent Researcher, Daraga, Albay, Philippines
 
-- **Software Repository & DOI:** `https://github.com/jgp-founder/cross-pillar-price-trap-code` · `https://doi.org/10.5281/zenodo.24648167` (all versions; current version 1.8.1)
+- **Software Repository & DOI:** `https://github.com/jgp-founder/cross-pillar-price-trap-code` · `https://doi.org/10.5281/zenodo.24648167` (all versions; current version 1.9.0)
 - **Standalone Dataset DOI (CC-BY-4.0):** `https://doi.org/10.5281/zenodo.24575849` (all versions; current version 1.2.1)
 
 ## Reproduce End-to-End
