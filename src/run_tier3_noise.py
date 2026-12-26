@@ -1,7 +1,7 @@
 """Tier 3 choices when supplier-reported data are noisier than the assumed 4% (Section 3.3).
 
 Repeats the main run (same seed and call order) with log-normal measurement noise of 4% to 30% on the emissions
-and social values of covered lines. Tier 2 uses the same noise. The 4% rows reproduce Table 1.
+and social values of covered lines. Tier 2 uses the same noise. The 4% rows reproduce Table 2.
 Writes data/sim_tier3_noise.csv.
 """
 from __future__ import annotations

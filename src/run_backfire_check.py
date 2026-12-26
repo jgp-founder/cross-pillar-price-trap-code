@@ -1,8 +1,8 @@
 """Social-weighting backfire without hourly billing or missing footprints (Section 3.2; Online Resource 1, Section S8.1).
 
-Tier 2 in Table 1 mixes three things: supplier footprints, incomplete footprint coverage, and hourly billing, which
+Tier 2 in Table 2 mixes three things: supplier footprints, incomplete footprint coverage, and hourly billing, which
 is social data. This run separates them. Seed and call order repeat the main run (5,000 tenders per product group,
-region WA), so the first setting reproduces the Tier 2 rows of Table 1.
+region WA), so the first setting reproduces the Tier 2 rows of Table 2.
 The last setting replaces the spend-based social score by the same value for every bidder (a neutral score).
 Writes data/sim_backfire_check.csv.
 """

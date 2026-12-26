@@ -1,4 +1,4 @@
-"""Supplier profiles whose social changes come from pay (Section 3.3, Table 2; Online Resource 1, Section S20).
+"""Supplier profiles whose social changes come from pay (Section 3.3, Table 3; Online Resource 1, Section S20).
 
 The main profiles cut hours at risk of low pay by up to 46%. Under the sector indicator (Section S4) pay acts on
 low-skilled hours only, so pay alone cannot deliver that. Two further profile sets test whether the results need it:
@@ -7,7 +7,7 @@ low-skilled hours only, so pay alone cannot deliver that. Two further profile se
               S4 and S5 pay the full living wage. The social change is that of g(r) at equal hours; the price change is
               the pay change times the labour share of the sector (EXIOBASE), plus the S3 premium for S5's cleaner output.
 Emission changes stay as in the main run. Tier errors repeat the call order and seed of the main run (5,000 tenders per
-product group, region WA), so the "main" set reproduces Table 1. Thresholds use the weight draws of
+product group, region WA), so the "main" set reproduces Table 2. Thresholds use the weight draws of
 run_threshold_range.py. Writes data/sim_pay_profiles.csv and data/sim_pay_limits.csv.
 """
 from __future__ import annotations

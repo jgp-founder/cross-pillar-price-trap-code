@@ -1,0 +1,39 @@
+check,case,draws_pct,wrong_pct,mean_regret,uncovered_lines,settled_pct,threshold_median,threshold_p90
+cost_weight,0.0-0.5,74.98,100.0,0.424,,,,
+cost_weight,0.5-0.6,8.88,99.966,0.136,,,,
+cost_weight,0.6-0.7,7.11,90.437,0.055,,,,
+cost_weight,0.7-0.8,5.036,34.875,0.009,,,,
+cost_weight,0.8-1.0,3.994,3.731,0.0,,,,
+cost_weight,all,100.0,92.192,0.334,,,,
+two_scores,"main profiles, five bidders",,74.454,,,,,
+two_scores,"main profiles, mean of ten pairs",,63.187,,,,,
+two_scores,"random profiles, two bidders",,33.556,,,,,
+representative,"random gap, sd 0.05",,1.106,,spend,,,
+representative,"random gap, sd 0.1",,7.689,,spend,,,
+representative,"random gap, sd 0.2",,19.237,,spend,,,
+representative,"cheaper rivals only, gap 0.1",,8.178,,spend,,,
+representative,"cheaper rivals only, gap 0.2",,40.575,,spend,,,
+representative,"random gap, sd 0.05",,9.944,,neutral,,,
+representative,"random gap, sd 0.1",,20.128,,neutral,,,
+representative,"random gap, sd 0.2",,33.069,,neutral,,,
+representative,"cheaper rivals only, gap 0.1",,38.911,,neutral,,,
+representative,"cheaper rivals only, gap 0.2",,65.196,,neutral,,,
+ranges,"five bidders, +/- 0.02",,,,,59.258,,
+ranges,"pairs, +/- 0.02",,,,,90.919,,
+ranges,"five bidders, +/- 0.05",,,,,21.628,,
+ranges,"pairs, +/- 0.05",,,,,78.82,,
+ranges,"five bidders, +/- 0.1",,,,,4.404,,
+ranges,"pairs, +/- 0.1",,,,,57.65,,
+ranges,"point guesses with sd 0.10, margin 0.20",,15.73,,,,,
+worker_focused,main,,,,spend,,0.445,0.771
+worker_focused,main,,,,neutral,,0.151,0.477
+worker_focused,premiums_x0.5,,,,spend,,0.319,0.641
+worker_focused,premiums_x0.5,,,,neutral,,0.095,0.339
+worker_focused,premiums_x1.5,,,,spend,,0.544,0.827
+worker_focused,premiums_x1.5,,,,neutral,,0.208,0.54
+worker_focused,improvements_x0.5,,,,spend,,0.627,0.855
+worker_focused,improvements_x0.5,,,,neutral,,0.267,0.621
+worker_focused,improvements_x1.5,,,,spend,,0.356,0.699
+worker_focused,improvements_x1.5,,,,neutral,,0.11,0.394
+worker_focused,premiums_x1.5_improvements_x0.5,,,,spend,,0.739,0.919
+worker_focused,premiums_x1.5_improvements_x0.5,,,,neutral,,0.375,0.777

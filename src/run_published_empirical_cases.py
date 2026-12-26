@@ -36,7 +36,6 @@ from typing import Any
 import lxml.etree as ET
 import numpy as np
 import pandas as pd
-from saxonche import PySaxonProcessor
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ubl_lcsa_cli import audit_batch, parse_lcsa_property  # noqa: E402
@@ -438,6 +437,8 @@ def main() -> None:
 
     xsd = ET.XMLSchema(ET.parse(str(XSD_PATH)))
     peppol_bis_checks: dict[str, Any] = {}
+    from saxonche import PySaxonProcessor  # only needed here, so importing this module works without it
+
     with PySaxonProcessor(license=False) as proc:
         bis_rules = compile_rules(proc)
         # All case invoices (count-trap and Tier 3) must pass Peppol BIS: count traps are syntactically valid

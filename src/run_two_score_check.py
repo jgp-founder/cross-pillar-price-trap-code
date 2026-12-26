@@ -1,4 +1,4 @@
-"""Comparisons on two scores only: environment and cost, or hours and cost (Table 3; Online Resource 1, Section S20).
+"""Comparisons on two scores only: environment and cost, or hours and cost (Table 4; Online Resource 1, Section S20).
 
 The five main profiles are compared without freight, tax or jitter. Weights are uniform over all splits between cost and
 the other score. Covered values carry 4% log-normal noise; uncovered lines follow price. The hours comparison uses the

@@ -55,6 +55,7 @@ CORE_SCRIPTS = [
     "src/run_coverage_guide.py",
     "src/run_pay_profiles.py",
     "src/run_two_score_check.py",
+    "src/run_claim_limits.py",
     "src/run_coal_check.py",
     "src/build_zenodo_dataset_package.py",
     "src/generate_figures.py",

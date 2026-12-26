@@ -4,7 +4,7 @@ At the threshold the two best suppliers tie by construction, so small errors dec
 profiles are compared without freight, tax or jitter, at the same coverage for every supplier. Covered emissions and
 social values carry independent log-normal noise; uncovered shares follow price. Weight draws are those of
 run_input_sensitivity.py and run_threshold_range.py; only draws with a positive threshold are used. Coverage is
-capped at 1. The run covers the six profile sets of Table 2 and two ways of scoring uncovered lines: from spending
+capped at 1. The run covers the six profile sets of Table 3 and two ways of scoring uncovered lines: from spending
 (Eq. 9), or with the same value for every bidder (neutral). Writes data/sim_threshold_margin.csv.
 """
 from __future__ import annotations

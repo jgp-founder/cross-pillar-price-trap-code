@@ -3,7 +3,7 @@
 Tier 1 always picks the cheapest supplier, so Eq. (3) makes its error rate the share of choices in which the
 cheapest supplier is not truly best. Each scenario changes supplier premiums only; improvements stay as in the
 main run. Seed and call order repeat the main run (5,000 tenders per product group, region WA), so the first
-scenario reproduces Table 1. "Cheapest price" picks the lowest invoiced amount and ignores all other data.
+scenario reproduces Table 2. "Cheapest price" picks the lowest invoiced amount and ignores all other data.
 Writes data/sim_price_scenarios.csv.
 """
 from __future__ import annotations

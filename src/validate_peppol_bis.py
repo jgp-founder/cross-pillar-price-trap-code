@@ -26,7 +26,6 @@ from collections import Counter
 from pathlib import Path
 
 import lxml.etree as ET
-from saxonche import PySaxonProcessor
 
 ROOT = Path(__file__).resolve().parents[1]
 BIS_DIR = ROOT / "schemas" / "peppol_bis_3.0.22"
@@ -141,6 +140,8 @@ def main() -> None:
     xsd = ET.XMLSchema(ET.parse(str(XSD)))
     base = ET.parse(str(BIS_DIR / "base-example.xml"))
     OUT_XML_DIR.mkdir(parents=True, exist_ok=True)
+
+    from saxonche import PySaxonProcessor  # only needed here
 
     with PySaxonProcessor(license=False) as proc:
         rules = compile_rules(proc)

@@ -2,7 +2,7 @@
 
 Same call order and seed as the main run of run_lcsa_smaa_simulation.py (5,000 tenders per product
 group, region WA), so every scenario uses the same suppliers and weights and the first reproduces the
-Tier 3 row of Table 1. Coverage is drawn from a separate generator. Writes data/sim_unequal_coverage.csv.
+Tier 3 row of Table 2. Coverage is drawn from a separate generator. Writes data/sim_unequal_coverage.csv.
 """
 from __future__ import annotations
 
