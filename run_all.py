@@ -14,7 +14,8 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
   6d. Unequal item-detail coverage between bidders
   6e. Range of the coverage threshold over scaled supplier profiles
   6f. Tier 1 errors under other price patterns; Tier 3 choices under noisier supplier data
-  6g. Backfire without hourly billing or missing footprints; margin needed above the coverage threshold
+  6g. Backfire without hourly billing or missing footprints; margin needed above the coverage threshold;
+      different coverage of emissions and social data
   6h. Coverage threshold by number of bidders and the worked three-bid example
   6i. Supplier profiles whose social changes come from pay; comparisons on two scores only
   6j. Observed coal-delivery check, from the prepared table (raw-file rebuild: see src/run_coal_check.py)
@@ -52,6 +53,7 @@ CORE_SCRIPTS = [
     "src/run_tier3_noise.py",
     "src/run_backfire_check.py",
     "src/run_threshold_margin.py",
+    "src/run_split_coverage.py",
     "src/run_coverage_guide.py",
     "src/run_pay_profiles.py",
     "src/run_two_score_check.py",

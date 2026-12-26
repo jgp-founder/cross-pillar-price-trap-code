@@ -1,39 +1,76 @@
-check,case,draws_pct,wrong_pct,mean_regret,uncovered_lines,settled_pct,threshold_median,threshold_p90
-cost_weight,0.0-0.5,74.98,100.0,0.424,,,,
-cost_weight,0.5-0.6,8.88,99.966,0.136,,,,
-cost_weight,0.6-0.7,7.11,90.437,0.055,,,,
-cost_weight,0.7-0.8,5.036,34.875,0.009,,,,
-cost_weight,0.8-1.0,3.994,3.731,0.0,,,,
-cost_weight,all,100.0,92.192,0.334,,,,
-two_scores,"main profiles, five bidders",,74.454,,,,,
-two_scores,"main profiles, mean of ten pairs",,63.187,,,,,
-two_scores,"random profiles, two bidders",,33.556,,,,,
-representative,"random gap, sd 0.05",,1.106,,spend,,,
-representative,"random gap, sd 0.1",,7.689,,spend,,,
-representative,"random gap, sd 0.2",,19.237,,spend,,,
-representative,"cheaper rivals only, gap 0.1",,8.178,,spend,,,
-representative,"cheaper rivals only, gap 0.2",,40.575,,spend,,,
-representative,"random gap, sd 0.05",,9.944,,neutral,,,
-representative,"random gap, sd 0.1",,20.128,,neutral,,,
-representative,"random gap, sd 0.2",,33.069,,neutral,,,
-representative,"cheaper rivals only, gap 0.1",,38.911,,neutral,,,
-representative,"cheaper rivals only, gap 0.2",,65.196,,neutral,,,
-ranges,"five bidders, +/- 0.02",,,,,59.258,,
-ranges,"pairs, +/- 0.02",,,,,90.919,,
-ranges,"five bidders, +/- 0.05",,,,,21.628,,
-ranges,"pairs, +/- 0.05",,,,,78.82,,
-ranges,"five bidders, +/- 0.1",,,,,4.404,,
-ranges,"pairs, +/- 0.1",,,,,57.65,,
-ranges,"point guesses with sd 0.10, margin 0.20",,15.73,,,,,
-worker_focused,main,,,,spend,,0.445,0.771
-worker_focused,main,,,,neutral,,0.151,0.477
-worker_focused,premiums_x0.5,,,,spend,,0.319,0.641
-worker_focused,premiums_x0.5,,,,neutral,,0.095,0.339
-worker_focused,premiums_x1.5,,,,spend,,0.544,0.827
-worker_focused,premiums_x1.5,,,,neutral,,0.208,0.54
-worker_focused,improvements_x0.5,,,,spend,,0.627,0.855
-worker_focused,improvements_x0.5,,,,neutral,,0.267,0.621
-worker_focused,improvements_x1.5,,,,spend,,0.356,0.699
-worker_focused,improvements_x1.5,,,,neutral,,0.11,0.394
-worker_focused,premiums_x1.5_improvements_x0.5,,,,spend,,0.739,0.919
-worker_focused,premiums_x1.5_improvements_x0.5,,,,neutral,,0.375,0.777
+check,case,draws_pct,wrong_pct,mean_regret,uncovered_lines,settled_pct,threshold_median,threshold_p90,germany_pct,austria_pct,spain_pct
+cost_weight,0.0-0.5,74.98,100.0,0.424,,,,,,,
+cost_weight,0.5-0.6,8.88,99.966,0.136,,,,,,,
+cost_weight,0.6-0.7,7.11,90.437,0.055,,,,,,,
+cost_weight,0.7-0.8,5.036,34.875,0.009,,,,,,,
+cost_weight,0.8-1.0,3.994,3.731,0.0,,,,,,,
+cost_weight,all,100.0,92.192,0.334,,,,,,,
+two_scores,"main profiles, five bidders",,74.454,,,,,,,,
+two_scores,"main profiles, mean of ten pairs",,63.187,,,,,,,,
+two_scores,"random profiles, two bidders",,33.556,,,,,,,,
+representative,"random gap, sd 0.05",,1.106,,spend,,,,,,
+representative,"random gap, sd 0.1",,7.689,,spend,,,,,,
+representative,"random gap, sd 0.2",,19.237,,spend,,,,,,
+representative,"cheaper rivals only, gap 0.1",,8.178,,spend,,,,,,
+representative,"cheaper rivals only, gap 0.2",,40.575,,spend,,,,,,
+representative,"random gap, sd 0.05",,9.944,,neutral,,,,,,
+representative,"random gap, sd 0.1",,20.128,,neutral,,,,,,
+representative,"random gap, sd 0.2",,33.069,,neutral,,,,,,
+representative,"cheaper rivals only, gap 0.1",,38.911,,neutral,,,,,,
+representative,"cheaper rivals only, gap 0.2",,65.196,,neutral,,,,,,
+ranges,"five bidders, +/- 0.02",,,,,59.258,,,,,
+ranges,"pairs, +/- 0.02",,,,,90.919,,,,,
+ranges,"five bidders, +/- 0.05",,,,,21.628,,,,,
+ranges,"pairs, +/- 0.05",,,,,78.82,,,,,
+ranges,"five bidders, +/- 0.1",,,,,4.404,,,,,
+ranges,"pairs, +/- 0.1",,,,,57.65,,,,,
+ranges,"point guesses with sd 0.10, margin 0.20",,15.73,,,,,,,,
+worker_focused,main,,,,spend,,0.445,0.771,,,
+worker_focused,main,,,,neutral,,0.151,0.477,,,
+worker_focused,premiums_x0.5,,,,spend,,0.319,0.641,,,
+worker_focused,premiums_x0.5,,,,neutral,,0.095,0.339,,,
+worker_focused,premiums_x1.5,,,,spend,,0.544,0.827,,,
+worker_focused,premiums_x1.5,,,,neutral,,0.208,0.54,,,
+worker_focused,improvements_x0.5,,,,spend,,0.627,0.855,,,
+worker_focused,improvements_x0.5,,,,neutral,,0.267,0.621,,,
+worker_focused,improvements_x1.5,,,,spend,,0.356,0.699,,,
+worker_focused,improvements_x1.5,,,,neutral,,0.11,0.394,,,
+worker_focused,premiums_x1.5_improvements_x0.5,,,,spend,,0.739,0.919,,,
+worker_focused,premiums_x1.5_improvements_x0.5,,,,neutral,,0.375,0.777,,,
+normalization,"fixed reference, +0.01",,0.0,,,,,,,,
+normalization,"fixed reference, +0.20",,0.0,,,,,,,,
+normalization,"best bidder, +0.01",,15.04,,,,,,,,
+normalization,"best bidder, +0.20",,2.906,,,,,,,,
+normalization,"min-max, +0.01",,15.613,,,,,,,,
+normalization,"min-max, +0.20",,1.902,,,,,,,,
+normalization,"vector norm, +0.01",,1.772,,,,,,,,
+normalization,"vector norm, +0.20",,1.404,,,,,,,,
+hydrogen,fair salary only,,,,,,,,11.7,26.21,62.09
+hydrogen,sum of 23 rows,,,,,,,,62.62,37.38,0.0
+hydrogen,mean of ratios to Germany,,,,,,,,65.01,34.99,0.0
+hydrogen,geometric mean of ratios,,,,,,,,48.19,43.91,7.9
+hydrogen,sum without the three rows,,,,,,,,22.6,27.22,50.18
+hydrogen,"sum without child labour, total",,,,,,,,62.78,37.22,0.0
+hydrogen,sum without frequency of forced labour,,,,,,,,62.67,37.33,0.0
+hydrogen,sum without goods produced by forced labour,,,,,,,,62.7,37.3,0.0
+hydrogen,sum without trafficking in persons,,,,,,,,62.82,37.18,0.0
+hydrogen,sum without weekly hours of work per employee,,,,,,,,62.55,37.45,0.0
+hydrogen,sum without fatal accidents,,,,,,,,62.64,37.36,0.0
+hydrogen,sum without health expenditure,,,,,,,,63.65,36.35,0.0
+hydrogen,sum without non-fatal accidents,,,,,,,,58.78,41.22,0.0
+hydrogen,sum without safety measures,,,,,,,,63.2,36.8,0.0
+hydrogen,sum without social security expenditures,,,,,,,,63.69,36.31,0.0
+hydrogen,sum without drinking water coverage,,,,,,,,62.95,37.05,0.0
+hydrogen,sum without education,,,,,,,,63.41,36.59,0.0
+hydrogen,"sum without illiteracy, total",,,,,,,,63.41,36.59,0.0
+hydrogen,"sum without youth illiteracy, total",,,,,,,,62.75,37.25,0.0
+hydrogen,sum without association and bargaining rights,,,,,,,,59.27,40.73,0.0
+hydrogen,sum without trade unionism,,,,,,,,71.14,28.86,0.0
+hydrogen,sum without violations of employment laws and regulations,,,,,,,,62.4,37.6,0.0
+hydrogen,sum without sanitation coverage,,,,,,,,65.43,34.57,0.0
+hydrogen,sum without gender wage gap,,,,,,,,48.23,51.77,0.0
+hydrogen,sum without unemployment,,,,,,,,62.8,37.2,0.0
+hydrogen,sum without women in the sectoral labour force,,,,,,,,62.9,37.1,0.0
+hydrogen,sum without fair salary,,,,,,,,62.73,37.27,0.0
+hydrogen,sum without indigenous rights,,,,,,,,62.76,37.24,0.0
+hydrogen,rows with the lowest value (count),,,,,,,,6.0,3.0,14.0

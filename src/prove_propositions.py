@@ -92,6 +92,50 @@ def verify_selection_threshold(n: int = 20_000, seed: int = 20261126) -> dict[st
     return {"random_supplier_sets": n, "coverage_checks": checked, "failures": int(failures)}
 
 
+def picks_best_split(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi: np.ndarray, p_q: np.ndarray,
+                     p_l: np.ndarray, fallback: str = "spend") -> tuple[np.ndarray, np.ndarray]:
+    """Eq. (10), coverage p_q of emissions and p_l of social data (n,): truly best supplier t, and whether the estimate
+    picks it, i.e. whether p_q*w_E*(dE) + p_l*w_S*(dS) exceeds the cost gap to t against every rival, cheaper or dearer."""
+    best = (w[:, [1]] * pi - w[:, [0]] * alpha - w[:, [2]] * beta).argmin(axis=1)
+    spend = fallback == "spend"
+    gain = p_q[:, None] * w[:, [0]] * (alpha + spend * pi) + p_l[:, None] * w[:, [2]] * (beta + spend * pi)
+    level = np.broadcast_to(pi, gain.shape) if spend else w[:, [1]] * pi
+    row = np.arange(len(w))
+    margin = (gain[row, best][:, None] - gain) - (level[row, best][:, None] - level)
+    margin[row, best] = np.inf
+    return best, (margin > 0).all(axis=1)
+
+
+def verify_split_condition(n: int = 20_000, seed: int = 20261126 + 9) -> dict[str, int]:
+    """Brute-force check of Eq. (10) on random supplier sets with different emissions and social coverage, for both
+    ways of scoring uncovered lines; of its agreement with Eq. (9) at equal coverage; and of two tempting shortcuts."""
+    rng = np.random.default_rng(seed)
+    failures = equal_failures = cheaper_only = smaller_met = smaller_wrong = 0
+    for _ in range(n):
+        J = int(rng.integers(2, 9))
+        alpha, beta = rng.uniform(-0.6, 0.9, J), rng.uniform(-0.6, 0.9, J)
+        pi, w, (q, l) = rng.uniform(-0.4, 0.6, J), rng.dirichlet([1.0, 1.0, 1.0])[None, :], rng.uniform(size=2)
+        for fallback in ("spend", "neutral"):
+            u = 1 + pi if fallback == "spend" else np.ones(J)
+            U = (w[0, 0] * (q * (1 - alpha) + (1 - q) * u) + w[0, 1] * (1 + pi) + w[0, 2] * (l * (1 - beta) + (1 - l) * u))
+            t, ok = (x[0] for x in picks_best_split(w, alpha, beta, pi, np.array([q]), np.array([l]), fallback))
+            failures += bool(ok) != (int(np.argmin(U)) == t)
+            threshold = selection_thresholds(w, alpha, beta, pi, fallback)[1][0]
+            same = picks_best_split(w, alpha, beta, pi, np.array([q]), np.array([q]), fallback)[1][0]
+            equal_failures += bool(same) != (q > threshold)
+            if fallback == "spend":
+                keep = (pi < pi[t]) | (np.arange(J) == t)
+                sub = picks_best_split(w, alpha[keep], beta[keep], pi[keep], np.array([q]), np.array([l]))[1][0]
+                cheaper_only += bool(sub) != bool(ok)
+                if min(q, l) > threshold:
+                    smaller_met += 1
+                    smaller_wrong += not ok
+    assert failures == equal_failures == 0, (failures, equal_failures)
+    return {"random_supplier_sets": n, "failures": int(failures), "equal_coverage_disagreements_with_eq9": int(equal_failures),
+            "wrong_if_only_cheaper_rivals_checked": int(cheaper_only),
+            "sets_where_smaller_share_meets_eq9": int(smaller_met), "of_which_wrong_choice": int(smaller_wrong)}
+
+
 def main() -> None:
     # Fundamental positive parameters
     Q, P0 = sp.symbols("Q P_0", positive=True)
@@ -253,6 +297,16 @@ def main() -> None:
     gap = sp.expand(_blended(pi_j, al_j, be_j) - _blended(pi_t, al_t, be_t))
     assert sp.expand(gap - (p * (B_t - B_j) - (pi_t - pi_j))) == 0
     selection_checks = verify_selection_threshold()
+
+    # Different coverage of emissions (p_Q) and social data (p_L): Eq. (10)
+    def _split(pi_x, al_x, be_x):
+        return (w_E * (p_Q * (1 - al_x) + (1 - p_Q) * (1 + pi_x)) + w_C3 * (1 + pi_x)
+                + w_S * (p_L * (1 - be_x) + (1 - p_L) * (1 + pi_x)))
+
+    split_gap = _split(pi_j, al_j, be_j) - _split(pi_t, al_t, be_t)
+    dE, dS = (al_t + pi_t) - (al_j + pi_j), (be_t + pi_t) - (be_j + pi_j)
+    assert sp.expand(split_gap - (p_Q * w_E * dE + p_L * w_S * dS - (pi_t - pi_j))) == 0
+    split_checks = verify_split_condition()
 
     # -------------------------------------------------------------------------
     # EXTENSIONS: Rank-1 Matrix Collapse, SMAA Inversion Identity,
@@ -438,6 +492,10 @@ def main() -> None:
             "blended_score": "(1 + pi_j) - p * (w_E*(alpha_j + pi_j) + w_S*(beta_j + pi_j))",
             "threshold": "max(0, max over suppliers j cheaper than t of (pi_t - pi_j)/(B_t - B_j))",
             **selection_checks,
+        },
+        "proposition_3b_split_coverage": {
+            "condition": "p_Q*w_E*[(alpha_t+pi_t)-(alpha_j+pi_j)] + p_L*w_S*[(beta_t+pi_t)-(beta_j+pi_j)] > pi_t - pi_j for every rival j",
+            **split_checks,
         },
         "neutral_score": {
             "max_premium_pi_star": str(pi_star_neutral),

@@ -8,6 +8,9 @@ SHA-256 digests of the upstream `.jsonl.gz` archives, and classifies every obser
 `data/unece_rec20_lcsa_concordance.csv` (plus an explicit Thai unit-name lexicon for Bangkok BMA)
 to measure observed Tier 2 completeness `(p_Q, p_L)` and count/monetary trap prevalence in the wild.
 
+Only items that publish a unit id or name are counted; items without a unit are skipped and their number is not recorded.
+An item is counted each time it appears in a tender, award or contract section.
+
 Jurisdictions audited:
   1. ASEAN (Thailand) — Bangkok Metropolitan Administration (BMA), OCDS Pub #158 (2026)
   2. European Union (Germany) — Federal Ministry of the Interior Procurement Office (BMI),

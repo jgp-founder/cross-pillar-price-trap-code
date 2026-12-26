@@ -38,6 +38,15 @@
     "coverage_checks": 71518,
     "failures": 0
   },
+  "proposition_3b_split_coverage": {
+    "condition": "p_Q*w_E*[(alpha_t+pi_t)-(alpha_j+pi_j)] + p_L*w_S*[(beta_t+pi_t)-(beta_j+pi_j)] > pi_t - pi_j for every rival j",
+    "random_supplier_sets": 20000,
+    "failures": 0,
+    "equal_coverage_disagreements_with_eq9": 0,
+    "wrong_if_only_cheaper_rivals_checked": 115,
+    "sets_where_smaller_share_meets_eq9": 11861,
+    "of_which_wrong_choice": 186
+  },
   "neutral_score": {
     "max_premium_pi_star": "alpha*w_E/w_C",
     "blended_score": "const + w_C*pi_j - p * (w_E*alpha_j + w_S*beta_j)",

@@ -1,6 +1,6 @@
 """Limits of the headline results (main text Sections 3.2-3.3 and 4.1; Online Resource 1, Section S21).
 
-Five checks on the five main profiles unless stated otherwise:
+Seven checks on the five main profiles unless stated otherwise:
 1. cost_weight: Tier 1 wrong choices by cost weight, full simulator (four product groups, all weights).
 2. two_scores: cost and social score only, as on the Brazilian records, for five bidders, for the ten pairs of the main
    profiles and for random pairs (improvement -30% to +50%, premium -12% to +18%).
@@ -11,6 +11,10 @@ Five checks on the five main profiles unless stated otherwise:
 4. ranges: how often the range rule of Section 4.1 settles the choice, when improvements are known to within +/- h,
    and how often a buyer errs who instead trusts point guesses with standard deviation 0.10.
 5. worker_focused: thresholds and Tier 3 errors of worker-focused buyers for the profile sets of Table 3.
+6. normalization: wrong choices just above Eq. (9), and 0.20 above, when scores are divided by the best bidder, scaled
+   min-max or divided by the vector norm instead of by a fixed reference. The truth uses the same scaling. No noise.
+7. hydrogen: who wins the published hydrogen case under different ways of combining the 23 PSILCA rows (same 10,000
+   weight draws as Table S40).
 Writes data/sim_claim_limits.csv (one row per result).
 """
 from __future__ import annotations
@@ -123,13 +127,53 @@ def worker_focused(add) -> None:
             add("worker_focused", label, uncovered_lines=fallback, threshold_median=np.median(t), threshold_p90=np.quantile(t, 0.9))
 
 
+def normalization(add) -> None:
+    w = np.random.default_rng(sim.SEED + 101).dirichlet([1.0, 1.0, 1.0], N)
+    t = selection_thresholds(w, ALPHA, BETA, PI)[1]
+    w, t = w[t > 0], t[t > 0]
+    scalings = {
+        "fixed reference": lambda x: x,
+        "best bidder": lambda x: x / x.min(1, keepdims=True),
+        "min-max": lambda x: (x - x.min(1, keepdims=True)) / np.ptp(x, axis=1)[:, None],
+        "vector norm": lambda x: x / np.linalg.norm(x, axis=1, keepdims=True),
+    }
+    for label, f in scalings.items():
+        def pick(p):
+            rows = (p * (1 - ALPHA) + (1 - p) * (1 + PI), np.broadcast_to(1 + PI, (len(w), 5)), p * (1 - BETA) + (1 - p) * (1 + PI))
+            return sum(w[:, [k]] * f(x) for k, x in enumerate(rows)).argmin(1)
+
+        truth = pick(np.ones((len(w), 1)))
+        for margin in (0.01, MARGIN):
+            add("normalization", f"{label}, +{margin:.2f}", wrong_pct=100 * np.mean(pick(np.minimum(t + margin, 1.0)[:, None]) != truth))
+
+
+def hydrogen(add) -> None:
+    import run_published_empirical_cases as h2
+
+    env = np.array([np.mean([v[i] / v[0] for v in h2.WULF_LCA_14_INDICATORS.values()]) for i in range(3)])
+    cost = np.array(h2.H2_LCOH_EUR_PER_KG) / h2.H2_LCOH_EUR_PER_KG[0]
+    names, x = list(h2.WULF_SLCA_23_INDICATORS_MED_RH), np.array(list(h2.WULF_SLCA_23_INDICATORS_MED_RH.values()))
+    w = np.random.default_rng(h2.SEED).dirichlet([1.0, 1.0, 1.0], size=h2.N_WEIGHTS)
+    ratio, big = x / x[:, [0]], ["Unemployment", "Non-fatal accidents", "Trade unionism"]
+    without = lambda drop: x[[n not in drop for n in names]].sum(0)  # noqa: E731
+    cases = {"fair salary only": x[names.index("Fair salary")], "sum of 23 rows": x.sum(0),
+             "mean of ratios to Germany": ratio.mean(0), "geometric mean of ratios": np.exp(np.log(ratio).mean(0)),
+             "sum without the three rows": without(big)}
+    cases |= {f"sum without {n.lower()}": without([n]) for n in names}
+    for label, s in cases.items():
+        share = 100 * np.bincount((w @ np.vstack([env, cost, s / s[0]])).argmin(1), minlength=3) / len(w)
+        add("hydrogen", label, germany_pct=share[0], austria_pct=share[1], spain_pct=share[2])
+    lowest = np.bincount(x.argmin(1), minlength=3)
+    add("hydrogen", "rows with the lowest value (count)", germany_pct=lowest[0], austria_pct=lowest[1], spain_pct=lowest[2])
+
+
 def main() -> None:
     rows: list[dict] = []
 
     def add(check, case, **values):
         rows.append({"check": check, "case": case, **values})
 
-    for run in (cost_weight, two_scores, representative, ranges, worker_focused):
+    for run in (cost_weight, two_scores, representative, ranges, worker_focused, normalization, hydrogen):
         run(add)
     df = pd.DataFrame(rows).round(3)
     df.to_csv(sim.DATA_DIR / "sim_claim_limits.csv", index=False)
