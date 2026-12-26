@@ -1,5 +1,5 @@
 """Build and validate a Frictionless Data Package v1.0 (`datapackage.json`) and a standalone,
-checksum-verified Zenodo Dataset archive (`dist/peppol-lcsa-units-and-procurement-dataset-v1.2.1.zip`)
+checksum-verified Zenodo Dataset archive (`dist/peppol-lcsa-units-and-procurement-dataset-v1.2.2.zip`)
 packaging the reusable empirical data products of Study 3:
 
   1. 2,162-unit UN/ECE Rec 20/21 LCSA usability concordance (`data/unece_rec20_lcsa_concordance.csv`)
@@ -22,8 +22,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DP = ROOT / "datapackage.json"
 DIST_DIR = ROOT / "dist"
-OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.2.1.zip"
-OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.9.0.zip"
+OUT_ZIP = DIST_DIR / "peppol-lcsa-units-and-procurement-dataset-v1.2.2.zip"
+OUT_SW_ZIP = DIST_DIR / "ubl-lcsa-pricetrap-v1.10.0.zip"
 ZENODO_META = ROOT / ".zenodo.dataset.json"
 ZENODO_SW_META = ROOT / ".zenodo.json"
 
@@ -214,7 +214,7 @@ def main() -> None:
             "Peppol / UN/ECE Rec 20-21 LCSA Unit Concordance (2,162 Codes), 30,323-Item OCDS Public-Procurement "
             "Unit Audit, and Validated UBL 2.1 Sustainability Benchmark Invoices"
         ),
-        "version": "1.2.1",
+        "version": "1.2.2",
         "created": "2026-11-27",
         "id": "https://doi.org/10.5281/zenodo.24575849",
         "homepage": "https://github.com/jgp-founder/cross-pillar-price-trap-code",
@@ -264,8 +264,8 @@ def main() -> None:
     zenodo_meta = {
         "upload_type": "dataset",
         "title": datapackage["title"],
-        "version": "1.2.1",
-        "publication_date": "2026-12-01",
+        "version": "1.2.2",
+        "publication_date": "2026-12-26",
         "creators": [
             {
                 "name": "Pardiñas, John Goyena",
@@ -276,8 +276,8 @@ def main() -> None:
         "license": "cc-by-4.0",
         "keywords": datapackage["keywords"],
         "description": (
-            "Standalone versioned dataset accompanying 'When Fairer and Cleaner Looks Worse: The Cross-Pillar Price Trap "
-            "in Spend-Based Life Cycle Sustainability Assessment'. Includes the "
+            "Standalone versioned dataset accompanying the study 'Higher Price, Worse Score: A Price Trap in Spend-Based "
+            "Social Risk Assessment of Suppliers'. Includes the "
             "2,162-code UN/ECE Rec 20/21 LCSA usability concordance, the 30,323-item OCDS public-procurement unit audit "
             "(Germany, Thailand, United States), executable ISO Schematron rules (LCSA-R0..R4b), and 7 OASIS UBL 2.1 / "
             "Peppol BIS Billing 3.0.22 benchmark invoices."
@@ -309,11 +309,11 @@ def main() -> None:
             digest = hashlib.sha256(zf.read(res["path"])).hexdigest()
             assert f"sha256:{digest}" == res["hash"], f"Hash mismatch in ZIP for {res['path']}"
 
-    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.9.0.zip`) from tracked git files
+    # Also build the clean Software Replication Archive (`ubl-lcsa-pricetrap-v1.10.0.zip`) from tracked git files
     sw_meta = {
         "upload_type": "software",
         "title": "ubl-lcsa-pricetrap: Code, schema validation, and EXIOBASE 3.11.2 simulation benchmark for 'Higher Price, Worse Score: A Price Trap in Spend-Based Social Risk Assessment of Suppliers'",
-        "version": "1.9.0",
+        "version": "1.10.0",
         # No publication_date: Zenodo's GitHub integration then dates each version by its GitHub release
         "creators": zenodo_meta["creators"],
         "license": "MIT",
@@ -334,7 +334,7 @@ def main() -> None:
         ],
         "keywords": datapackage["keywords"] + ["EXIOBASE 3", "SMAA"],
         "description": (
-            "End-to-end reproducibility code, SymPy symbolic proofs, OpenPeppol BIS Billing 3.0.22 Saxon-HE validation harness, ubl_lcsa_cli.py diagnostic tool, EXIOBASE v3.11.2 9,800-sector SMAA simulation scripts, and publication figure builders ('ubl-lcsa-pricetrap'). Version 1.9.0 adds src/run_pay_profiles.py, supplier profiles whose social changes come from pay (data/sim_pay_profiles.csv); src/run_brazil_coverage_check.py, which scores Brazilian outsourcing contractors on recorded cost and pay (summary results only); src/run_two_score_check.py, coverage thresholds for comparisons on two scores; and src/run_coverage_guide.py, thresholds by number of bidders and a worked three-bid example; adds a neutral social score to the backfire, threshold-range and margin checks; and simplifies Fig. 1b. Version 1.8.1 adds src/run_backfire_check.py, which separates the social-weighting backfire from hourly billing and missing footprints (data/sim_backfire_check.csv), and src/run_threshold_margin.py, the margin needed above the coverage threshold when supplier data are noisy (data/sim_threshold_margin.csv); adds a proportional mark-up benchmark to the Brazil pay check; and shows the joint share of the improved suppliers in Fig. 1b; earlier results do not change. Version 1.8.0 adds src/run_price_scenarios.py and src/run_tier3_noise.py, which test other price patterns and noisier supplier data; src/run_coal_check.py, a check of US coal deliveries against mine records (data/coal_mine_deliveries.csv); and src/run_brazil_pay_check.py, a check of pay and cost in Brazilian federal outsourcing records (summary results only); earlier results do not change. Version 1.7.3 adds src/run_threshold_range.py, the range of the coverage threshold over scaled supplier profiles (data/sim_threshold_range.csv), and src/run_txdot_check.py, a check of Texas highway bids against wage-violation and injury records (aggregate results only), and renames the figure script to src/generate_figures.py; earlier results do not change. Version 1.7.2 adds src/run_unequal_coverage.py, which repeats the Tier 3 simulation when item-detail coverage differs between bidders (data/sim_unequal_coverage.csv), and rewords some figure labels; earlier results do not change. Version 1.7.1 adds src/run_seed_check.py, which repeats the main simulation under ten seeds (data/sim_seed_check.csv); earlier results do not change. Version 1.7.0 updates the title to the revised manuscript and documents which figure file is which figure; no results change. Version 1.6.1 relabels the region groups in the Fig. 1b legend and computes the hydrogen country-factor check from unrounded inputs, which changes some of its shares in the second decimal. Version 1.6.0 adds scope checks (src/run_scope_checks.py): suppliers in different countries, the hydrogen case with country factors, random supplier profiles with a controlled price-performance correlation, and the supplier social estimator scored against the sector-indicator construction. Version 1.5.1 only widened the right axis of Fig. 2a. Version 1.5.0 moved the analysis from the EXIOBASE 2024 to the 2023 tables, on the EXIOBASE team's advice, and leaves one cell with no recorded working hours out of the cross-regional check."
+            "End-to-end reproducibility code, SymPy symbolic proofs, OpenPeppol BIS Billing 3.0.22 Saxon-HE validation harness, ubl_lcsa_cli.py diagnostic tool, EXIOBASE v3.11.2 9,800-sector SMAA simulation scripts, and publication figure builders ('ubl-lcsa-pricetrap'). Version 1.10.0 adds src/run_claim_limits.py, which tests the limits of the headline results (data/sim_claim_limits.csv): cost weight, number of bidders, worker-focused buyers, covered lines that are not typical of the rest, and unknown improvements; loads the Saxon library only where it is used; and corrects the title of the study in the dataset files. Earlier results do not change. Version 1.9.0 adds src/run_pay_profiles.py, supplier profiles whose social changes come from pay (data/sim_pay_profiles.csv); src/run_brazil_coverage_check.py, which scores Brazilian outsourcing contractors on recorded cost and pay (summary results only); src/run_two_score_check.py, coverage thresholds for comparisons on two scores; and src/run_coverage_guide.py, thresholds by number of bidders and a worked three-bid example; adds a neutral social score to the backfire, threshold-range and margin checks; and simplifies Fig. 1b. Version 1.8.1 adds src/run_backfire_check.py, which separates the social-weighting backfire from hourly billing and missing footprints (data/sim_backfire_check.csv), and src/run_threshold_margin.py, the margin needed above the coverage threshold when supplier data are noisy (data/sim_threshold_margin.csv); adds a proportional mark-up benchmark to the Brazil pay check; and shows the joint share of the improved suppliers in Fig. 1b; earlier results do not change. Version 1.8.0 adds src/run_price_scenarios.py and src/run_tier3_noise.py, which test other price patterns and noisier supplier data; src/run_coal_check.py, a check of US coal deliveries against mine records (data/coal_mine_deliveries.csv); and src/run_brazil_pay_check.py, a check of pay and cost in Brazilian federal outsourcing records (summary results only); earlier results do not change. Version 1.7.3 adds src/run_threshold_range.py, the range of the coverage threshold over scaled supplier profiles (data/sim_threshold_range.csv), and src/run_txdot_check.py, a check of Texas highway bids against wage-violation and injury records (aggregate results only), and renames the figure script to src/generate_figures.py; earlier results do not change. Version 1.7.2 adds src/run_unequal_coverage.py, which repeats the Tier 3 simulation when item-detail coverage differs between bidders (data/sim_unequal_coverage.csv), and rewords some figure labels; earlier results do not change. Version 1.7.1 adds src/run_seed_check.py, which repeats the main simulation under ten seeds (data/sim_seed_check.csv); earlier results do not change. Version 1.7.0 updates the title to the revised manuscript and documents which figure file is which figure; no results change. Version 1.6.1 relabels the region groups in the Fig. 1b legend and computes the hydrogen country-factor check from unrounded inputs, which changes some of its shares in the second decimal. Version 1.6.0 adds scope checks (src/run_scope_checks.py): suppliers in different countries, the hydrogen case with country factors, random supplier profiles with a controlled price-performance correlation, and the supplier social estimator scored against the sector-indicator construction. Version 1.5.1 only widened the right axis of Fig. 2a. Version 1.5.0 moved the analysis from the EXIOBASE 2024 to the 2023 tables, on the EXIOBASE team's advice, and leaves one cell with no recorded working hours out of the cross-regional check."
         ),
     }
     ZENODO_SW_META.write_text(json.dumps(sw_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
