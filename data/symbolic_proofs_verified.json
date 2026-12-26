@@ -38,6 +38,14 @@
     "coverage_checks": 71518,
     "failures": 0
   },
+  "neutral_score": {
+    "max_premium_pi_star": "alpha*w_E/w_C",
+    "blended_score": "const + w_C*pi_j - p * (w_E*alpha_j + w_S*beta_j)",
+    "threshold": "max(0, max over j cheaper than t of w_C*(pi_t - pi_j)/(A_t - A_j)), A = w_E*alpha + w_S*beta",
+    "random_supplier_sets": 20000,
+    "coverage_checks": 71464,
+    "failures": 0
+  },
   "analytical_extensions": {
     "tier1_rank_ratio_norm": 1,
     "tier1_rank_minmax_norm": 1,

@@ -1,0 +1,5 @@
+product_group,max_cut,max_rise
+A1_AgriFood,0.22,0.05
+A2_PackagingMfg,0.16,0.2
+A3_FreightLogistics,0.04,0.58
+A4_BusinessITServices,0.0,0.41

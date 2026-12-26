@@ -1,0 +1,10 @@
+period,low_pay_line,median_suppliers,comparisons,cheapest_not_best_social_pct,cheapest_wrong_pct,wrong_low_pct,wrong_high_pct,cheapest_wrong_social_half_pct,random_wrong_pct,mean_regret,eq9_median_when_wrong,eq9_p90_when_wrong,margin_wrong_when_needed_pct
+January 2024,2/3 of median pay,2.0,528,68.2,36.5,33.3,40.1,56.7,56.1,0.075,0.568,0.902,11.3
+January 2024,median pay,2.0,528,72.3,30.8,28.2,33.5,52.3,56.2,0.0476,0.676,0.934,18.2
+January 2024,1.5 x median pay,2.0,528,75.0,25.1,21.9,28.3,44.9,56.2,0.0301,0.755,0.955,23.9
+January 2025,2/3 of median pay,2.0,437,64.5,35.4,31.9,39.2,54.7,57.2,0.0702,0.57,0.9,13.6
+January 2025,median pay,2.0,437,70.7,31.6,27.8,34.9,53.3,57.2,0.047,0.668,0.931,18.3
+January 2025,1.5 x median pay,2.0,437,74.1,25.3,21.1,28.8,45.5,57.2,0.0259,0.762,0.955,26.3
+May 2026,2/3 of median pay,2.0,394,67.3,34.8,31.7,38.8,54.6,57.3,0.0712,0.599,0.911,13.3
+May 2026,median pay,2.0,394,73.9,30.4,27.1,33.3,52.2,57.3,0.0462,0.7,0.94,19.4
+May 2026,1.5 x median pay,2.0,394,77.4,24.8,20.3,28.8,44.6,57.3,0.0277,0.778,0.96,25.1

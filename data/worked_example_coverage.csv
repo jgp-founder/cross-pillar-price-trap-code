@@ -1,0 +1,5 @@
+case,uncovered_lines,candidate,threshold_midpoints,settled_by_ranges,largest_threshold
+ranges as stated,spend,B,0.417,True,0.741
+ranges as stated,neutral,B,0.222,True,0.533
+B social cut 5% to 40%,spend,B,0.46,False,
+B social cut 5% to 40%,neutral,B,0.254,False,

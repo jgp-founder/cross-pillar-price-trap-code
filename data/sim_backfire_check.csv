@@ -1,46 +1,61 @@
-setting,product_group,stakeholder_regime,S1_chosen_pct,S2_chosen_pct,S3_chosen_pct,S4_chosen_pct,S5_chosen_pct,improved_chosen_pct,improved_truly_best_pct,wrong_choice_pct
-main_run,A1_AgriFood,Global_Simplex,56.26,3.76,34.06,0.0,5.92,39.98,91.52,80.36
-main_run,A1_AgriFood,Worker_MSME_Advocate,83.12,4.24,12.02,0.0,0.62,12.64,100.0,99.38
-main_run,A1_AgriFood,Balanced_ESG,57.32,9.64,30.42,0.0,2.62,33.04,100.0,97.24
-main_run,A2_PackagingMfg,Global_Simplex,99.42,0.58,0.0,0.0,0.0,0.0,90.12,92.34
-main_run,A2_PackagingMfg,Worker_MSME_Advocate,99.68,0.32,0.0,0.0,0.0,0.0,100.0,100.0
-main_run,A2_PackagingMfg,Balanced_ESG,99.7,0.3,0.0,0.0,0.0,0.0,99.94,99.98
-main_run,A3_FreightLogistics,Global_Simplex,99.32,0.62,0.06,0.0,0.0,0.06,90.16,92.12
-main_run,A3_FreightLogistics,Worker_MSME_Advocate,99.92,0.08,0.0,0.0,0.0,0.0,100.0,100.0
-main_run,A3_FreightLogistics,Balanced_ESG,99.8,0.2,0.0,0.0,0.0,0.0,99.98,100.0
-main_run,A4_BusinessITServices,Global_Simplex,64.58,9.12,0.06,18.0,8.24,26.3,90.14,75.36
-main_run,A4_BusinessITServices,Worker_MSME_Advocate,11.96,11.64,0.3,51.72,24.38,76.4,100.0,54.34
-main_run,A4_BusinessITServices,Balanced_ESG,72.8,15.44,0.08,8.72,2.96,11.76,100.0,95.16
-no_hourly_lines,A1_AgriFood,Global_Simplex,56.26,3.76,34.06,0.0,5.92,39.98,91.52,80.36
-no_hourly_lines,A1_AgriFood,Worker_MSME_Advocate,83.12,4.24,12.02,0.0,0.62,12.64,100.0,99.38
-no_hourly_lines,A1_AgriFood,Balanced_ESG,57.32,9.64,30.42,0.0,2.62,33.04,100.0,97.24
-no_hourly_lines,A2_PackagingMfg,Global_Simplex,99.42,0.58,0.0,0.0,0.0,0.0,90.12,92.34
-no_hourly_lines,A2_PackagingMfg,Worker_MSME_Advocate,99.68,0.32,0.0,0.0,0.0,0.0,100.0,100.0
-no_hourly_lines,A2_PackagingMfg,Balanced_ESG,99.7,0.3,0.0,0.0,0.0,0.0,99.94,99.98
-no_hourly_lines,A3_FreightLogistics,Global_Simplex,99.4,0.54,0.06,0.0,0.0,0.06,90.16,92.12
-no_hourly_lines,A3_FreightLogistics,Worker_MSME_Advocate,99.98,0.02,0.0,0.0,0.0,0.0,100.0,100.0
-no_hourly_lines,A3_FreightLogistics,Balanced_ESG,99.9,0.1,0.0,0.0,0.0,0.0,99.98,100.0
-no_hourly_lines,A4_BusinessITServices,Global_Simplex,99.78,0.22,0.0,0.0,0.0,0.0,90.14,91.32
-no_hourly_lines,A4_BusinessITServices,Worker_MSME_Advocate,99.92,0.08,0.0,0.0,0.0,0.0,100.0,100.0
-no_hourly_lines,A4_BusinessITServices,Balanced_ESG,99.9,0.1,0.0,0.0,0.0,0.0,100.0,100.0
-complete_footprints_no_hourly_lines,A1_AgriFood,Global_Simplex,47.42,3.62,40.16,0.0,8.8,48.96,91.52,76.5
-complete_footprints_no_hourly_lines,A1_AgriFood,Worker_MSME_Advocate,70.66,4.76,22.86,0.0,1.72,24.58,100.0,98.28
-complete_footprints_no_hourly_lines,A1_AgriFood,Balanced_ESG,37.28,9.02,47.92,0.0,5.78,53.7,100.0,94.0
-complete_footprints_no_hourly_lines,A2_PackagingMfg,Global_Simplex,46.04,5.5,38.24,0.0,10.22,48.46,90.12,71.88
-complete_footprints_no_hourly_lines,A2_PackagingMfg,Worker_MSME_Advocate,65.84,8.18,21.52,0.0,4.46,25.98,100.0,95.54
-complete_footprints_no_hourly_lines,A2_PackagingMfg,Balanced_ESG,35.68,11.38,44.48,0.04,8.42,52.94,99.94,90.4
-complete_footprints_no_hourly_lines,A3_FreightLogistics,Global_Simplex,49.48,3.32,39.02,0.0,8.18,47.2,90.16,74.12
-complete_footprints_no_hourly_lines,A3_FreightLogistics,Worker_MSME_Advocate,69.86,5.14,22.38,0.0,2.62,25.0,100.0,97.38
-complete_footprints_no_hourly_lines,A3_FreightLogistics,Balanced_ESG,37.72,9.14,47.18,0.0,5.96,53.14,99.98,93.72
-complete_footprints_no_hourly_lines,A4_BusinessITServices,Global_Simplex,49.0,4.18,36.66,0.04,10.12,46.82,90.14,71.62
-complete_footprints_no_hourly_lines,A4_BusinessITServices,Worker_MSME_Advocate,70.56,6.72,19.14,0.0,3.58,22.72,100.0,96.42
-complete_footprints_no_hourly_lines,A4_BusinessITServices,Balanced_ESG,38.06,10.04,43.84,0.0,8.06,51.9,100.0,91.18
-main_run,Average of four groups,Global_Simplex,79.9,3.52,8.54,4.5,3.54,16.58,90.48,85.04
-main_run,Average of four groups,Worker_MSME_Advocate,73.67,4.07,3.08,12.93,6.25,22.26,100.0,88.43
-main_run,Average of four groups,Balanced_ESG,82.4,6.4,7.62,2.18,1.4,11.2,99.98,98.1
-no_hourly_lines,Average of four groups,Global_Simplex,88.72,1.28,8.53,0.0,1.48,10.01,90.48,89.04
-no_hourly_lines,Average of four groups,Worker_MSME_Advocate,95.68,1.16,3.0,0.0,0.16,3.16,100.0,99.84
-no_hourly_lines,Average of four groups,Balanced_ESG,89.21,2.54,7.6,0.0,0.66,8.26,99.98,99.3
-complete_footprints_no_hourly_lines,Average of four groups,Global_Simplex,47.98,4.15,38.52,0.01,9.33,47.86,90.48,73.53
-complete_footprints_no_hourly_lines,Average of four groups,Worker_MSME_Advocate,69.23,6.2,21.48,0.0,3.1,24.57,100.0,96.9
-complete_footprints_no_hourly_lines,Average of four groups,Balanced_ESG,37.18,9.9,45.86,0.01,7.06,52.92,99.98,92.32
+setting,product_group,stakeholder_regime,S1_chosen_pct,S2_chosen_pct,S3_chosen_pct,S4_chosen_pct,S5_chosen_pct,improved_chosen_pct,improved_truly_best_pct,wrong_choice_pct,mean_regret
+main_run,A1_AgriFood,Global_Simplex,56.26,3.76,34.06,0.0,5.92,39.98,91.52,80.36,0.1993
+main_run,A1_AgriFood,Worker_MSME_Advocate,83.12,4.24,12.02,0.0,0.62,12.64,100.0,99.38,0.4188
+main_run,A1_AgriFood,Balanced_ESG,57.32,9.64,30.42,0.0,2.62,33.04,100.0,97.24,0.2189
+main_run,A2_PackagingMfg,Global_Simplex,99.42,0.58,0.0,0.0,0.0,0.0,90.12,92.34,0.318
+main_run,A2_PackagingMfg,Worker_MSME_Advocate,99.68,0.32,0.0,0.0,0.0,0.0,100.0,100.0,0.4473
+main_run,A2_PackagingMfg,Balanced_ESG,99.7,0.3,0.0,0.0,0.0,0.0,99.94,99.98,0.3019
+main_run,A3_FreightLogistics,Global_Simplex,99.32,0.62,0.06,0.0,0.0,0.06,90.16,92.12,0.3294
+main_run,A3_FreightLogistics,Worker_MSME_Advocate,99.92,0.08,0.0,0.0,0.0,0.0,100.0,100.0,0.468
+main_run,A3_FreightLogistics,Balanced_ESG,99.8,0.2,0.0,0.0,0.0,0.0,99.98,100.0,0.3171
+main_run,A4_BusinessITServices,Global_Simplex,64.58,9.12,0.06,18.0,8.24,26.3,90.14,75.36,0.1812
+main_run,A4_BusinessITServices,Worker_MSME_Advocate,11.96,11.64,0.3,51.72,24.38,76.4,100.0,54.34,0.0809
+main_run,A4_BusinessITServices,Balanced_ESG,72.8,15.44,0.08,8.72,2.96,11.76,100.0,95.16,0.2415
+no_hourly_lines,A1_AgriFood,Global_Simplex,56.26,3.76,34.06,0.0,5.92,39.98,91.52,80.36,0.1993
+no_hourly_lines,A1_AgriFood,Worker_MSME_Advocate,83.12,4.24,12.02,0.0,0.62,12.64,100.0,99.38,0.4188
+no_hourly_lines,A1_AgriFood,Balanced_ESG,57.32,9.64,30.42,0.0,2.62,33.04,100.0,97.24,0.2189
+no_hourly_lines,A2_PackagingMfg,Global_Simplex,99.42,0.58,0.0,0.0,0.0,0.0,90.12,92.34,0.318
+no_hourly_lines,A2_PackagingMfg,Worker_MSME_Advocate,99.68,0.32,0.0,0.0,0.0,0.0,100.0,100.0,0.4473
+no_hourly_lines,A2_PackagingMfg,Balanced_ESG,99.7,0.3,0.0,0.0,0.0,0.0,99.94,99.98,0.3019
+no_hourly_lines,A3_FreightLogistics,Global_Simplex,99.4,0.54,0.06,0.0,0.0,0.06,90.16,92.12,0.3296
+no_hourly_lines,A3_FreightLogistics,Worker_MSME_Advocate,99.98,0.02,0.0,0.0,0.0,0.0,100.0,100.0,0.4682
+no_hourly_lines,A3_FreightLogistics,Balanced_ESG,99.9,0.1,0.0,0.0,0.0,0.0,99.98,100.0,0.3173
+no_hourly_lines,A4_BusinessITServices,Global_Simplex,99.78,0.22,0.0,0.0,0.0,0.0,90.14,91.32,0.3322
+no_hourly_lines,A4_BusinessITServices,Worker_MSME_Advocate,99.92,0.08,0.0,0.0,0.0,0.0,100.0,100.0,0.469
+no_hourly_lines,A4_BusinessITServices,Balanced_ESG,99.9,0.1,0.0,0.0,0.0,0.0,100.0,100.0,0.3174
+complete_footprints_no_hourly_lines,A1_AgriFood,Global_Simplex,47.42,3.62,40.16,0.0,8.8,48.96,91.52,76.5,0.1771
+complete_footprints_no_hourly_lines,A1_AgriFood,Worker_MSME_Advocate,70.66,4.76,22.86,0.0,1.72,24.58,100.0,98.28,0.374
+complete_footprints_no_hourly_lines,A1_AgriFood,Balanced_ESG,37.28,9.02,47.92,0.0,5.78,53.7,100.0,94.0,0.1701
+complete_footprints_no_hourly_lines,A2_PackagingMfg,Global_Simplex,46.04,5.5,38.24,0.0,10.22,48.46,90.12,71.88,0.1511
+complete_footprints_no_hourly_lines,A2_PackagingMfg,Worker_MSME_Advocate,65.84,8.18,21.52,0.0,4.46,25.98,100.0,95.54,0.3256
+complete_footprints_no_hourly_lines,A2_PackagingMfg,Balanced_ESG,35.68,11.38,44.48,0.04,8.42,52.94,99.94,90.4,0.1444
+complete_footprints_no_hourly_lines,A3_FreightLogistics,Global_Simplex,49.48,3.32,39.02,0.0,8.18,47.2,90.16,74.12,0.1682
+complete_footprints_no_hourly_lines,A3_FreightLogistics,Worker_MSME_Advocate,69.86,5.14,22.38,0.0,2.62,25.0,100.0,97.38,0.3569
+complete_footprints_no_hourly_lines,A3_FreightLogistics,Balanced_ESG,37.72,9.14,47.18,0.0,5.96,53.14,99.98,93.72,0.1617
+complete_footprints_no_hourly_lines,A4_BusinessITServices,Global_Simplex,49.0,4.18,36.66,0.04,10.12,46.82,90.14,71.62,0.1637
+complete_footprints_no_hourly_lines,A4_BusinessITServices,Worker_MSME_Advocate,70.56,6.72,19.14,0.0,3.58,22.72,100.0,96.42,0.3578
+complete_footprints_no_hourly_lines,A4_BusinessITServices,Balanced_ESG,38.06,10.04,43.84,0.0,8.06,51.9,100.0,91.18,0.1579
+complete_footprints_neutral_social_score,A1_AgriFood,Global_Simplex,26.5,3.62,53.14,0.0,16.74,69.88,91.52,68.44,0.1111
+complete_footprints_neutral_social_score,A1_AgriFood,Worker_MSME_Advocate,26.22,4.12,53.12,0.0,16.54,69.66,100.0,83.88,0.2161
+complete_footprints_neutral_social_score,A1_AgriFood,Balanced_ESG,3.34,2.54,75.14,0.02,18.96,94.12,100.0,80.76,0.0852
+complete_footprints_neutral_social_score,A2_PackagingMfg,Global_Simplex,28.46,3.1,51.54,0.0,16.9,68.44,90.12,65.58,0.0978
+complete_footprints_neutral_social_score,A2_PackagingMfg,Worker_MSME_Advocate,28.02,3.3,51.52,0.0,17.16,68.68,100.0,83.42,0.1994
+complete_footprints_neutral_social_score,A2_PackagingMfg,Balanced_ESG,4.76,2.98,75.04,0.04,17.18,92.26,99.94,81.62,0.0779
+complete_footprints_neutral_social_score,A3_FreightLogistics,Global_Simplex,29.52,2.94,52.14,0.0,15.4,67.54,90.16,67.24,0.107
+complete_footprints_neutral_social_score,A3_FreightLogistics,Worker_MSME_Advocate,28.94,2.74,53.2,0.0,15.12,68.32,100.0,85.3,0.2171
+complete_footprints_neutral_social_score,A3_FreightLogistics,Balanced_ESG,4.7,1.9,77.68,0.0,15.72,93.4,99.98,84.04,0.0857
+complete_footprints_neutral_social_score,A4_BusinessITServices,Global_Simplex,29.84,2.12,51.24,0.0,16.8,68.04,90.14,65.3,0.1039
+complete_footprints_neutral_social_score,A4_BusinessITServices,Worker_MSME_Advocate,30.36,2.4,51.78,0.0,15.46,67.24,100.0,84.86,0.2201
+complete_footprints_neutral_social_score,A4_BusinessITServices,Balanced_ESG,5.3,2.36,75.58,0.0,16.76,92.34,100.0,82.48,0.0855
+main_run,Average of four groups,Global_Simplex,79.9,3.52,8.54,4.5,3.54,16.58,90.48,85.04,0.257
+main_run,Average of four groups,Worker_MSME_Advocate,73.67,4.07,3.08,12.93,6.25,22.26,100.0,88.43,0.3537
+main_run,Average of four groups,Balanced_ESG,82.4,6.4,7.62,2.18,1.4,11.2,99.98,98.1,0.2699
+no_hourly_lines,Average of four groups,Global_Simplex,88.72,1.28,8.53,0.0,1.48,10.01,90.48,89.04,0.2948
+no_hourly_lines,Average of four groups,Worker_MSME_Advocate,95.68,1.16,3.0,0.0,0.16,3.16,100.0,99.84,0.4508
+no_hourly_lines,Average of four groups,Balanced_ESG,89.21,2.54,7.6,0.0,0.66,8.26,99.98,99.3,0.2889
+complete_footprints_no_hourly_lines,Average of four groups,Global_Simplex,47.98,4.15,38.52,0.01,9.33,47.86,90.48,73.53,0.1651
+complete_footprints_no_hourly_lines,Average of four groups,Worker_MSME_Advocate,69.23,6.2,21.48,0.0,3.1,24.57,100.0,96.9,0.3536
+complete_footprints_no_hourly_lines,Average of four groups,Balanced_ESG,37.18,9.9,45.86,0.01,7.06,52.92,99.98,92.32,0.1585
+complete_footprints_neutral_social_score,Average of four groups,Global_Simplex,28.58,2.94,52.02,0.0,16.46,68.47,90.48,66.64,0.1049
+complete_footprints_neutral_social_score,Average of four groups,Worker_MSME_Advocate,28.38,3.14,52.4,0.0,16.07,68.47,100.0,84.36,0.2132
+complete_footprints_neutral_social_score,Average of four groups,Balanced_ESG,4.53,2.44,75.86,0.02,17.16,93.03,99.98,82.22,0.0836

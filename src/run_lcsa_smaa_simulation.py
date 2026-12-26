@@ -456,13 +456,15 @@ def main() -> None:
         "Tier1_UBL_Monetary": sim_a1_t2["Tier1_UBL_Monetary"],
         "Tier2_UBL_Quantity": sim_a1_t2["Tier2_UBL_Quantity"],
         "Tier3_UBL_ItemProp": sim_a1_t3["Tier3_UBL_ItemProp"],
+        # Supplier footprints with the same social score for every bidder (no spend-based social estimate)
+        "Tier2_Neutral_Social": (*sim_a1_t2["Tier2_UBL_Quantity"][:2], np.ones_like(sim_a1_t2["Tier2_UBL_Quantity"][2])),
     }
     for w_s_val in np.linspace(0.05, 0.85, 17):
         rem = 1.0 - float(w_s_val)
         w_e_val = rem * (2.0 / 3.0)
         w_c_val = rem * (1.0 / 3.0)
         w_vec = np.tile([w_e_val, w_c_val, float(w_s_val)], (4000, 1))
-        for tier_key in ["Truth", "Tier1_UBL_Monetary", "Tier2_UBL_Quantity", "Tier3_UBL_ItemProp"]:
+        for tier_key in sim_a1:
             # Pairwise acceptability of S5 (Integrated Fair+Clean) vs S2 (Conventional Baseline) & full 5-supplier tender
             E_m, C_m, S_m = sim_a1[tier_key]
             win5 = evaluate_smaa_winners(E_m, C_m, S_m, w_vec)

@@ -213,7 +213,6 @@ def make_fig2() -> None:
         ("Truth", "S5, true data", PALETTE["navy"], "-", "o"),
         ("Tier3_UBL_ItemProp", "S5, Tier 3: item details", PALETTE["teal_text"], "--", "s"),
         ("Tier2_UBL_Quantity", "S5, Tier 2: supplier footprints, social score from spending", PALETTE["vermilion"], "-", "^"),
-        ("Tier1_UBL_Monetary", "S5, Tier 1: itemized amounts (price trap)", PALETTE["grey"], ":", "d"),
     ]
     for t_key, lbl, col, ls, mk in tier_styles:
         sub = bf_df[bf_df["tier"] == t_key]
@@ -221,6 +220,11 @@ def make_fig2() -> None:
     t2 = bf_df[bf_df["tier"] == "Tier2_UBL_Quantity"]
     ax2.plot(t2["w_S"], t2["improved_win_prob_5supplier"] * 100.0, linestyle="-.", marker="v", color=PALETTE["amber"], lw=2.1, ms=4.5,
              label="S3–S5 together, Tier 2")
+    neutral = bf_df[bf_df["tier"] == "Tier2_Neutral_Social"]
+    for col_name, mk, lbl in (("s5_win_prob_5supplier", "x", "S5, supplier footprints, neutral social score"),
+                              ("improved_win_prob_5supplier", "+", "S3–S5 together, neutral social score")):
+        ax2.plot(neutral["w_S"], neutral[col_name] * 100.0, linestyle=(0, (1, 1)), marker=mk, color=PALETTE["purple"] if "purple" in PALETTE else "#7B3294",
+                 lw=1.6, ms=6.0, label=lbl)
 
     ax2.set_xlabel("Weight on Social Impact ($w_S$; environment weight twice the cost weight)")
     ax2.set_ylabel("Share of Tenders Won (%)")
@@ -366,11 +370,11 @@ def make_fig3() -> None:
         ax.axis("off")
 
     legend_handles = [
-        Patch(facecolor=PALETTE["vermilion"], hatch="///", edgecolor="#222222", label="S1: Low-cost, low-standard (12% cheaper, more emissions, lower pay)"),
+        Patch(facecolor=PALETTE["vermilion"], hatch="///", edgecolor="#222222", label="S1: Low-cost, low-standard (12% cheaper, 22% more emissions, 30% more social risk)"),
         Patch(facecolor=PALETTE["grey"], hatch="...", edgecolor="#222222", label="S2: Conventional (sector average)"),
         Patch(facecolor=PALETTE["blue"], hatch="\\\\\\", edgecolor="#222222", label="S3: Green technology (36% fewer emissions, 13% dearer)"),
-        Patch(facecolor=PALETTE["amber"], hatch="xxx", edgecolor="#222222", label="S4: Fair wages (46% less social risk, 14% dearer)"),
-        Patch(facecolor=PALETTE["teal"], edgecolor="#222222", label="S5: Fair and clean small firm (34% and 44% lower, 18% dearer)"),
+        Patch(facecolor=PALETTE["amber"], hatch="xxx", edgecolor="#222222", label="S4: Fewer low-pay risk hours (46% less social risk, 14% dearer)"),
+        Patch(facecolor=PALETTE["teal"], edgecolor="#222222", label="S5: Small firm doing both (34% and 44% lower, 18% dearer)"),
     ]
     fig.legend(handles=legend_handles, loc="lower center", ncol=1, frameon=True, facecolor="white", fontsize=8.0, bbox_to_anchor=(0.5, 0.0))
 

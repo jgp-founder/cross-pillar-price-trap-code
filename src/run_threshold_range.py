@@ -1,8 +1,9 @@
-"""Range of the Eq. (9) coverage threshold and of Tier 3 errors over scaled supplier profiles (Table 3; Section S12).
+"""Range of the Eq. (9) coverage threshold and of Tier 3 errors over scaled supplier profiles (Table 2; Section S12).
 
 Positive premiums (S3-S5) or improvements (S3-S5) are scaled by 0.5 or 1.5; S1 and S2 stay as in the main run.
 Thresholds use 50,000 weight draws per regime. Tier 3 errors repeat the call order and seed of the main run
 (5,000 tenders per product group, region WA), so the first row reproduces the Tier 3 row of Table 1.
+Uncovered lines are scored from spending (Eq. 9) or, in the neutral_ columns, with the same value for every bidder.
 Writes data/sim_threshold_range.csv.
 """
 from __future__ import annotations
@@ -15,7 +16,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_lcsa_smaa_simulation as sim  # noqa: E402
-from prove_propositions import selection_threshold  # noqa: E402
+from prove_propositions import selection_thresholds  # noqa: E402
 
 # (label, premium scale, improvement scale)
 SCENARIOS = [
@@ -37,10 +38,10 @@ def scaled(profiles: list[tuple], premium: float, improvement: float) -> list[tu
             for i, n, a, b, p in profiles]
 
 
-def thresholds(regime: str) -> np.ndarray:
+def thresholds(regime: str, fallback: str = "spend") -> np.ndarray:
     alpha, beta, pi = (np.array([s[i] for s in sim.SUPPLIERS]) for i in (2, 3, 4))
     weights = sim.sample_stakeholder_weights(np.random.default_rng(sim.SEED + 101), N_WEIGHTS, regime)
-    return np.array([selection_threshold(w, alpha, beta, pi)[1] for w in weights])
+    return selection_thresholds(weights, alpha, beta, pi, fallback)[1]
 
 
 def tier3_errors(exio: pd.DataFrame) -> dict[str, float]:
@@ -64,10 +65,12 @@ def main() -> None:
             sim.SUPPLIERS = scaled(original, premium, improvement)
             errors = tier3_errors(exio)
             for regime in REPORTED:
-                t = thresholds(regime)
+                t, neutral = thresholds(regime), thresholds(regime, "neutral")
                 rows.append({"scenario": label, "premium_scale": premium, "improvement_scale": improvement,
                              "stakeholder_regime": regime, "eq9_median": round(float(np.median(t)), 3),
                              "eq9_p90": round(float(np.quantile(t, 0.9)), 3),
+                             "neutral_median": round(float(np.median(neutral)), 3),
+                             "neutral_p90": round(float(np.quantile(neutral, 0.9)), 3),
                              "share_zero_threshold_pct": round(100.0 * float(np.mean(t == 0)), 1),
                              "tier3_wrong_choice_pct": round(errors[regime], 2)})
     finally:

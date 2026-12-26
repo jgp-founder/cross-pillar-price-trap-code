@@ -26,6 +26,50 @@ def selection_threshold(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi: 
     return t, float(np.max((pi[t] - pi[cheaper]) / (B[t] - B[cheaper])))
 
 
+def selection_thresholds(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi: np.ndarray,
+                         fallback: str = "spend") -> tuple[np.ndarray, np.ndarray]:
+    """Vectorized over weight draws w (n, 3): truly best supplier and coverage threshold for two ways of scoring
+    uncovered lines. "spend": price times a sector factor, Eq. (9). "neutral": the same sector-average value for
+    every bidder, blended ratio p(1 - x_j) + (1 - p), so U_j(p) = const + w_C*pi_j - p*(w_E*alpha_j + w_S*beta_j)."""
+    gain = w[:, [0]] * alpha + w[:, [2]] * beta
+    cost = w[:, [1]] * pi
+    best = (cost - gain).argmin(axis=1)
+    row = np.arange(len(w))
+    if fallback == "spend":
+        level, slope = np.broadcast_to(pi, gain.shape), gain + (w[:, [0]] + w[:, [2]]) * pi
+    elif fallback == "neutral":
+        level, slope = cost, gain
+    else:
+        raise ValueError(fallback)
+    cheaper = pi[None, :] < pi[best][:, None]
+    num = level[row, best][:, None] - level
+    den = slope[row, best][:, None] - slope
+    ratio = np.divide(num, den, out=np.zeros_like(gain), where=cheaper & (num > 0))
+    return best, ratio.max(axis=1)
+
+
+def verify_neutral_threshold(n: int = 20_000, seed: int = 20261126 + 7) -> dict[str, int]:
+    """Brute-force check of the neutral-score threshold, and of agreement with Eq. (9) for the spend fallback."""
+    rng = np.random.default_rng(seed)
+    checked = failures = 0
+    for _ in range(n):
+        J = int(rng.integers(2, 9))
+        alpha, beta = rng.uniform(-0.6, 0.9, J), rng.uniform(-0.6, 0.9, J)
+        pi = rng.uniform(-0.4, 0.6, J)
+        w = rng.dirichlet([1.0, 1.0, 1.0])
+        t, p_sel = (x[0] for x in selection_thresholds(w[None, :], alpha, beta, pi, "neutral"))
+        t9, p9 = (x[0] for x in selection_thresholds(w[None, :], alpha, beta, pi, "spend"))
+        assert (t9, round(float(p9), 9)) == (lambda r: (r[0], round(r[1], 9)))(selection_threshold(w, alpha, beta, pi))
+        for p_try in (float(rng.uniform()), min(1.0, p_sel + 1e-6), max(0.0, p_sel - 1e-6), 1.0):
+            if abs(p_try - p_sel) < 1e-9 or p_try == 0.0:
+                continue
+            U = (w[0] * (p_try * (1 - alpha) + 1 - p_try) + w[1] * (1 + pi) + w[2] * (p_try * (1 - beta) + 1 - p_try))
+            checked += 1
+            failures += (int(np.argmin(U)) == t) != (p_try > p_sel)
+    assert failures == 0, failures
+    return {"random_supplier_sets": n, "coverage_checks": checked, "failures": int(failures)}
+
+
 def verify_selection_threshold(n: int = 20_000, seed: int = 20261126) -> dict[str, int]:
     """Brute-force check of the iff on random supplier sets: the estimate picks t at coverage p
     exactly when p exceeds the threshold (draws within 1e-9 of the threshold are skipped)."""
@@ -348,6 +392,15 @@ def main() -> None:
     assert d_cheap_over_fair.is_positive is True
     assert d_fair_over_cheap.is_negative is True
 
+    # H. Neutral social score (Section 2.2; S1.5): emissions from supplier data, the same social score for every bidder.
+    delta_neutral = w_E * (1 - alpha) + w_C * (1 + pi) + w_S * 1 - (w_E + w_C + w_S)
+    pi_star_neutral = sp.simplify(sp.solve(sp.Eq(delta_neutral, 0), pi)[0])
+    assert sp.simplify(pi_star_neutral - alpha * w_E / w_C) == 0
+    # Never below the spend-based acceptance premium, never above the true one:
+    assert sp.simplify(pi_star_neutral - alpha * w_E / (w_C + w_S) - alpha * w_E * w_S / (w_C * (w_C + w_S))) == 0
+    assert sp.simplify((alpha * w_E + beta * w_S) / w_C - pi_star_neutral - beta * w_S / w_C) == 0
+    neutral_checks = verify_neutral_threshold()
+
     results = {
         "proposition_1": {
             "tier1_ratios_fair_over_base": {
@@ -385,6 +438,12 @@ def main() -> None:
             "blended_score": "(1 + pi_j) - p * (w_E*(alpha_j + pi_j) + w_S*(beta_j + pi_j))",
             "threshold": "max(0, max over suppliers j cheaper than t of (pi_t - pi_j)/(B_t - B_j))",
             **selection_checks,
+        },
+        "neutral_score": {
+            "max_premium_pi_star": str(pi_star_neutral),
+            "blended_score": "const + w_C*pi_j - p * (w_E*alpha_j + w_S*beta_j)",
+            "threshold": "max(0, max over j cheaper than t of w_C*(pi_t - pi_j)/(A_t - A_j)), A = w_E*alpha + w_S*beta",
+            **neutral_checks,
         },
         "analytical_extensions": {
             "tier1_rank_ratio_norm": int(U_ratio.rank()),
