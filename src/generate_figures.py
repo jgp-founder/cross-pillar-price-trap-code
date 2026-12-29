@@ -183,7 +183,7 @@ def make_fig2() -> None:
     ai_df = pd.read_csv(DATA_DIR / "sim_tier05_ai_accuracy_sweep.csv")
     bf_df = pd.read_csv(DATA_DIR / "sim_tier2_social_backfire_curve.csv")
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 8.4))  # journal: <=174 mm wide
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 6.2))  # journal: <=174 mm wide
     fig.subplots_adjust(hspace=0.32)
 
     # Panel A: Tier 0.5 AI Accuracy Sweep (mean across 4 archetypes)
@@ -200,7 +200,7 @@ def make_fig2() -> None:
     ax1_r = ax1.twinx()
     ax1_r.spines["top"].set_visible(False)
     l3 = ax1_r.plot(x_acc, ai_agg["malar_S_sector_level"], ":^", color=PALETTE["teal_text"], lw=2.0, ms=5, label="Social-score error, conventional supplier (right)")
-    ax1_r.set_ylabel("Conventional Supplier Social Error |ln($\\hat{S}/S$)|", color=PALETTE["teal_text"])
+    ax1_r.set_ylabel("Social-Score Error |ln($\\hat{S}/S$)|", color=PALETTE["teal_text"])
     ax1_r.tick_params(axis="y", colors=PALETTE["teal_text"])
     ax1_r.set_ylim(0.0, 1.10)
 
@@ -232,7 +232,7 @@ def make_fig2() -> None:
     ax2.set_ylim(-4, 105)
     ax2.set_xlim(0.03, 0.87)
     ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
-    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
     ax2.grid(True, ls=":", alpha=0.4)
 
     save_fig(fig, "fig2_ai_paradox_and_social_backfire")

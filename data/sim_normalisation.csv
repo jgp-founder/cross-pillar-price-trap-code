@@ -1,0 +1,201 @@
+profile_set,product_group,scaling,data_level,wrong_choice_pct
+main,A1_AgriFood,ratio_to_conventional,tier0,86.24
+main,A1_AgriFood,ratio_to_conventional,tier05,88.9
+main,A1_AgriFood,ratio_to_conventional,tier1,93.5
+main,A1_AgriFood,ratio_to_conventional,tier2,80.36
+main,A1_AgriFood,ratio_to_conventional,tier3,11.84
+main,A1_AgriFood,ratio_to_best_bidder,tier0,84.76
+main,A1_AgriFood,ratio_to_best_bidder,tier05,89.18
+main,A1_AgriFood,ratio_to_best_bidder,tier1,96.28
+main,A1_AgriFood,ratio_to_best_bidder,tier2,83.52
+main,A1_AgriFood,ratio_to_best_bidder,tier3,12.2
+main,A1_AgriFood,share_of_maximum,tier0,83.6
+main,A1_AgriFood,share_of_maximum,tier05,87.04
+main,A1_AgriFood,share_of_maximum,tier1,92.8
+main,A1_AgriFood,share_of_maximum,tier2,79.1
+main,A1_AgriFood,share_of_maximum,tier3,11.46
+main,A1_AgriFood,min_max,tier0,74.52
+main,A1_AgriFood,min_max,tier05,76.94
+main,A1_AgriFood,min_max,tier1,81.08
+main,A1_AgriFood,min_max,tier2,67.28
+main,A1_AgriFood,min_max,tier3,9.96
+main,A2_PackagingMfg,ratio_to_conventional,tier0,90.3
+main,A2_PackagingMfg,ratio_to_conventional,tier05,91.86
+main,A2_PackagingMfg,ratio_to_conventional,tier1,92.34
+main,A2_PackagingMfg,ratio_to_conventional,tier2,92.34
+main,A2_PackagingMfg,ratio_to_conventional,tier3,10.5
+main,A2_PackagingMfg,ratio_to_best_bidder,tier0,91.78
+main,A2_PackagingMfg,ratio_to_best_bidder,tier05,94.66
+main,A2_PackagingMfg,ratio_to_best_bidder,tier1,95.52
+main,A2_PackagingMfg,ratio_to_best_bidder,tier2,95.52
+main,A2_PackagingMfg,ratio_to_best_bidder,tier3,10.86
+main,A2_PackagingMfg,share_of_maximum,tier0,89.46
+main,A2_PackagingMfg,share_of_maximum,tier05,91.06
+main,A2_PackagingMfg,share_of_maximum,tier1,91.76
+main,A2_PackagingMfg,share_of_maximum,tier2,91.76
+main,A2_PackagingMfg,share_of_maximum,tier3,10.54
+main,A2_PackagingMfg,min_max,tier0,79.04
+main,A2_PackagingMfg,min_max,tier05,79.44
+main,A2_PackagingMfg,min_max,tier1,79.84
+main,A2_PackagingMfg,min_max,tier2,79.66
+main,A2_PackagingMfg,min_max,tier3,9.38
+main,A3_FreightLogistics,ratio_to_conventional,tier0,86.08
+main,A3_FreightLogistics,ratio_to_conventional,tier05,89.26
+main,A3_FreightLogistics,ratio_to_conventional,tier1,92.14
+main,A3_FreightLogistics,ratio_to_conventional,tier2,92.12
+main,A3_FreightLogistics,ratio_to_conventional,tier3,11.48
+main,A3_FreightLogistics,ratio_to_best_bidder,tier0,84.62
+main,A3_FreightLogistics,ratio_to_best_bidder,tier05,90.62
+main,A3_FreightLogistics,ratio_to_best_bidder,tier1,95.86
+main,A3_FreightLogistics,ratio_to_best_bidder,tier2,95.84
+main,A3_FreightLogistics,ratio_to_best_bidder,tier3,12.1
+main,A3_FreightLogistics,share_of_maximum,tier0,83.72
+main,A3_FreightLogistics,share_of_maximum,tier05,87.82
+main,A3_FreightLogistics,share_of_maximum,tier1,91.66
+main,A3_FreightLogistics,share_of_maximum,tier2,91.64
+main,A3_FreightLogistics,share_of_maximum,tier3,11.1
+main,A3_FreightLogistics,min_max,tier0,73.42
+main,A3_FreightLogistics,min_max,tier05,75.8
+main,A3_FreightLogistics,min_max,tier1,78.5
+main,A3_FreightLogistics,min_max,tier2,78.38
+main,A3_FreightLogistics,min_max,tier3,10.38
+main,A4_BusinessITServices,ratio_to_conventional,tier0,84.02
+main,A4_BusinessITServices,ratio_to_conventional,tier05,88.68
+main,A4_BusinessITServices,ratio_to_conventional,tier1,91.32
+main,A4_BusinessITServices,ratio_to_conventional,tier2,75.36
+main,A4_BusinessITServices,ratio_to_conventional,tier3,11.32
+main,A4_BusinessITServices,ratio_to_best_bidder,tier0,85.76
+main,A4_BusinessITServices,ratio_to_best_bidder,tier05,91.9
+main,A4_BusinessITServices,ratio_to_best_bidder,tier1,94.96
+main,A4_BusinessITServices,ratio_to_best_bidder,tier2,77.78
+main,A4_BusinessITServices,ratio_to_best_bidder,tier3,11.2
+main,A4_BusinessITServices,share_of_maximum,tier0,82.12
+main,A4_BusinessITServices,share_of_maximum,tier05,87.68
+main,A4_BusinessITServices,share_of_maximum,tier1,90.8
+main,A4_BusinessITServices,share_of_maximum,tier2,74.62
+main,A4_BusinessITServices,share_of_maximum,tier3,10.94
+main,A4_BusinessITServices,min_max,tier0,71.94
+main,A4_BusinessITServices,min_max,tier05,75.64
+main,A4_BusinessITServices,min_max,tier1,78.0
+main,A4_BusinessITServices,min_max,tier2,62.36
+main,A4_BusinessITServices,min_max,tier3,10.0
+pay_linked,A1_AgriFood,ratio_to_conventional,tier0,81.28
+pay_linked,A1_AgriFood,ratio_to_conventional,tier05,81.96
+pay_linked,A1_AgriFood,ratio_to_conventional,tier1,84.04
+pay_linked,A1_AgriFood,ratio_to_conventional,tier2,53.72
+pay_linked,A1_AgriFood,ratio_to_conventional,tier3,17.2
+pay_linked,A1_AgriFood,ratio_to_best_bidder,tier0,82.16
+pay_linked,A1_AgriFood,ratio_to_best_bidder,tier05,83.98
+pay_linked,A1_AgriFood,ratio_to_best_bidder,tier1,87.62
+pay_linked,A1_AgriFood,ratio_to_best_bidder,tier2,53.6
+pay_linked,A1_AgriFood,ratio_to_best_bidder,tier3,17.38
+pay_linked,A1_AgriFood,share_of_maximum,tier0,78.88
+pay_linked,A1_AgriFood,share_of_maximum,tier05,82.98
+pay_linked,A1_AgriFood,share_of_maximum,tier1,87.3
+pay_linked,A1_AgriFood,share_of_maximum,tier2,54.92
+pay_linked,A1_AgriFood,share_of_maximum,tier3,18.82
+pay_linked,A1_AgriFood,min_max,tier0,80.42
+pay_linked,A1_AgriFood,min_max,tier05,83.76
+pay_linked,A1_AgriFood,min_max,tier1,87.94
+pay_linked,A1_AgriFood,min_max,tier2,60.14
+pay_linked,A1_AgriFood,min_max,tier3,21.9
+pay_linked,A2_PackagingMfg,ratio_to_conventional,tier0,83.92
+pay_linked,A2_PackagingMfg,ratio_to_conventional,tier05,87.16
+pay_linked,A2_PackagingMfg,ratio_to_conventional,tier1,88.16
+pay_linked,A2_PackagingMfg,ratio_to_conventional,tier2,87.66
+pay_linked,A2_PackagingMfg,ratio_to_conventional,tier3,17.38
+pay_linked,A2_PackagingMfg,ratio_to_best_bidder,tier0,85.24
+pay_linked,A2_PackagingMfg,ratio_to_best_bidder,tier05,90.14
+pay_linked,A2_PackagingMfg,ratio_to_best_bidder,tier1,91.48
+pay_linked,A2_PackagingMfg,ratio_to_best_bidder,tier2,91.18
+pay_linked,A2_PackagingMfg,ratio_to_best_bidder,tier3,17.3
+pay_linked,A2_PackagingMfg,share_of_maximum,tier0,85.86
+pay_linked,A2_PackagingMfg,share_of_maximum,tier05,88.72
+pay_linked,A2_PackagingMfg,share_of_maximum,tier1,89.94
+pay_linked,A2_PackagingMfg,share_of_maximum,tier2,89.48
+pay_linked,A2_PackagingMfg,share_of_maximum,tier3,17.9
+pay_linked,A2_PackagingMfg,min_max,tier0,84.38
+pay_linked,A2_PackagingMfg,min_max,tier05,86.66
+pay_linked,A2_PackagingMfg,min_max,tier1,87.44
+pay_linked,A2_PackagingMfg,min_max,tier2,85.9
+pay_linked,A2_PackagingMfg,min_max,tier3,19.48
+pay_linked,A3_FreightLogistics,ratio_to_conventional,tier0,76.76
+pay_linked,A3_FreightLogistics,ratio_to_conventional,tier05,74.12
+pay_linked,A3_FreightLogistics,ratio_to_conventional,tier1,74.26
+pay_linked,A3_FreightLogistics,ratio_to_conventional,tier2,74.26
+pay_linked,A3_FreightLogistics,ratio_to_conventional,tier3,14.1
+pay_linked,A3_FreightLogistics,ratio_to_best_bidder,tier0,76.42
+pay_linked,A3_FreightLogistics,ratio_to_best_bidder,tier05,76.44
+pay_linked,A3_FreightLogistics,ratio_to_best_bidder,tier1,78.12
+pay_linked,A3_FreightLogistics,ratio_to_best_bidder,tier2,78.12
+pay_linked,A3_FreightLogistics,ratio_to_best_bidder,tier3,14.36
+pay_linked,A3_FreightLogistics,share_of_maximum,tier0,75.36
+pay_linked,A3_FreightLogistics,share_of_maximum,tier05,78.26
+pay_linked,A3_FreightLogistics,share_of_maximum,tier1,80.92
+pay_linked,A3_FreightLogistics,share_of_maximum,tier2,80.92
+pay_linked,A3_FreightLogistics,share_of_maximum,tier3,16.08
+pay_linked,A3_FreightLogistics,min_max,tier0,81.86
+pay_linked,A3_FreightLogistics,min_max,tier05,84.92
+pay_linked,A3_FreightLogistics,min_max,tier1,86.84
+pay_linked,A3_FreightLogistics,min_max,tier2,86.84
+pay_linked,A3_FreightLogistics,min_max,tier3,20.06
+pay_linked,A4_BusinessITServices,ratio_to_conventional,tier0,79.74
+pay_linked,A4_BusinessITServices,ratio_to_conventional,tier05,81.92
+pay_linked,A4_BusinessITServices,ratio_to_conventional,tier1,83.82
+pay_linked,A4_BusinessITServices,ratio_to_conventional,tier2,81.74
+pay_linked,A4_BusinessITServices,ratio_to_conventional,tier3,16.12
+pay_linked,A4_BusinessITServices,ratio_to_best_bidder,tier0,82.08
+pay_linked,A4_BusinessITServices,ratio_to_best_bidder,tier05,84.98
+pay_linked,A4_BusinessITServices,ratio_to_best_bidder,tier1,87.44
+pay_linked,A4_BusinessITServices,ratio_to_best_bidder,tier2,85.84
+pay_linked,A4_BusinessITServices,ratio_to_best_bidder,tier3,15.88
+pay_linked,A4_BusinessITServices,share_of_maximum,tier0,79.06
+pay_linked,A4_BusinessITServices,share_of_maximum,tier05,83.64
+pay_linked,A4_BusinessITServices,share_of_maximum,tier1,86.52
+pay_linked,A4_BusinessITServices,share_of_maximum,tier2,83.94
+pay_linked,A4_BusinessITServices,share_of_maximum,tier3,17.0
+pay_linked,A4_BusinessITServices,min_max,tier0,78.94
+pay_linked,A4_BusinessITServices,min_max,tier05,83.64
+pay_linked,A4_BusinessITServices,min_max,tier1,86.28
+pay_linked,A4_BusinessITServices,min_max,tier2,77.58
+pay_linked,A4_BusinessITServices,min_max,tier3,19.38
+main,Average of four groups,ratio_to_conventional,tier0,86.66
+main,Average of four groups,ratio_to_conventional,tier05,89.68
+main,Average of four groups,ratio_to_conventional,tier1,92.32
+main,Average of four groups,ratio_to_conventional,tier2,85.04
+main,Average of four groups,ratio_to_conventional,tier3,11.28
+main,Average of four groups,ratio_to_best_bidder,tier0,86.73
+main,Average of four groups,ratio_to_best_bidder,tier05,91.59
+main,Average of four groups,ratio_to_best_bidder,tier1,95.66
+main,Average of four groups,ratio_to_best_bidder,tier2,88.16
+main,Average of four groups,ratio_to_best_bidder,tier3,11.59
+main,Average of four groups,share_of_maximum,tier0,84.72
+main,Average of four groups,share_of_maximum,tier05,88.4
+main,Average of four groups,share_of_maximum,tier1,91.76
+main,Average of four groups,share_of_maximum,tier2,84.28
+main,Average of four groups,share_of_maximum,tier3,11.01
+main,Average of four groups,min_max,tier0,74.73
+main,Average of four groups,min_max,tier05,76.96
+main,Average of four groups,min_max,tier1,79.36
+main,Average of four groups,min_max,tier2,71.92
+main,Average of four groups,min_max,tier3,9.93
+pay_linked,Average of four groups,ratio_to_conventional,tier0,80.42
+pay_linked,Average of four groups,ratio_to_conventional,tier05,81.29
+pay_linked,Average of four groups,ratio_to_conventional,tier1,82.57
+pay_linked,Average of four groups,ratio_to_conventional,tier2,74.34
+pay_linked,Average of four groups,ratio_to_conventional,tier3,16.2
+pay_linked,Average of four groups,ratio_to_best_bidder,tier0,81.47
+pay_linked,Average of four groups,ratio_to_best_bidder,tier05,83.88
+pay_linked,Average of four groups,ratio_to_best_bidder,tier1,86.16
+pay_linked,Average of four groups,ratio_to_best_bidder,tier2,77.18
+pay_linked,Average of four groups,ratio_to_best_bidder,tier3,16.23
+pay_linked,Average of four groups,share_of_maximum,tier0,79.79
+pay_linked,Average of four groups,share_of_maximum,tier05,83.4
+pay_linked,Average of four groups,share_of_maximum,tier1,86.17
+pay_linked,Average of four groups,share_of_maximum,tier2,77.32
+pay_linked,Average of four groups,share_of_maximum,tier3,17.45
+pay_linked,Average of four groups,min_max,tier0,81.4
+pay_linked,Average of four groups,min_max,tier05,84.74
+pay_linked,Average of four groups,min_max,tier1,87.12
+pay_linked,Average of four groups,min_max,tier2,77.62
+pay_linked,Average of four groups,min_max,tier3,20.2
