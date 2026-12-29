@@ -7,7 +7,8 @@ run_input_sensitivity.py and run_threshold_range.py; only draws with a positive 
 capped at 1. The run covers the six profile sets of Table 3 and two ways of scoring uncovered lines: from spending
 (Eq. 9), or with the same value for every bidder (neutral). A last set of rows adds log-normal error to the spend-based
 scores of uncovered lines, either one error per supplier for both scores ("shared": bundled tax or freight) or one per score
-("separate": wrong sector factors). A neutral score has no such error. Writes data/sim_threshold_margin.csv.
+("separate": wrong sector factors). A neutral score has no such error. Regret is the true score of the choice minus the best
+true score (S2 = 1). Writes data/sim_threshold_margin.csv.
 """
 from __future__ import annotations
 
@@ -39,6 +40,7 @@ def main() -> None:
         best, threshold = selection_thresholds(w, alpha, beta, pi, fallback)
         keep = threshold > 0
         w, best, threshold = w[keep], best[keep], threshold[keep]
+        true = w[:, [0]] * (1 - alpha) + w[:, [1]] * (1 + pi) + w[:, [2]] * (1 - beta)
         uncovered = 1 + pi if fallback == "spend" else np.ones_like(pi)
         z = np.random.default_rng(sim.SEED + 103).standard_normal((2, len(w), len(pi)))
         z_fill = np.random.default_rng(sim.SEED + 107).standard_normal((2, len(w), len(pi)))
@@ -61,6 +63,7 @@ def main() -> None:
                              "margin": "full coverage" if margin is None else margin, "weight_draws": len(w),
                              "mean_coverage": round(float(p.mean()), 3),
                              "wrong_choice_pct": round(100 * float(np.mean(pick != best)), 2),
+                             "mean_regret": round(float(np.mean(true[np.arange(len(w)), pick] - true.min(axis=1))), 4),
                              "improved_chosen_pct": round(100 * float(np.mean(pick >= 2)), 2),
                              "improved_truly_best_pct": round(100 * float(np.mean(best >= 2)), 2)})
     df = pd.DataFrame(rows)

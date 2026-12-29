@@ -17,7 +17,7 @@ Reproduces end-to-end (run from any location; all paths are relative to this fil
   6g. Backfire without hourly billing or missing footprints; margin needed above the coverage threshold;
       different coverage of emissions and social data
   6h. Coverage threshold by number of bidders and the worked three-bid example
-  6i. Supplier profiles whose social changes come from pay; comparisons on two scores only
+  6i. Supplier profiles whose social changes come from pay; comparisons on two scores only; three ways of filling gaps
   6j. Observed coal-delivery check, from the prepared table (raw-file rebuild: see src/run_coal_check.py)
   7. Publication Figures 1-4 (PDF + 600-DPI PNG)
 """
@@ -58,6 +58,7 @@ CORE_SCRIPTS = [
     "src/run_pay_profiles.py",
     "src/run_two_score_check.py",
     "src/run_claim_limits.py",
+    "src/run_fill_comparison.py",
     "src/run_coal_check.py",
     "src/build_zenodo_dataset_package.py",
     "src/generate_figures.py",

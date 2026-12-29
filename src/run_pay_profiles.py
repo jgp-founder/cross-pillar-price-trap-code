@@ -27,7 +27,7 @@ REGIMES = ["Global_Simplex", "Cost_Focused_Buyer", "Climate_Regulator", "Worker_
 REPORTED = ["Global_Simplex", "Worker_MSME_Advocate", "Balanced_ESG"]
 N_TENDERS, N_WEIGHTS = 5_000, 50_000
 START_PAY, S1_PAY_CUT, FULL_PAY = 0.60, 0.25, 1.00
-TIERS = {"Tier1_UBL_Monetary": "tier1", "Tier2_UBL_Quantity": "tier2", "Tier3_UBL_ItemProp": "tier3"}
+TIERS = {"Tier0_GL_Gross": "tier0", "Tier05_AI_GL": "tier05", "Tier1_UBL_Monetary": "tier1", "Tier2_UBL_Quantity": "tier2", "Tier3_UBL_ItemProp": "tier3"}
 
 
 def pay_limits(exio: pd.DataFrame) -> dict[str, dict[str, float]]:
@@ -79,12 +79,14 @@ def main() -> None:
                     if regime not in REPORTED:
                         continue  # drawn only to keep the random sequence of the main run
                     truth = sim.evaluate_smaa_winners(*mats["Truth"], w)
+                    u_true = sum(w[:, [k]] * m / m[:, [1]] for k, m in enumerate(mats["Truth"]))
                     row = {"profile_set": name, "product_group": arch, "stakeholder_regime": regime,
                            **{f"S{j + 1}_truly_best_pct": 100 * np.mean(truth == j) for j in range(5)},
                            "S4_social_cut": round(float(beta[3]), 2)}
                     for tier, short in TIERS.items():
                         pick = sim.evaluate_smaa_winners(*mats[tier], w)
                         row[f"{short}_wrong_pct"] = 100 * np.mean(pick != truth)
+                        row[f"{short}_mean_regret"] = np.mean(u_true[np.arange(N_TENDERS), pick] - u_true.min(axis=1))
                     draws = sim.sample_stakeholder_weights(np.random.default_rng(sim.SEED + 101), N_WEIGHTS, regime)
                     for fallback, short in (("spend", "eq9"), ("neutral", "neutral")):
                         t = selection_thresholds(draws, alpha, beta, pi, fallback)[1]
@@ -94,7 +96,8 @@ def main() -> None:
         sim.SUPPLIERS = list(BASE)
     df = pd.DataFrame(rows)
     mean = df.groupby(["profile_set", "stakeholder_regime"], sort=False, as_index=False).mean(numeric_only=True)
-    df = pd.concat([df, mean.assign(product_group="Average of four groups")], ignore_index=True).round(3)
+    df = pd.concat([df, mean.assign(product_group="Average of four groups")], ignore_index=True)
+    df = df.round({c: 4 if "regret" in c else 3 for c in df.select_dtypes("number")})
     df.to_csv(sim.DATA_DIR / "sim_pay_profiles.csv", index=False)
     print(pd.read_csv(sim.DATA_DIR / "sim_pay_limits.csv").to_string(index=False))
     print(df[df.stakeholder_regime != "Worker_MSME_Advocate"].T.to_string())

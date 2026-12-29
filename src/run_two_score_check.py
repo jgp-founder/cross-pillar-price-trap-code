@@ -35,17 +35,29 @@ def main() -> None:
         true = (1 - cut)[None, :]
         cost = w[:, [1]] * (1 + pi)
 
-        def wrong(p, spend_error=0.0):
+        u_true = share[:, None] * true + cost
+
+        def choose(p, spend_error=0.0):
             seen = p * true * np.exp(NOISE * z) + (1 - p) * (1 + pi) * np.exp(spend_error * z_fill)
-            return ((share[:, None] * seen / seen[:, [1]] + cost).argmin(1) != best)
+            return (share[:, None] * seen / seen[:, [1]] + cost).argmin(1)
+
+        def wrong(p, spend_error=0.0):
+            return choose(p, spend_error) != best
+
+        def regret(p, spend_error=0.0):
+            return (u_true[np.arange(N), choose(p, spend_error)] - u_true.min(1))[t > 0].mean()
 
         at_margin = np.minimum(t + MARGIN, 1.0)[:, None]
         rows.append({"comparison": name, "threshold_median": np.median(t), "threshold_p90": np.quantile(t, 0.9),
                      "zero_threshold_pct": 100 * np.mean(t == 0), "spend_only_wrong_pct": 100 * np.mean(wrong(np.zeros((N, 1)))),
                      "margin_wrong_pct": 100 * np.mean(wrong(at_margin)[t > 0]),
                      **{f"margin_wrong_spend_error_{s:.2f}_pct": 100 * np.mean(wrong(at_margin, s)[t > 0]) for s in SPEND_ERROR},
-                     "full_coverage_wrong_pct": 100 * np.mean(wrong(np.ones((N, 1)))[t > 0])})
-    df = pd.DataFrame(rows).round(3)
+                     "full_coverage_wrong_pct": 100 * np.mean(wrong(np.ones((N, 1)))[t > 0]),
+                     "margin_regret": regret(at_margin), "margin_regret_spend_error_0.10": regret(at_margin, 0.10),
+                     "full_coverage_regret": regret(np.ones((N, 1)))})
+    df = pd.DataFrame(rows)
+    small = [c for c in df if "regret" in c]
+    df = df.round({c: 4 if c in small else 3 for c in df.columns[1:]})
     df.to_csv(sim.DATA_DIR / "sim_two_score_check.csv", index=False)
     print(df.T.to_string())
 
