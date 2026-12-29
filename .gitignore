@@ -19,3 +19,5 @@ data/exiobase_2023_*.json
 figures/fig1_rec20_audit_and_exiobase_space.*
 # Local editorial review notes
 review/
+# Local backups
+/backups/
