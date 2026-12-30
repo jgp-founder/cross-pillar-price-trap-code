@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this code, schema concordance, or simulation benchmark, please cite them as below."
 type: software
-title: "ubl-lcsa-pricetrap: Code, schema concordance, and EXIOBASE 3.11.2 benchmark for 'Higher Price, Worse Score: A Price Trap in Spend-Based Social Risk Assessment of Suppliers'"
+title: "ubl-lcsa-pricetrap: Code, schema concordance, and EXIOBASE 3.11.2 benchmark for 'Higher Price, Worse Score: A Price Trap in Spend-Based Sustainability Assessment of Suppliers'"
 authors:
   - family-names: "Pardiñas"
     given-names: "John Goyena"
     affiliation: "Independent Researcher, Daraga, Albay, Philippines"
     email: "pardinasjohnjohn@gmail.com"
     orcid: "https://orcid.org/0009-0004-1092-671X"
-version: "1.14.0"
+version: "1.15.0"
 doi: "10.5281/zenodo.24648167"
 date-released: "2026-12-30"
 license: MIT

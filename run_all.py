@@ -2,7 +2,7 @@
 
 Reproduces end-to-end (run from any location; all paths are relative to this file):
   0. Fetch EXIOBASE 3.11.2 (2023 PxP) if the raw extract is absent (network required, large download)
-  1. Symbolic verification of Propositions 1-3 & Corollary 1 (SymPy)
+  1. Symbolic verification of Propositions 1-4 & Corollary 1 (SymPy)
   2. Audit & classification of 2,162 OpenPeppol UN/ECE Rec 20/21 unit codes
   3. OASIS UBL 2.1 XMLSchema validation & 5-Tier XPath audit
   4. Executable Schematron profile build + verification (sample passes, 6 mutations rejected),

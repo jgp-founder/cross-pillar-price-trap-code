@@ -1,4 +1,4 @@
-"""Symbolic proofs of Propositions 1, 2, and 3 using SymPy.
+"""Symbolic proofs of Propositions 1 to 4 using SymPy.
 
 Writes machine-verified algebraic identities and threshold formulas to:
   data/symbolic_proofs_verified.json
@@ -134,6 +134,31 @@ def verify_split_condition(n: int = 20_000, seed: int = 20261126 + 9) -> dict[st
     return {"random_supplier_sets": n, "failures": int(failures), "equal_coverage_disagreements_with_eq9": int(equal_failures),
             "wrong_if_only_cheaper_rivals_checked": int(cheaper_only),
             "sets_where_smaller_share_meets_eq9": int(smaller_met), "of_which_wrong_choice": int(smaller_wrong)}
+
+
+def verify_own_lines(n: int = 20_000, seed: int = 20261230) -> dict[str, int]:
+    """Proposition 4 on random orders: products differ in sector-average impact, every bidder documents its own random
+    lines, and each bidder shows the same cut on all its lines. Dividing documented impact by the sector-average impact
+    of the same lines must pick the truly best supplier; dividing by the documented share of spend need not."""
+    rng = np.random.default_rng(seed)
+    failures = share_failures = 0
+    for _ in range(n):
+        J, L = int(rng.integers(2, 9)), int(rng.integers(2, 21))
+        cuts, pi = rng.uniform(-0.6, 0.9, (2, J)), rng.uniform(-0.4, 0.6, J)
+        w = rng.dirichlet([1.0, 1.0, 1.0])
+        spend = rng.dirichlet(np.ones(L))  # line shares of the order at sector-average prices
+        base = spend * np.exp(rng.standard_normal((2, L)))  # sector-average emissions and social burden of each line
+        documented = rng.random((2, J, L)) < rng.uniform(0.1, 1.0, (2, J, 1))
+        documented[..., 0] |= ~documented.any(axis=2)
+        own = (documented * base[:, None, :]).sum(axis=2) * (1 - cuts)
+        same_lines = own / (documented * base[:, None, :]).sum(axis=2)
+        by_share = own / base.sum(axis=1)[:, None] / (documented * spend).sum(axis=2)
+        best = int(np.argmin(w[0] * (1 - cuts[0]) + w[1] * (1 + pi) + w[2] * (1 - cuts[1])))
+        pick, pick_share = (int(np.argmin(w[0] * x[0] + w[1] * (1 + pi) + w[2] * x[1])) for x in (same_lines, by_share))
+        failures += pick != best
+        share_failures += pick_share != best
+    assert failures == 0, failures
+    return {"random_supplier_sets": n, "failures": int(failures), "wrong_if_divided_by_share_of_spend": int(share_failures)}
 
 
 def main() -> None:
@@ -307,6 +332,29 @@ def main() -> None:
     dE, dS = (al_t + pi_t) - (al_j + pi_j), (be_t + pi_t) - (be_j + pi_j)
     assert sp.expand(split_gap - (p_Q * w_E * dE + p_L * w_S * dS - (pi_t - pi_j))) == 0
     split_checks = verify_split_condition()
+
+    # -------------------------------------------------------------------------
+    # PROPOSITION 4: scaling up each supplier's own documented lines (Eq. 11), and the product-mix condition
+    # -------------------------------------------------------------------------
+    # Documented and undocumented lines have sector-average impacts b_D and b_U and hold shares p and 1 - p of spend.
+    b_D, b_U = sp.symbols("b_D b_U", positive=True)
+    own_lines_ratio = sp.simplify(b_D * (1 - alpha) / b_D)
+    assert sp.simplify(own_lines_ratio - (1 - alpha)) == 0
+    # Dividing by the share of spend instead leaves the ratio x of the documented lines' impact per euro to the order's.
+    mix = (b_D / p) / (b_D + b_U)
+    share_ratio = sp.simplify(b_D * (1 - alpha) / (b_D + b_U) / p)
+    assert sp.simplify(share_ratio - mix * (1 - alpha)) == 0
+    # Filling undocumented lines from spending with each line's own factor gives Eq. (8)'s blend with p read as the
+    # documented share of the order's sector-average impact.
+    share_of_impact = b_D / (b_D + b_U)
+    line_fill = (b_D * (1 - alpha) + b_U * (1 + pi)) / (b_D + b_U)
+    assert sp.simplify(line_fill - (share_of_impact * (1 - alpha) + (1 - share_of_impact) * (1 + pi))) == 0
+    # One factor per euro for the undocumented lines and the same documented lines for all: Eq. (8) with x*alpha and y*beta.
+    x_E, y_S = sp.symbols("x y", positive=True)
+    mixed_gap = (w_E * p * x_E * ((1 - alpha) - 1) + w_S * p * y_S * ((1 - beta) - 1)
+                 + (w_E + w_S) * (1 - p) * pi + w_C3 * pi)
+    assert sp.expand(mixed_gap - (pi - p * (w_E * (x_E * alpha + pi) + w_S * (y_S * beta + pi)))) == 0
+    own_lines_checks = verify_own_lines()
 
     # -------------------------------------------------------------------------
     # EXTENSIONS: Rank-1 Matrix Collapse, SMAA Inversion Identity,
@@ -496,6 +544,12 @@ def main() -> None:
         "proposition_3b_split_coverage": {
             "condition": "p_Q*w_E*[(alpha_t+pi_t)-(alpha_j+pi_j)] + p_L*w_S*[(beta_t+pi_t)-(beta_j+pi_j)] > pi_t - pi_j for every rival j",
             **split_checks,
+        },
+        "proposition_4_own_lines": {
+            "ratio_divided_by_same_lines": str(own_lines_ratio),
+            "ratio_divided_by_share_of_spend": "x*(1 - alpha), x = documented lines' sector-average impact per euro over the order's",
+            "spend_fill_with_line_factors": "q*(1 - alpha) + (1 - q)*(1 + pi), q = documented share of the order's sector-average impact",
+            **own_lines_checks,
         },
         "neutral_score": {
             "max_premium_pi_star": str(pi_star_neutral),

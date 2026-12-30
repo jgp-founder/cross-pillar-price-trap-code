@@ -9,7 +9,7 @@
 
 ## Overview
 
-This standalone dataset accompanies the study *"Higher Price, Worse Score: A Price Trap in Spend-Based Social Risk Assessment of Suppliers"*. It provides reusable reference tables and validation artefacts for researchers, e-invoicing authorities, ERP developers, and sustainable-procurement practitioners implementing physical environmental LCA (E-LCA), Life Cycle Costing (LCC), and Social LCA (S-LCA) on OASIS UBL 2.1 / Peppol electronic-invoicing networks.
+This standalone dataset accompanies the study *"Higher Price, Worse Score: A Price Trap in Spend-Based Sustainability Assessment of Suppliers"*. It provides reusable reference tables and validation artefacts for researchers, e-invoicing authorities, ERP developers, and sustainable-procurement practitioners implementing physical environmental LCA (E-LCA), Life Cycle Costing (LCC), and Social LCA (S-LCA) on OASIS UBL 2.1 / Peppol electronic-invoicing networks.
 
 ## Included Resources
 

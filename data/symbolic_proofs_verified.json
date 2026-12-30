@@ -47,6 +47,14 @@
     "sets_where_smaller_share_meets_eq9": 11861,
     "of_which_wrong_choice": 186
   },
+  "proposition_4_own_lines": {
+    "ratio_divided_by_same_lines": "1 - alpha",
+    "ratio_divided_by_share_of_spend": "x*(1 - alpha), x = documented lines' sector-average impact per euro over the order's",
+    "spend_fill_with_line_factors": "q*(1 - alpha) + (1 - q)*(1 + pi), q = documented share of the order's sector-average impact",
+    "random_supplier_sets": 20000,
+    "failures": 0,
+    "wrong_if_divided_by_share_of_spend": 5563
+  },
   "neutral_score": {
     "max_premium_pi_star": "alpha*w_E/w_C",
     "blended_score": "const + w_C*pi_j - p * (w_E*alpha_j + w_S*beta_j)",

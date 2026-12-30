@@ -2,7 +2,7 @@
 
 Every row uses all weight draws; where the cheapest supplier is truly best the Eq. (9) threshold is zero.
 Uncovered lines are scored (1) from spending (Eq. 9), (2) with the same neutral score for every bidder, or (3) by scaling up
-the supplier's own covered lines (Section S1.6). The five profiles are compared without freight, tax or jitter.
+the supplier's own covered lines (Proposition 4, Section S1.6). The five profiles are compared without freight, tax or jitter.
   margin      coverage 0.20 above each fill's own threshold (scaling up has none and uses the Eq. 9 coverage), 4% noise,
               with and without a 10% log-normal error in the spend-based scores; noise and ratio to S2 as in
               run_threshold_margin.py; six profile sets.
@@ -10,6 +10,11 @@ the supplier's own covered lines (Section S1.6). The five profiles are compared 
   flat        the same share for every bidder; noise of 4%, or of 4% divided by the root of the covered share, which
               stands for a documented part that holds fewer lines.
   unequal     shares that differ between bidders, 4% noise, all weight draws; also with random line differences.
+  mix         an order of 20 lines with equal spend whose sector-average impacts differ (log-normal); every bidder documents
+              half the lines, the same or its own; no noise. Scaling up divides by the sector average of the same lines
+              ("own_lines", Eq. 11) or by the documented share of spend ("own_lines_spend_share").
+  silent      one bidder sends no social data, all other data are exact and complete. The silent bidder's gap is filled
+              with a neutral score for every bidder, with the worst documented score, or by leaving it out.
 Regret is the true score of the choice minus that of the best supplier (S2 = 1). Writes data/sim_fill_comparison.csv.
 """
 from __future__ import annotations
@@ -44,6 +49,47 @@ def outcome(w, prof, p, fill, noise=(1.0, 1.0), gap=(0.0, 0.0), spend_error=1.0,
     pick = (w[:, [0]] * seen[0] + w[:, [1]] * (1 + pi) + w[:, [2]] * seen[1]).argmin(axis=1)
     regret = true[np.arange(len(w)), pick] - true.min(axis=1)
     return 100 * float(np.mean(pick != true.argmin(axis=1))), float(regret.mean())
+
+
+def judge(w, seen, true) -> tuple[float, float]:
+    pick = seen.argmin(axis=1)
+    return 100 * float(np.mean(pick != true.argmin(axis=1))), float((true[np.arange(len(w)), pick] - true.min(axis=1)).mean())
+
+
+def mixed_order(w, prof, spread, line_sd, same_lines, rng, lines=20) -> dict[str, tuple[float, float]]:
+    """Choices when an order's lines are different products and half of them are documented."""
+    cuts, pi, n = prof[:2], prof[2], len(w)
+    order = rng.random((n, 1 if same_lines else 5, lines)).argsort(axis=2).argsort(axis=2)
+    documented = np.broadcast_to(order < lines // 2, (n, 5, lines))
+    ratios, true = {k: [] for k in (*FILLS, "own_lines_spend_share")}, []
+    for cut in cuts:
+        base = np.exp(spread * rng.standard_normal((n, 1, lines)))
+        base /= base.mean(axis=2, keepdims=True)
+        impact = base * (1 - cut[None, :, None] - line_sd * rng.standard_normal((n, 5, lines)))
+        own = (documented * impact).sum(axis=2)
+        true.append(impact.mean(axis=2))
+        ratios["spend"].append(own / lines + 0.5 * (1 + pi))
+        ratios["neutral"].append(own / lines + 0.5)
+        ratios["own_lines"].append(own / (documented * base).sum(axis=2))
+        ratios["own_lines_spend_share"].append(own / lines / 0.5)
+
+    def score(x):
+        return w[:, [0]] * x[0] + w[:, [1]] * (1 + pi) + w[:, [2]] * x[1]
+
+    return {k: judge(w, score(x), score(true)) for k, x in ratios.items()}
+
+
+def silent_bidder(w, prof, silent) -> dict[str, tuple[float, float]]:
+    """Choices when one bidder sends no social data and everything else is exact."""
+    alpha, beta, pi = prof
+    known = w[:, [0]] * (1 - alpha) + w[:, [1]] * (1 + pi)
+    true = known + w[:, [2]] * (1 - beta)
+    worst = 1 - beta.copy()
+    worst[silent] = np.delete(worst, silent).max()
+    left_out = true.copy()
+    left_out[:, silent] = np.inf
+    return {"neutral for every bidder": judge(w, known + w[:, [2]], true),
+            "worst documented score": judge(w, known + w[:, [2]] * worst, true), "left out": judge(w, left_out, true)}
 
 
 def main() -> None:
@@ -91,10 +137,25 @@ def main() -> None:
             add("unequal", name, fill, outcome(w_all, prof, share, fill, np.exp(NOISE * z[:2])))
             add("unequal, noise grows", name, fill, outcome(w_all, prof, share, fill, np.exp(NOISE / np.sqrt(share) * z[:2])))
             add("unequal, lines differ (SD 10 points)", name, fill, outcome(w_all, prof, share, fill, np.exp(NOISE * z[:2]), 0.10 * z[2:]))
+    rng = np.random.default_rng(sim.SEED + 171)
+    for same in (True, False):
+        for spread in (0.0, 0.5, 1.0):
+            for sd in (0.0, 0.10):
+                setting = f"{'same lines' if same else 'own lines'} documented, intensity SD {spread:.1f}, cuts SD {sd:.2f}"
+                for fill, result in mixed_order(w_all, prof, spread, sd, same, rng).items():
+                    add("mix, 50% of lines", setting, fill, result)
+                    assert fill != "own_lines" or sd > 0 or result[0] == 0, setting
+    for i in range(5):
+        for rule, result in silent_bidder(w_all, prof, i).items():
+            add("silent", f"S{i + 1} sends no social data", rule, result)
     df = pd.DataFrame(rows)
     df.to_csv(sim.DATA_DIR / "sim_fill_comparison.csv", index=False)
     exact = df[(df.test == "flat, exact data") & (df.uncovered_lines == "own_lines")]
     assert (exact.wrong_choice_pct == 0).all(), "scaling up exact, representative lines must return the true choice"
+    new = df.test.isin(["mix, 50% of lines", "silent"])
+    print(df[new].pivot_table(index=["test", "setting"], columns="uncovered_lines", values=["wrong_choice_pct", "mean_regret"],
+                              sort=False).to_string())
+    df = df[~new]
     print(df.assign(r=df.wrong_choice_pct.map("{:.1f}".format) + " (" + df.mean_regret.map("{:.4f}".format) + ")").pivot_table(
         index=["test", "scenario", "stakeholder_regime", "setting"], columns="uncovered_lines", values="r", aggfunc="first", sort=False)[FILLS].to_string())
 

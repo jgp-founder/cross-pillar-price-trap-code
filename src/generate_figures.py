@@ -200,7 +200,7 @@ def make_fig2() -> None:
     ax1_r = ax1.twinx()
     ax1_r.spines["top"].set_visible(False)
     l3 = ax1_r.plot(x_acc, ai_agg["malar_S_sector_level"], ":^", color=PALETTE["teal_text"], lw=2.0, ms=5, label="Social-score error, conventional supplier (right)")
-    ax1_r.set_ylabel("Social-Score Error |ln($\\hat{S}/S$)|", color=PALETTE["teal_text"])
+    ax1_r.set_ylabel("Social-Score Error |ln($\\hat{H}/H$)|", color=PALETTE["teal_text"])
     ax1_r.tick_params(axis="y", colors=PALETTE["teal_text"])
     ax1_r.set_ylim(0.0, 1.10)
 
