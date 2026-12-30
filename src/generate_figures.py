@@ -275,8 +275,8 @@ def make_fig3() -> None:
         0: PALETTE["vermilion"],  # S1 Low-cost, low-standard
         1: PALETTE["grey"],       # S2 Baseline
         2: PALETTE["blue"],       # S3 Green-Tech Only
-        3: PALETTE["amber"],      # S4 Fair-Wage Only
-        4: PALETTE["teal"],       # S5 Integrated Fair+Clean MSME
+        3: PALETTE["amber"],      # S4 Fewer Low-Pay Risk Hours
+        4: PALETTE["teal"],       # S5 Small Firm, Cleaner, Fewer Risk Hours
     }
     sup_hatches = {
         0: "///",

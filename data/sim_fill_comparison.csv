@@ -1,100 +1,100 @@
 test,scenario,stakeholder_regime,setting,uncovered_lines,wrong_choice_pct,mean_regret,mean_coverage
-margin,main,Global_Simplex,4% noise,spend,11.33,0.0022,0.744
-margin,main,Global_Simplex,"4% noise, 10% spending error",spend,28.7,0.0145,0.744
-margin,main,Global_Simplex,4% noise,neutral,12.25,0.0019,0.493
-margin,main,Global_Simplex,"4% noise, 10% spending error",neutral,12.25,0.0019,0.493
-margin,main,Global_Simplex,4% noise,own_lines,13.18,0.0015,0.744
-margin,main,Global_Simplex,"4% noise, 10% spending error",own_lines,13.18,0.0015,0.744
+margin,main,Global_Simplex,4% noise,spend,10.46,0.0021,0.693
+margin,main,Global_Simplex,"4% noise, 10% spending error",spend,26.36,0.0132,0.693
+margin,main,Global_Simplex,4% noise,neutral,11.37,0.0018,0.466
+margin,main,Global_Simplex,"4% noise, 10% spending error",neutral,11.37,0.0018,0.466
+margin,main,Global_Simplex,4% noise,own_lines,12.72,0.0014,0.693
+margin,main,Global_Simplex,"4% noise, 10% spending error",own_lines,12.72,0.0014,0.693
 margin,main,Balanced_ESG,4% noise,spend,3.42,0.0015,0.698
 margin,main,Balanced_ESG,"4% noise, 10% spending error",spend,24.91,0.0168,0.698
 margin,main,Balanced_ESG,4% noise,neutral,3.0,0.0012,0.455
 margin,main,Balanced_ESG,"4% noise, 10% spending error",neutral,3.0,0.0012,0.455
 margin,main,Balanced_ESG,4% noise,own_lines,0.5,0.0002,0.698
 margin,main,Balanced_ESG,"4% noise, 10% spending error",own_lines,0.5,0.0002,0.698
-margin,premiums_x0.5,Global_Simplex,4% noise,spend,12.59,0.0021,0.648
-margin,premiums_x0.5,Global_Simplex,"4% noise, 10% spending error",spend,34.41,0.0181,0.648
-margin,premiums_x0.5,Global_Simplex,4% noise,neutral,12.81,0.0017,0.436
-margin,premiums_x0.5,Global_Simplex,"4% noise, 10% spending error",neutral,12.81,0.0017,0.436
-margin,premiums_x0.5,Global_Simplex,4% noise,own_lines,12.75,0.0013,0.648
-margin,premiums_x0.5,Global_Simplex,"4% noise, 10% spending error",own_lines,12.75,0.0013,0.648
+margin,premiums_x0.5,Global_Simplex,4% noise,spend,11.69,0.002,0.622
+margin,premiums_x0.5,Global_Simplex,"4% noise, 10% spending error",spend,32.47,0.0171,0.622
+margin,premiums_x0.5,Global_Simplex,4% noise,neutral,11.78,0.0016,0.422
+margin,premiums_x0.5,Global_Simplex,"4% noise, 10% spending error",neutral,11.78,0.0016,0.422
+margin,premiums_x0.5,Global_Simplex,4% noise,own_lines,12.22,0.0013,0.622
+margin,premiums_x0.5,Global_Simplex,"4% noise, 10% spending error",own_lines,12.22,0.0013,0.622
 margin,premiums_x0.5,Balanced_ESG,4% noise,spend,1.55,0.0007,0.576
 margin,premiums_x0.5,Balanced_ESG,"4% noise, 10% spending error",spend,29.75,0.0231,0.576
 margin,premiums_x0.5,Balanced_ESG,4% noise,neutral,0.89,0.0004,0.373
 margin,premiums_x0.5,Balanced_ESG,"4% noise, 10% spending error",neutral,0.89,0.0004,0.373
 margin,premiums_x0.5,Balanced_ESG,4% noise,own_lines,0.21,0.0001,0.576
 margin,premiums_x0.5,Balanced_ESG,"4% noise, 10% spending error",own_lines,0.21,0.0001,0.576
-margin,premiums_x1.5,Global_Simplex,4% noise,spend,11.72,0.002,0.826
-margin,premiums_x1.5,Global_Simplex,"4% noise, 10% spending error",spend,22.85,0.0092,0.826
-margin,premiums_x1.5,Global_Simplex,4% noise,neutral,13.06,0.002,0.559
-margin,premiums_x1.5,Global_Simplex,"4% noise, 10% spending error",neutral,13.06,0.002,0.559
-margin,premiums_x1.5,Global_Simplex,4% noise,own_lines,14.4,0.0016,0.826
-margin,premiums_x1.5,Global_Simplex,"4% noise, 10% spending error",own_lines,14.4,0.0016,0.826
+margin,premiums_x1.5,Global_Simplex,4% noise,spend,10.59,0.0018,0.761
+margin,premiums_x1.5,Global_Simplex,"4% noise, 10% spending error",spend,20.43,0.0082,0.761
+margin,premiums_x1.5,Global_Simplex,4% noise,neutral,11.76,0.0018,0.523
+margin,premiums_x1.5,Global_Simplex,"4% noise, 10% spending error",neutral,11.76,0.0018,0.523
+margin,premiums_x1.5,Global_Simplex,4% noise,own_lines,13.87,0.0016,0.761
+margin,premiums_x1.5,Global_Simplex,"4% noise, 10% spending error",own_lines,13.87,0.0016,0.761
 margin,premiums_x1.5,Balanced_ESG,4% noise,spend,4.08,0.0015,0.837
 margin,premiums_x1.5,Balanced_ESG,"4% noise, 10% spending error",spend,13.23,0.0071,0.837
 margin,premiums_x1.5,Balanced_ESG,4% noise,neutral,5.33,0.0018,0.58
 margin,premiums_x1.5,Balanced_ESG,"4% noise, 10% spending error",neutral,5.33,0.0018,0.58
 margin,premiums_x1.5,Balanced_ESG,4% noise,own_lines,1.64,0.0004,0.837
 margin,premiums_x1.5,Balanced_ESG,"4% noise, 10% spending error",own_lines,1.64,0.0004,0.837
-margin,improvements_x0.5,Global_Simplex,4% noise,spend,27.34,0.0048,0.879
-margin,improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",spend,33.69,0.0086,0.879
-margin,improvements_x0.5,Global_Simplex,4% noise,neutral,28.41,0.005,0.607
-margin,improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",neutral,28.41,0.005,0.607
-margin,improvements_x0.5,Global_Simplex,4% noise,own_lines,28.14,0.0036,0.879
-margin,improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",own_lines,28.14,0.0036,0.879
+margin,improvements_x0.5,Global_Simplex,4% noise,spend,24.71,0.0043,0.809
+margin,improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",spend,30.49,0.0079,0.809
+margin,improvements_x0.5,Global_Simplex,4% noise,neutral,25.7,0.0045,0.565
+margin,improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",neutral,25.7,0.0045,0.565
+margin,improvements_x0.5,Global_Simplex,4% noise,own_lines,26.37,0.0033,0.809
+margin,improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",own_lines,26.37,0.0033,0.809
 margin,improvements_x0.5,Balanced_ESG,4% noise,spend,23.9,0.0053,0.919
 margin,improvements_x0.5,Balanced_ESG,"4% noise, 10% spending error",spend,27.63,0.0069,0.919
 margin,improvements_x0.5,Balanced_ESG,4% noise,neutral,28.19,0.0068,0.681
 margin,improvements_x0.5,Balanced_ESG,"4% noise, 10% spending error",neutral,28.19,0.0068,0.681
 margin,improvements_x0.5,Balanced_ESG,4% noise,own_lines,21.08,0.004,0.919
 margin,improvements_x0.5,Balanced_ESG,"4% noise, 10% spending error",own_lines,21.08,0.004,0.919
-margin,improvements_x1.5,Global_Simplex,4% noise,spend,4.68,0.0007,0.678
-margin,improvements_x1.5,Global_Simplex,"4% noise, 10% spending error",spend,24.11,0.0162,0.678
-margin,improvements_x1.5,Global_Simplex,4% noise,neutral,5.53,0.0007,0.454
-margin,improvements_x1.5,Global_Simplex,"4% noise, 10% spending error",neutral,5.53,0.0007,0.454
-margin,improvements_x1.5,Global_Simplex,4% noise,own_lines,6.5,0.0006,0.678
-margin,improvements_x1.5,Global_Simplex,"4% noise, 10% spending error",own_lines,6.5,0.0006,0.678
+margin,improvements_x1.5,Global_Simplex,4% noise,spend,4.42,0.0007,0.647
+margin,improvements_x1.5,Global_Simplex,"4% noise, 10% spending error",spend,22.74,0.0155,0.647
+margin,improvements_x1.5,Global_Simplex,4% noise,neutral,5.22,0.0007,0.438
+margin,improvements_x1.5,Global_Simplex,"4% noise, 10% spending error",neutral,5.22,0.0007,0.438
+margin,improvements_x1.5,Global_Simplex,4% noise,own_lines,6.28,0.0006,0.647
+margin,improvements_x1.5,Global_Simplex,"4% noise, 10% spending error",own_lines,6.28,0.0006,0.647
 margin,improvements_x1.5,Balanced_ESG,4% noise,spend,0.07,0.0,0.607
 margin,improvements_x1.5,Balanced_ESG,"4% noise, 10% spending error",spend,20.06,0.0199,0.607
 margin,improvements_x1.5,Balanced_ESG,4% noise,neutral,0.01,0.0,0.392
 margin,improvements_x1.5,Balanced_ESG,"4% noise, 10% spending error",neutral,0.01,0.0,0.392
 margin,improvements_x1.5,Balanced_ESG,4% noise,own_lines,0.0,0.0,0.607
 margin,improvements_x1.5,Balanced_ESG,"4% noise, 10% spending error",own_lines,0.0,0.0,0.607
-margin,premiums_x1.5_improvements_x0.5,Global_Simplex,4% noise,spend,23.94,0.0044,0.921
-margin,premiums_x1.5_improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",spend,26.77,0.006,0.921
-margin,premiums_x1.5_improvements_x0.5,Global_Simplex,4% noise,neutral,25.94,0.0052,0.646
-margin,premiums_x1.5_improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",neutral,25.94,0.0052,0.646
-margin,premiums_x1.5_improvements_x0.5,Global_Simplex,4% noise,own_lines,26.17,0.0037,0.921
-margin,premiums_x1.5_improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",own_lines,26.17,0.0037,0.921
+margin,premiums_x1.5_improvements_x0.5,Global_Simplex,4% noise,spend,21.47,0.0039,0.847
+margin,premiums_x1.5_improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",spend,24.22,0.0054,0.847
+margin,premiums_x1.5_improvements_x0.5,Global_Simplex,4% noise,neutral,23.58,0.0048,0.6
+margin,premiums_x1.5_improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",neutral,23.58,0.0048,0.6
+margin,premiums_x1.5_improvements_x0.5,Global_Simplex,4% noise,own_lines,24.39,0.0034,0.847
+margin,premiums_x1.5_improvements_x0.5,Global_Simplex,"4% noise, 10% spending error",own_lines,24.39,0.0034,0.847
 margin,premiums_x1.5_improvements_x0.5,Balanced_ESG,4% noise,spend,23.07,0.0042,0.952
 margin,premiums_x1.5_improvements_x0.5,Balanced_ESG,"4% noise, 10% spending error",spend,23.8,0.0047,0.952
 margin,premiums_x1.5_improvements_x0.5,Balanced_ESG,4% noise,neutral,28.1,0.0061,0.77
 margin,premiums_x1.5_improvements_x0.5,Balanced_ESG,"4% noise, 10% spending error",neutral,28.1,0.0061,0.77
 margin,premiums_x1.5_improvements_x0.5,Balanced_ESG,4% noise,own_lines,25.96,0.0042,0.952
 margin,premiums_x1.5_improvements_x0.5,Balanced_ESG,"4% noise, 10% spending error",own_lines,25.96,0.0042,0.952
-lines,main,Global_Simplex,"random, SD 10 points",spend,7.69,0.0031,
-"lines, 50% coverage",main,Global_Simplex,"random, SD 10 points",spend,56.43,0.058,
-lines,main,Global_Simplex,"random, SD 20 points",spend,19.24,0.0101,
-"lines, 50% coverage",main,Global_Simplex,"random, SD 20 points",spend,62.83,0.0695,
-lines,main,Global_Simplex,cheaper rivals look 20 points better,spend,40.57,0.0238,
-"lines, 50% coverage",main,Global_Simplex,cheaper rivals look 20 points better,spend,88.41,0.0893,
-"flat, exact data",main,Global_Simplex,0.05,spend,100.0,0.3804,
-"flat, 4% noise",main,Global_Simplex,0.05,spend,100.0,0.3804,
-"flat, noise grows",main,Global_Simplex,0.05,spend,100.0,0.3804,
-"flat, exact data",main,Global_Simplex,0.10,spend,100.0,0.3804,
-"flat, 4% noise",main,Global_Simplex,0.10,spend,100.0,0.3804,
-"flat, noise grows",main,Global_Simplex,0.10,spend,100.0,0.3804,
-"flat, exact data",main,Global_Simplex,0.25,spend,100.0,0.3804,
-"flat, 4% noise",main,Global_Simplex,0.25,spend,99.91,0.3786,
-"flat, noise grows",main,Global_Simplex,0.25,spend,99.75,0.3695,
-"flat, exact data",main,Global_Simplex,0.50,spend,52.91,0.0524,
-"flat, 4% noise",main,Global_Simplex,0.50,spend,53.75,0.0551,
-"flat, noise grows",main,Global_Simplex,0.50,spend,55.32,0.0583,
-"flat, exact data",main,Global_Simplex,0.75,spend,19.01,0.0046,
-"flat, 4% noise",main,Global_Simplex,0.75,spend,23.77,0.0065,
-"flat, noise grows",main,Global_Simplex,0.75,spend,25.22,0.0072,
+lines,main,Global_Simplex,"random, SD 10 points",spend,6.98,0.0028,
+"lines, 50% coverage",main,Global_Simplex,"random, SD 10 points",spend,51.12,0.0524,
+lines,main,Global_Simplex,"random, SD 20 points",spend,17.5,0.0092,
+"lines, 50% coverage",main,Global_Simplex,"random, SD 20 points",spend,57.01,0.0629,
+lines,main,Global_Simplex,cheaper rivals look 20 points better,spend,36.77,0.0215,
+"lines, 50% coverage",main,Global_Simplex,cheaper rivals look 20 points better,spend,80.12,0.081,
+"flat, exact data",main,Global_Simplex,0.05,spend,90.63,0.3448,
+"flat, 4% noise",main,Global_Simplex,0.05,spend,90.63,0.3448,
+"flat, noise grows",main,Global_Simplex,0.05,spend,90.63,0.3448,
+"flat, exact data",main,Global_Simplex,0.10,spend,90.63,0.3448,
+"flat, 4% noise",main,Global_Simplex,0.10,spend,90.63,0.3448,
+"flat, noise grows",main,Global_Simplex,0.10,spend,90.63,0.3448,
+"flat, exact data",main,Global_Simplex,0.25,spend,90.63,0.3448,
+"flat, 4% noise",main,Global_Simplex,0.25,spend,90.54,0.3431,
+"flat, noise grows",main,Global_Simplex,0.25,spend,90.44,0.3347,
+"flat, exact data",main,Global_Simplex,0.50,spend,47.95,0.0475,
+"flat, 4% noise",main,Global_Simplex,0.50,spend,49.09,0.0503,
+"flat, noise grows",main,Global_Simplex,0.50,spend,50.48,0.0529,
+"flat, exact data",main,Global_Simplex,0.75,spend,17.23,0.0042,
+"flat, 4% noise",main,Global_Simplex,0.75,spend,21.74,0.006,
+"flat, noise grows",main,Global_Simplex,0.75,spend,22.97,0.0066,
 "flat, exact data",main,Global_Simplex,1.00,spend,0.0,0.0,
-"flat, 4% noise",main,Global_Simplex,1.00,spend,13.18,0.0015,
-"flat, noise grows",main,Global_Simplex,1.00,spend,13.18,0.0015,
+"flat, 4% noise",main,Global_Simplex,1.00,spend,12.72,0.0014,
+"flat, noise grows",main,Global_Simplex,1.00,spend,12.72,0.0014,
 unequal,main,Global_Simplex,95% for all,spend,13.43,0.0016,
 "unequal, noise grows",main,Global_Simplex,95% for all,spend,13.68,0.0017,
 "unequal, lines differ (SD 10 points)",main,Global_Simplex,95% for all,spend,13.57,0.0016,
@@ -104,30 +104,30 @@ unequal,main,Global_Simplex,"own share, 50%-100%",spend,40.63,0.0181,
 unequal,main,Global_Simplex,"S5 at 50%, others 95%",spend,68.01,0.0342,
 "unequal, noise grows",main,Global_Simplex,"S5 at 50%, others 95%",spend,68.04,0.0342,
 "unequal, lines differ (SD 10 points)",main,Global_Simplex,"S5 at 50%, others 95%",spend,68.01,0.0342,
-lines,main,Global_Simplex,"random, SD 10 points",neutral,20.13,0.0068,
-"lines, 50% coverage",main,Global_Simplex,"random, SD 10 points",neutral,34.74,0.0158,
-lines,main,Global_Simplex,"random, SD 20 points",neutral,33.07,0.0184,
-"lines, 50% coverage",main,Global_Simplex,"random, SD 20 points",neutral,44.63,0.0238,
-lines,main,Global_Simplex,cheaper rivals look 20 points better,neutral,65.2,0.0356,
-"lines, 50% coverage",main,Global_Simplex,cheaper rivals look 20 points better,neutral,71.52,0.0377,
-"flat, exact data",main,Global_Simplex,0.05,neutral,84.36,0.2522,
-"flat, 4% noise",main,Global_Simplex,0.05,neutral,85.09,0.2527,
-"flat, noise grows",main,Global_Simplex,0.05,neutral,89.1,0.2548,
-"flat, exact data",main,Global_Simplex,0.10,neutral,71.99,0.1719,
-"flat, 4% noise",main,Global_Simplex,0.10,neutral,73.34,0.1729,
-"flat, noise grows",main,Global_Simplex,0.10,neutral,78.37,0.1777,
-"flat, exact data",main,Global_Simplex,0.25,neutral,45.98,0.0604,
-"flat, 4% noise",main,Global_Simplex,0.25,neutral,48.88,0.0619,
-"flat, noise grows",main,Global_Simplex,0.25,neutral,53.9,0.066,
-"flat, exact data",main,Global_Simplex,0.50,neutral,21.86,0.0115,
-"flat, 4% noise",main,Global_Simplex,0.50,neutral,27.96,0.0131,
-"flat, noise grows",main,Global_Simplex,0.50,neutral,31.33,0.0147,
-"flat, exact data",main,Global_Simplex,0.75,neutral,8.45,0.0015,
-"flat, 4% noise",main,Global_Simplex,0.75,neutral,17.74,0.0031,
-"flat, noise grows",main,Global_Simplex,0.75,neutral,19.3,0.0036,
+lines,main,Global_Simplex,"random, SD 10 points",neutral,18.46,0.0063,
+"lines, 50% coverage",main,Global_Simplex,"random, SD 10 points",neutral,31.48,0.0143,
+lines,main,Global_Simplex,"random, SD 20 points",neutral,30.21,0.0169,
+"lines, 50% coverage",main,Global_Simplex,"random, SD 20 points",neutral,40.61,0.0217,
+lines,main,Global_Simplex,cheaper rivals look 20 points better,neutral,59.09,0.0322,
+"lines, 50% coverage",main,Global_Simplex,cheaper rivals look 20 points better,neutral,64.82,0.0342,
+"flat, exact data",main,Global_Simplex,0.05,neutral,76.45,0.2286,
+"flat, 4% noise",main,Global_Simplex,0.05,neutral,77.1,0.2286,
+"flat, noise grows",main,Global_Simplex,0.05,neutral,80.49,0.2305,
+"flat, exact data",main,Global_Simplex,0.10,neutral,65.24,0.1558,
+"flat, 4% noise",main,Global_Simplex,0.10,neutral,66.5,0.1566,
+"flat, noise grows",main,Global_Simplex,0.10,neutral,70.86,0.1606,
+"flat, exact data",main,Global_Simplex,0.25,neutral,41.67,0.0548,
+"flat, 4% noise",main,Global_Simplex,0.25,neutral,44.53,0.0562,
+"flat, noise grows",main,Global_Simplex,0.25,neutral,48.93,0.0599,
+"flat, exact data",main,Global_Simplex,0.50,neutral,19.81,0.0104,
+"flat, 4% noise",main,Global_Simplex,0.50,neutral,25.53,0.0121,
+"flat, noise grows",main,Global_Simplex,0.50,neutral,28.38,0.0135,
+"flat, exact data",main,Global_Simplex,0.75,neutral,7.66,0.0014,
+"flat, 4% noise",main,Global_Simplex,0.75,neutral,16.2,0.0029,
+"flat, noise grows",main,Global_Simplex,0.75,neutral,17.7,0.0033,
 "flat, exact data",main,Global_Simplex,1.00,neutral,0.0,0.0,
-"flat, 4% noise",main,Global_Simplex,1.00,neutral,13.18,0.0015,
-"flat, noise grows",main,Global_Simplex,1.00,neutral,13.18,0.0015,
+"flat, 4% noise",main,Global_Simplex,1.00,neutral,12.72,0.0014,
+"flat, noise grows",main,Global_Simplex,1.00,neutral,12.72,0.0014,
 unequal,main,Global_Simplex,95% for all,neutral,13.1,0.0015,
 "unequal, noise grows",main,Global_Simplex,95% for all,neutral,13.37,0.0015,
 "unequal, lines differ (SD 10 points)",main,Global_Simplex,95% for all,neutral,13.24,0.0015,
@@ -137,30 +137,30 @@ unequal,main,Global_Simplex,"own share, 50%-100%",neutral,32.31,0.0103,
 unequal,main,Global_Simplex,"S5 at 50%, others 95%",neutral,67.9,0.034,
 "unequal, noise grows",main,Global_Simplex,"S5 at 50%, others 95%",neutral,67.88,0.034,
 "unequal, lines differ (SD 10 points)",main,Global_Simplex,"S5 at 50%, others 95%",neutral,67.73,0.0339,
-lines,main,Global_Simplex,"random, SD 10 points",own_lines,7.93,0.0014,
-"lines, 50% coverage",main,Global_Simplex,"random, SD 10 points",own_lines,21.92,0.0041,
-lines,main,Global_Simplex,"random, SD 20 points",own_lines,16.14,0.0058,
-"lines, 50% coverage",main,Global_Simplex,"random, SD 20 points",own_lines,34.2,0.0114,
-lines,main,Global_Simplex,cheaper rivals look 20 points better,own_lines,17.77,0.0084,
-"lines, 50% coverage",main,Global_Simplex,cheaper rivals look 20 points better,own_lines,59.35,0.0209,
+lines,main,Global_Simplex,"random, SD 10 points",own_lines,8.56,0.0015,
+"lines, 50% coverage",main,Global_Simplex,"random, SD 10 points",own_lines,20.87,0.0038,
+lines,main,Global_Simplex,"random, SD 20 points",own_lines,17.14,0.006,
+"lines, 50% coverage",main,Global_Simplex,"random, SD 20 points",own_lines,32.85,0.0108,
+lines,main,Global_Simplex,cheaper rivals look 20 points better,own_lines,16.1,0.0077,
+"lines, 50% coverage",main,Global_Simplex,cheaper rivals look 20 points better,own_lines,53.79,0.0189,
 "flat, exact data",main,Global_Simplex,0.05,own_lines,0.0,0.0,
-"flat, 4% noise",main,Global_Simplex,0.05,own_lines,13.18,0.0015,
-"flat, noise grows",main,Global_Simplex,0.05,own_lines,39.44,0.0182,
+"flat, 4% noise",main,Global_Simplex,0.05,own_lines,12.72,0.0014,
+"flat, noise grows",main,Global_Simplex,0.05,own_lines,38.17,0.0172,
 "flat, exact data",main,Global_Simplex,0.10,own_lines,0.0,0.0,
-"flat, 4% noise",main,Global_Simplex,0.10,own_lines,13.18,0.0015,
-"flat, noise grows",main,Global_Simplex,0.10,own_lines,31.77,0.0103,
+"flat, 4% noise",main,Global_Simplex,0.10,own_lines,12.72,0.0014,
+"flat, noise grows",main,Global_Simplex,0.10,own_lines,30.73,0.0096,
 "flat, exact data",main,Global_Simplex,0.25,own_lines,0.0,0.0,
-"flat, 4% noise",main,Global_Simplex,0.25,own_lines,13.18,0.0015,
-"flat, noise grows",main,Global_Simplex,0.25,own_lines,22.69,0.0046,
+"flat, 4% noise",main,Global_Simplex,0.25,own_lines,12.72,0.0014,
+"flat, noise grows",main,Global_Simplex,0.25,own_lines,22.36,0.0045,
 "flat, exact data",main,Global_Simplex,0.50,own_lines,0.0,0.0,
-"flat, 4% noise",main,Global_Simplex,0.50,own_lines,13.18,0.0015,
-"flat, noise grows",main,Global_Simplex,0.50,own_lines,17.37,0.0026,
+"flat, 4% noise",main,Global_Simplex,0.50,own_lines,12.72,0.0014,
+"flat, noise grows",main,Global_Simplex,0.50,own_lines,17.04,0.0025,
 "flat, exact data",main,Global_Simplex,0.75,own_lines,0.0,0.0,
-"flat, 4% noise",main,Global_Simplex,0.75,own_lines,13.18,0.0015,
-"flat, noise grows",main,Global_Simplex,0.75,own_lines,14.75,0.0018,
+"flat, 4% noise",main,Global_Simplex,0.75,own_lines,12.72,0.0014,
+"flat, noise grows",main,Global_Simplex,0.75,own_lines,14.37,0.0018,
 "flat, exact data",main,Global_Simplex,1.00,own_lines,0.0,0.0,
-"flat, 4% noise",main,Global_Simplex,1.00,own_lines,13.18,0.0015,
-"flat, noise grows",main,Global_Simplex,1.00,own_lines,13.18,0.0015,
+"flat, 4% noise",main,Global_Simplex,1.00,own_lines,12.72,0.0014,
+"flat, noise grows",main,Global_Simplex,1.00,own_lines,12.72,0.0014,
 unequal,main,Global_Simplex,95% for all,own_lines,12.86,0.0014,
 "unequal, noise grows",main,Global_Simplex,95% for all,own_lines,13.15,0.0015,
 "unequal, lines differ (SD 10 points)",main,Global_Simplex,95% for all,own_lines,13.02,0.0015,

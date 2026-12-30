@@ -96,8 +96,8 @@ SUPPLIERS = [
     ("S1", "Low-Cost Low-Standard",   -0.22, -0.30, -0.12),
     ("S2", "Conventional Baseline",    0.00,  0.00,  0.00),
     ("S3", "Green-Tech Only",          0.36,  0.04,  0.13),
-    ("S4", "Fair-Wage Only",           0.08,  0.46,  0.14),
-    ("S5", "Integrated Fair+Clean",    0.34,  0.44,  0.18),
+    ("S4", "Fewer Low-Pay Risk Hours",           0.08,  0.46,  0.14),
+    ("S5", "Small Firm, Cleaner, Fewer Risk Hours",    0.34,  0.44,  0.18),
 ]
 
 # Fraction of social risk-hour reduction (beta) captured by Tier 2 HUR labor-hour
@@ -465,7 +465,7 @@ def main() -> None:
         w_c_val = rem * (1.0 / 3.0)
         w_vec = np.tile([w_e_val, w_c_val, float(w_s_val)], (4000, 1))
         for tier_key in sim_a1:
-            # Pairwise acceptability of S5 (Integrated Fair+Clean) vs S2 (Conventional Baseline) & full 5-supplier tender
+            # Pairwise acceptability of S5 (Small Firm, Cleaner, Fewer Risk Hours) vs S2 (Conventional Baseline) & full 5-supplier tender
             E_m, C_m, S_m = sim_a1[tier_key]
             win5 = evaluate_smaa_winners(E_m, C_m, S_m, w_vec)
             # Pairwise S5 vs S2

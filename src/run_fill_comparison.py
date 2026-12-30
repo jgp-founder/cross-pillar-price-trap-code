@@ -1,12 +1,12 @@
 """Three ways of filling the gaps in partial supplier data (Section 3.3; Online Resource 1, Section S21).
 
+Every row uses all weight draws; where the cheapest supplier is truly best the Eq. (9) threshold is zero.
 Uncovered lines are scored (1) from spending (Eq. 9), (2) with the same neutral score for every bidder, or (3) by scaling up
 the supplier's own covered lines (Section S1.6). The five profiles are compared without freight, tax or jitter.
   margin      coverage 0.20 above each fill's own threshold (scaling up has none and uses the Eq. 9 coverage), 4% noise,
-              with and without a 10% log-normal error in the spend-based scores; draws, noise and ratio to S2 as in
-              run_threshold_margin.py, whose results the first two fills reproduce; six profile sets.
-  lines       covered lines differ from the rest, no noise; as in run_claim_limits.py (Table S48), which the first two
-              fills reproduce.
+              with and without a 10% log-normal error in the spend-based scores; noise and ratio to S2 as in
+              run_threshold_margin.py; six profile sets.
+  lines       covered lines differ from the rest, no noise; as in run_claim_limits.py (Table S48).
   flat        the same share for every bidder; noise of 4%, or of 4% divided by the root of the covered share, which
               stands for a documented part that holds fewer lines.
   unequal     shares that differ between bidders, 4% noise, all weight draws; also with random line differences.
@@ -59,7 +59,7 @@ def main() -> None:
             w_all = sim.sample_stakeholder_weights(np.random.default_rng(sim.SEED + 101), N, regime)
             for fill in FILLS:
                 t = selection_thresholds(w_all, *prof, "neutral" if fill == "neutral" else "spend")[1]
-                w, p = w_all[t > 0], np.minimum(t[t > 0] + MARGIN, 1.0)[:, None]
+                w, p = w_all, np.minimum(t + MARGIN, 1.0)[:, None]
                 z = np.exp(NOISE * np.random.default_rng(sim.SEED + 103).standard_normal((2, len(w), 5)))
                 err = np.exp(0.10 * np.random.default_rng(sim.SEED + 107).standard_normal((2, len(w), 5))[0])
                 add("margin", "4% noise", fill, outcome(w, prof, p, fill, z), label, regime, mean_coverage=round(float(p.mean()), 3))
@@ -70,16 +70,15 @@ def main() -> None:
     w_all = sim.sample_stakeholder_weights(np.random.default_rng(sim.SEED + 101), N, "Global_Simplex")
     for fill in FILLS:
         best, t = selection_thresholds(w_all, *prof, "neutral" if fill == "neutral" else "spend")
-        k = t > 0
-        w, p = w_all[k], np.minimum(t[k] + MARGIN, 1.0)[:, None]
-        z = np.random.default_rng(sim.SEED + 153).standard_normal((2, k.sum(), 5))
-        cheaper = np.broadcast_to(pi[None, :] < pi[best[k]][:, None], z.shape)
+        w, p = w_all, np.minimum(t + MARGIN, 1.0)[:, None]
+        z = np.random.default_rng(sim.SEED + 153).standard_normal((2, N, 5))
+        cheaper = np.broadcast_to(pi[None, :] < pi[best][:, None], z.shape)
         for name, gap in (("random, SD 10 points", 0.10 * z), ("random, SD 20 points", 0.20 * z),
                           ("cheaper rivals look 20 points better", 0.20 * cheaper)):
             add("lines", name, fill, outcome(w, prof, p, fill, gap=gap, ratio_to_s2=False))
             half = np.full((len(w), 1), 0.5)
             add("lines, 50% coverage", name, fill, outcome(w, prof, half, fill, gap=gap, ratio_to_s2=False))
-        z = np.random.default_rng(sim.SEED + 103).standard_normal((2, k.sum(), 5))
+        z = np.random.default_rng(sim.SEED + 103).standard_normal((2, N, 5))
         for share in (0.05, 0.10, 0.25, 0.50, 0.75, 1.0):
             flat = np.full((len(w), 1), share)
             add("flat, exact data", f"{share:.2f}", fill, outcome(w, prof, flat, fill))
