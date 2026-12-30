@@ -1,0 +1,264 @@
+test,profiles,setting,method,wrong_choice_pct,mean_regret,awards_made_pct
+averages,main,"same lines, cuts SD 0.00, error 0%",spend,48.68,0.0524,
+averages,main,"same lines, cuts SD 0.00, error 0%",neutral,20.45,0.0111,
+averages,main,"same lines, cuts SD 0.00, error 0%",own_lines,0.0,0.0,
+averages,main,"same lines, cuts SD 0.00, error 0%",bidders_mean,2.96,0.0002,
+averages,main,"same lines, cuts SD 0.00, error 10%",spend,49.01,0.0533,
+averages,main,"same lines, cuts SD 0.00, error 10%",neutral,20.61,0.0113,
+averages,main,"same lines, cuts SD 0.00, error 10%",own_lines,0.97,0.0,
+averages,main,"same lines, cuts SD 0.00, error 10%",bidders_mean,2.96,0.0002,
+averages,main,"same lines, cuts SD 0.00, error 20%",spend,49.82,0.056,
+averages,main,"same lines, cuts SD 0.00, error 20%",neutral,21.03,0.0118,
+averages,main,"same lines, cuts SD 0.00, error 20%",own_lines,1.99,0.0001,
+averages,main,"same lines, cuts SD 0.00, error 20%",bidders_mean,2.96,0.0002,
+averages,main,"same lines, cuts SD 0.00, error 30%",spend,51.1,0.0607,
+averages,main,"same lines, cuts SD 0.00, error 30%",neutral,21.75,0.0128,
+averages,main,"same lines, cuts SD 0.00, error 30%",own_lines,3.0,0.0002,
+averages,main,"same lines, cuts SD 0.00, error 30%",bidders_mean,2.96,0.0002,
+averages,main,"same lines, cuts SD 0.00, error 50%",spend,55.25,0.0769,
+averages,main,"same lines, cuts SD 0.00, error 50%",neutral,24.32,0.0163,
+averages,main,"same lines, cuts SD 0.00, error 50%",own_lines,5.69,0.0006,
+averages,main,"same lines, cuts SD 0.00, error 50%",bidders_mean,2.96,0.0002,
+averages,main,"same lines, cuts SD 0.00, all averages 50% too high",spend,70.81,0.1535,
+averages,main,"same lines, cuts SD 0.00, all averages 50% too high",neutral,33.19,0.0325,
+averages,main,"same lines, cuts SD 0.00, all averages 50% too high",own_lines,10.99,0.003,
+averages,main,"same lines, cuts SD 0.00, all averages 50% too high",bidders_mean,2.96,0.0002,
+averages,main,"different lines, cuts SD 0.00, error 0%",spend,51.36,0.0514,
+averages,main,"different lines, cuts SD 0.00, error 0%",neutral,29.9,0.0133,
+averages,main,"different lines, cuts SD 0.00, error 0%",own_lines,0.0,0.0,
+averages,main,"different lines, cuts SD 0.00, error 10%",spend,52.38,0.053,
+averages,main,"different lines, cuts SD 0.00, error 10%",neutral,31.49,0.0141,
+averages,main,"different lines, cuts SD 0.00, error 10%",own_lines,8.37,0.0006,
+averages,main,"different lines, cuts SD 0.00, error 20%",spend,54.72,0.058,
+averages,main,"different lines, cuts SD 0.00, error 20%",neutral,35.17,0.0168,
+averages,main,"different lines, cuts SD 0.00, error 20%",own_lines,15.18,0.002,
+averages,main,"different lines, cuts SD 0.00, error 30%",spend,57.65,0.0657,
+averages,main,"different lines, cuts SD 0.00, error 30%",neutral,39.25,0.0211,
+averages,main,"different lines, cuts SD 0.00, error 30%",own_lines,21.09,0.0041,
+averages,main,"different lines, cuts SD 0.00, error 50%",spend,63.35,0.0868,
+averages,main,"different lines, cuts SD 0.00, error 50%",neutral,47.43,0.034,
+averages,main,"different lines, cuts SD 0.00, error 50%",own_lines,30.81,0.0103,
+averages,main,"different lines, cuts SD 0.00, all averages 50% too high",spend,70.93,0.137,
+averages,main,"different lines, cuts SD 0.00, all averages 50% too high",neutral,47.3,0.0387,
+averages,main,"different lines, cuts SD 0.00, all averages 50% too high",own_lines,10.99,0.003,
+averages,main,"same lines, cuts SD 0.10, error 0%",spend,48.4,0.0538,
+averages,main,"same lines, cuts SD 0.10, error 0%",neutral,25.06,0.0125,
+averages,main,"same lines, cuts SD 0.10, error 0%",own_lines,11.03,0.0013,
+averages,main,"same lines, cuts SD 0.10, error 0%",bidders_mean,12.23,0.0015,
+averages,main,"same lines, cuts SD 0.10, error 10%",spend,48.74,0.0548,
+averages,main,"same lines, cuts SD 0.10, error 10%",neutral,25.18,0.0126,
+averages,main,"same lines, cuts SD 0.10, error 10%",own_lines,11.08,0.0014,
+averages,main,"same lines, cuts SD 0.10, error 10%",bidders_mean,12.23,0.0015,
+averages,main,"same lines, cuts SD 0.10, error 20%",spend,49.53,0.0576,
+averages,main,"same lines, cuts SD 0.10, error 20%",neutral,25.58,0.0133,
+averages,main,"same lines, cuts SD 0.10, error 20%",own_lines,11.41,0.0014,
+averages,main,"same lines, cuts SD 0.10, error 20%",bidders_mean,12.23,0.0015,
+averages,main,"same lines, cuts SD 0.10, error 30%",spend,50.7,0.0619,
+averages,main,"same lines, cuts SD 0.10, error 30%",neutral,26.24,0.0142,
+averages,main,"same lines, cuts SD 0.10, error 30%",own_lines,11.9,0.0015,
+averages,main,"same lines, cuts SD 0.10, error 30%",bidders_mean,12.23,0.0015,
+averages,main,"same lines, cuts SD 0.10, error 50%",spend,54.93,0.0783,
+averages,main,"same lines, cuts SD 0.10, error 50%",neutral,28.33,0.0175,
+averages,main,"same lines, cuts SD 0.10, error 50%",own_lines,13.52,0.0021,
+averages,main,"same lines, cuts SD 0.10, error 50%",bidders_mean,12.23,0.0015,
+averages,main,"same lines, cuts SD 0.10, all averages 50% too high",spend,70.71,0.1537,
+averages,main,"same lines, cuts SD 0.10, all averages 50% too high",neutral,35.97,0.0337,
+averages,main,"same lines, cuts SD 0.10, all averages 50% too high",own_lines,17.75,0.0044,
+averages,main,"same lines, cuts SD 0.10, all averages 50% too high",bidders_mean,12.23,0.0015,
+averages,main,"different lines, cuts SD 0.10, error 0%",spend,51.31,0.0526,
+averages,main,"different lines, cuts SD 0.10, error 0%",neutral,30.6,0.0142,
+averages,main,"different lines, cuts SD 0.10, error 0%",own_lines,11.09,0.0013,
+averages,main,"different lines, cuts SD 0.10, error 10%",spend,52.3,0.0541,
+averages,main,"different lines, cuts SD 0.10, error 10%",neutral,31.91,0.0151,
+averages,main,"different lines, cuts SD 0.10, error 10%",own_lines,12.93,0.0018,
+averages,main,"different lines, cuts SD 0.10, error 20%",spend,54.44,0.059,
+averages,main,"different lines, cuts SD 0.10, error 20%",neutral,35.22,0.0178,
+averages,main,"different lines, cuts SD 0.10, error 20%",own_lines,16.95,0.003,
+averages,main,"different lines, cuts SD 0.10, error 30%",spend,57.32,0.0665,
+averages,main,"different lines, cuts SD 0.10, error 30%",neutral,39.32,0.0221,
+averages,main,"different lines, cuts SD 0.10, error 30%",own_lines,21.69,0.0051,
+averages,main,"different lines, cuts SD 0.10, error 50%",spend,63.11,0.0877,
+averages,main,"different lines, cuts SD 0.10, error 50%",neutral,47.34,0.035,
+averages,main,"different lines, cuts SD 0.10, error 50%",own_lines,30.53,0.0111,
+averages,main,"different lines, cuts SD 0.10, all averages 50% too high",spend,70.83,0.1383,
+averages,main,"different lines, cuts SD 0.10, all averages 50% too high",neutral,47.06,0.0395,
+averages,main,"different lines, cuts SD 0.10, all averages 50% too high",own_lines,17.52,0.0042,
+noise,main,"5% coverage, 4% noise",spend,90.63,0.3448,
+noise,main,"5% coverage, 4% noise",neutral,80.77,0.2307,
+noise,main,"5% coverage, 4% noise",own_lines,38.23,0.0169,
+noise,main,"5% coverage, 10% noise",spend,90.63,0.3443,
+noise,main,"5% coverage, 10% noise",neutral,83.23,0.2303,
+noise,main,"5% coverage, 10% noise",own_lines,57.77,0.06,
+noise,main,"5% coverage, 20% noise",spend,90.64,0.3334,
+noise,main,"5% coverage, 20% noise",neutral,83.92,0.2225,
+noise,main,"5% coverage, 20% noise",own_lines,68.54,0.1013,
+noise,main,"10% coverage, 4% noise",spend,90.63,0.3448,
+noise,main,"10% coverage, 4% noise",neutral,70.92,0.1606,
+noise,main,"10% coverage, 4% noise",own_lines,30.92,0.0096,
+noise,main,"10% coverage, 10% noise",spend,90.63,0.3423,
+noise,main,"10% coverage, 10% noise",neutral,76.07,0.1703,
+noise,main,"10% coverage, 10% noise",own_lines,50.85,0.0398,
+noise,main,"10% coverage, 20% noise",spend,90.58,0.3256,
+noise,main,"10% coverage, 20% noise",neutral,78.83,0.1782,
+noise,main,"10% coverage, 20% noise",own_lines,63.91,0.082,
+noise,main,"25% coverage, 4% noise",spend,90.41,0.3349,
+noise,main,"25% coverage, 4% noise",neutral,49.04,0.0596,
+noise,main,"25% coverage, 4% noise",own_lines,22.34,0.0044,
+noise,main,"25% coverage, 10% noise",spend,89.66,0.3051,
+noise,main,"25% coverage, 10% noise",neutral,59.03,0.0754,
+noise,main,"25% coverage, 10% noise",own_lines,40.76,0.0204,
+noise,main,"25% coverage, 20% noise",spend,88.15,0.2711,
+noise,main,"25% coverage, 20% noise",neutral,66.95,0.1022,
+noise,main,"25% coverage, 20% noise",own_lines,55.5,0.0529,
+noise,main,"50% coverage, 4% noise",spend,50.3,0.0524,
+noise,main,"50% coverage, 4% noise",neutral,28.54,0.0134,
+noise,main,"50% coverage, 4% noise",own_lines,17.16,0.0025,
+noise,main,"50% coverage, 10% noise",spend,59.08,0.0747,
+noise,main,"50% coverage, 10% noise",neutral,41.03,0.0242,
+noise,main,"50% coverage, 10% noise",own_lines,33.2,0.0116,
+noise,main,"50% coverage, 20% noise",spend,67.38,0.1092,
+noise,main,"50% coverage, 20% noise",neutral,53.46,0.049,
+noise,main,"50% coverage, 20% noise",own_lines,48.44,0.0344,
+noise,main,"75% coverage, 4% noise",spend,23.04,0.0065,
+noise,main,"75% coverage, 4% noise",neutral,17.88,0.0033,
+noise,main,"75% coverage, 4% noise",own_lines,14.66,0.0018,
+noise,main,"75% coverage, 10% noise",spend,35.94,0.0156,
+noise,main,"75% coverage, 10% noise",neutral,31.3,0.0105,
+noise,main,"75% coverage, 10% noise",own_lines,29.01,0.0083,
+noise,main,"75% coverage, 20% noise",spend,49.6,0.0389,
+noise,main,"75% coverage, 20% noise",neutral,45.29,0.0287,
+noise,main,"75% coverage, 20% noise",own_lines,43.86,0.0254,
+precision,main,"3 of 40 lines, cuts SD 10 points",no rule,23.04,,100.0
+precision,main,"3 of 40 lines, cuts SD 10 points",1 standard error,13.7,,61.6
+precision,main,"3 of 40 lines, cuts SD 10 points",2 standard errors,9.31,,35.5
+precision,main,"3 of 40 lines, cuts SD 20 points",no rule,34.8,,100.0
+precision,main,"3 of 40 lines, cuts SD 20 points",1 standard error,23.92,,47.1
+precision,main,"3 of 40 lines, cuts SD 20 points",2 standard errors,18.01,,19.9
+precision,main,"3 of 40 lines, cuts SD 20 points, averages 20% wrong",no rule,35.19,,100.0
+precision,main,"3 of 40 lines, cuts SD 20 points, averages 20% wrong",1 standard error,24.08,,46.6
+precision,main,"3 of 40 lines, cuts SD 20 points, averages 20% wrong",2 standard errors,17.68,,19.0
+precision,main,"5 of 40 lines, cuts SD 10 points",no rule,19.24,,100.0
+precision,main,"5 of 40 lines, cuts SD 10 points",1 standard error,9.27,,64.6
+precision,main,"5 of 40 lines, cuts SD 10 points",2 standard errors,4.42,,37.9
+precision,main,"5 of 40 lines, cuts SD 20 points",no rule,29.53,,100.0
+precision,main,"5 of 40 lines, cuts SD 20 points",1 standard error,17.59,,48.9
+precision,main,"5 of 40 lines, cuts SD 20 points",2 standard errors,10.28,,20.2
+precision,main,"5 of 40 lines, cuts SD 20 points, averages 20% wrong",no rule,29.68,,100.0
+precision,main,"5 of 40 lines, cuts SD 20 points, averages 20% wrong",1 standard error,17.74,,48.4
+precision,main,"5 of 40 lines, cuts SD 20 points, averages 20% wrong",2 standard errors,10.33,,19.6
+precision,main,"10 of 40 lines, cuts SD 10 points",no rule,13.75,,100.0
+precision,main,"10 of 40 lines, cuts SD 10 points",1 standard error,5.3,,71.3
+precision,main,"10 of 40 lines, cuts SD 10 points",2 standard errors,1.65,,48.3
+precision,main,"10 of 40 lines, cuts SD 20 points",no rule,21.88,,100.0
+precision,main,"10 of 40 lines, cuts SD 20 points",1 standard error,10.07,,56.2
+precision,main,"10 of 40 lines, cuts SD 20 points",2 standard errors,4.51,,26.7
+precision,main,"10 of 40 lines, cuts SD 20 points, averages 20% wrong",no rule,22.06,,100.0
+precision,main,"10 of 40 lines, cuts SD 20 points, averages 20% wrong",1 standard error,10.22,,55.9
+precision,main,"10 of 40 lines, cuts SD 20 points, averages 20% wrong",2 standard errors,4.55,,26.2
+precision,main,"20 of 40 lines, cuts SD 10 points",no rule,8.74,,100.0
+precision,main,"20 of 40 lines, cuts SD 10 points",1 standard error,2.63,,80.3
+precision,main,"20 of 40 lines, cuts SD 10 points",2 standard errors,0.55,,63.3
+precision,main,"20 of 40 lines, cuts SD 20 points",no rule,13.99,,100.0
+precision,main,"20 of 40 lines, cuts SD 20 points",1 standard error,4.93,,69.0
+precision,main,"20 of 40 lines, cuts SD 20 points",2 standard errors,1.32,,43.5
+precision,main,"20 of 40 lines, cuts SD 20 points, averages 20% wrong",no rule,14.22,,100.0
+precision,main,"20 of 40 lines, cuts SD 20 points, averages 20% wrong",1 standard error,5.01,,68.9
+precision,main,"20 of 40 lines, cuts SD 20 points, averages 20% wrong",2 standard errors,1.34,,43.2
+boundary,main,direct share 10%,own operations read as the whole product,65.24,0.0436,
+boundary,main,direct share 20%,own operations read as the whole product,48.18,0.0266,
+boundary,main,direct share 50%,own operations read as the whole product,19.81,0.0059,
+boundary,main,direct share 80%,own operations read as the whole product,5.86,0.0006,
+boundary,main,direct share 100%,own operations read as the whole product,0.0,0.0,
+noise,random,"5% coverage, 4% noise",spend,63.8,0.107,
+noise,random,"5% coverage, 4% noise",neutral,51.39,0.0614,
+noise,random,"5% coverage, 4% noise",own_lines,30.32,0.0201,
+noise,random,"5% coverage, 10% noise",spend,63.81,0.1074,
+noise,random,"5% coverage, 10% noise",neutral,56.76,0.0796,
+noise,random,"5% coverage, 10% noise",own_lines,53.67,0.0685,
+noise,random,"5% coverage, 20% noise",spend,64.4,0.1095,
+noise,random,"5% coverage, 20% noise",neutral,61.69,0.0976,
+noise,random,"5% coverage, 20% noise",own_lines,66.23,0.1054,
+noise,random,"10% coverage, 4% noise",spend,60.13,0.0932,
+noise,random,"10% coverage, 4% noise",neutral,42.56,0.0396,
+noise,random,"10% coverage, 4% noise",own_lines,22.59,0.0108,
+noise,random,"10% coverage, 10% noise",spend,60.45,0.0952,
+noise,random,"10% coverage, 10% noise",neutral,50.13,0.0593,
+noise,random,"10% coverage, 10% noise",own_lines,45.11,0.0476,
+noise,random,"10% coverage, 20% noise",spend,61.74,0.0998,
+noise,random,"10% coverage, 20% noise",neutral,57.77,0.0843,
+noise,random,"10% coverage, 20% noise",own_lines,60.79,0.0886,
+noise,random,"25% coverage, 4% noise",spend,48.88,0.0576,
+noise,random,"25% coverage, 4% noise",neutral,27.84,0.0153,
+noise,random,"25% coverage, 4% noise",own_lines,15.1,0.0047,
+noise,random,"25% coverage, 10% noise",spend,50.54,0.063,
+noise,random,"25% coverage, 10% noise",neutral,37.44,0.0304,
+noise,random,"25% coverage, 10% noise",own_lines,33.08,0.0243,
+noise,random,"25% coverage, 20% noise",spend,54.46,0.0754,
+noise,random,"25% coverage, 20% noise",neutral,49.5,0.0602,
+noise,random,"25% coverage, 20% noise",own_lines,51.02,0.062,
+noise,random,"50% coverage, 4% noise",spend,29.88,0.0185,
+noise,random,"50% coverage, 4% noise",neutral,15.85,0.0046,
+noise,random,"50% coverage, 4% noise",own_lines,11.0,0.0024,
+noise,random,"50% coverage, 10% noise",spend,34.35,0.0263,
+noise,random,"50% coverage, 10% noise",neutral,26.6,0.0149,
+noise,random,"50% coverage, 10% noise",own_lines,24.84,0.0132,
+noise,random,"50% coverage, 20% noise",spend,43.63,0.0464,
+noise,random,"50% coverage, 20% noise",neutral,41.23,0.0402,
+noise,random,"50% coverage, 20% noise",own_lines,42.15,0.041,
+noise,random,"75% coverage, 4% noise",spend,14.47,0.004,
+noise,random,"75% coverage, 4% noise",neutral,10.08,0.0019,
+noise,random,"75% coverage, 4% noise",own_lines,8.96,0.0016,
+noise,random,"75% coverage, 10% noise",spend,22.88,0.0111,
+noise,random,"75% coverage, 10% noise",neutral,21.11,0.0093,
+noise,random,"75% coverage, 10% noise",own_lines,20.94,0.0092,
+noise,random,"75% coverage, 20% noise",spend,36.4,0.0307,
+noise,random,"75% coverage, 20% noise",neutral,36.17,0.0299,
+noise,random,"75% coverage, 20% noise",own_lines,36.72,0.0304,
+precision,random,"3 of 40 lines, cuts SD 10 points",no rule,14.66,,100.0
+precision,random,"3 of 40 lines, cuts SD 10 points",1 standard error,6.45,,72.6
+precision,random,"3 of 40 lines, cuts SD 10 points",2 standard errors,3.25,,50.7
+precision,random,"3 of 40 lines, cuts SD 20 points",no rule,26.84,,100.0
+precision,random,"3 of 40 lines, cuts SD 20 points",1 standard error,13.91,,54.4
+precision,random,"3 of 40 lines, cuts SD 20 points",2 standard errors,7.71,,27.0
+precision,random,"3 of 40 lines, cuts SD 20 points, averages 20% wrong",no rule,27.09,,100.0
+precision,random,"3 of 40 lines, cuts SD 20 points, averages 20% wrong",1 standard error,14.18,,53.9
+precision,random,"3 of 40 lines, cuts SD 20 points, averages 20% wrong",2 standard errors,7.97,,26.2
+precision,random,"5 of 40 lines, cuts SD 10 points",no rule,11.64,,100.0
+precision,random,"5 of 40 lines, cuts SD 10 points",1 standard error,4.11,,76.3
+precision,random,"5 of 40 lines, cuts SD 10 points",2 standard errors,1.41,,56.5
+precision,random,"5 of 40 lines, cuts SD 20 points",no rule,21.82,,100.0
+precision,random,"5 of 40 lines, cuts SD 20 points",1 standard error,9.29,,59.0
+precision,random,"5 of 40 lines, cuts SD 20 points",2 standard errors,3.61,,31.7
+precision,random,"5 of 40 lines, cuts SD 20 points, averages 20% wrong",no rule,22.11,,100.0
+precision,random,"5 of 40 lines, cuts SD 20 points, averages 20% wrong",1 standard error,9.41,,58.5
+precision,random,"5 of 40 lines, cuts SD 20 points, averages 20% wrong",2 standard errors,3.6,,30.8
+precision,random,"10 of 40 lines, cuts SD 10 points",no rule,7.77,,100.0
+precision,random,"10 of 40 lines, cuts SD 10 points",1 standard error,2.28,,82.3
+precision,random,"10 of 40 lines, cuts SD 10 points",2 standard errors,0.48,,67.0
+precision,random,"10 of 40 lines, cuts SD 20 points",no rule,15.11,,100.0
+precision,random,"10 of 40 lines, cuts SD 20 points",1 standard error,4.91,,68.0
+precision,random,"10 of 40 lines, cuts SD 20 points",2 standard errors,1.38,,43.6
+precision,random,"10 of 40 lines, cuts SD 20 points, averages 20% wrong",no rule,15.2,,100.0
+precision,random,"10 of 40 lines, cuts SD 20 points, averages 20% wrong",1 standard error,4.99,,67.7
+precision,random,"10 of 40 lines, cuts SD 20 points, averages 20% wrong",2 standard errors,1.39,,43.0
+precision,random,"20 of 40 lines, cuts SD 10 points",no rule,4.58,,100.0
+precision,random,"20 of 40 lines, cuts SD 10 points",1 standard error,1.15,,89.1
+precision,random,"20 of 40 lines, cuts SD 10 points",2 standard errors,0.18,,78.7
+precision,random,"20 of 40 lines, cuts SD 20 points",no rule,9.1,,100.0
+precision,random,"20 of 40 lines, cuts SD 20 points",1 standard error,2.56,,79.4
+precision,random,"20 of 40 lines, cuts SD 20 points",2 standard errors,0.48,,61.6
+precision,random,"20 of 40 lines, cuts SD 20 points, averages 20% wrong",no rule,9.25,,100.0
+precision,random,"20 of 40 lines, cuts SD 20 points, averages 20% wrong",1 standard error,2.61,,79.3
+precision,random,"20 of 40 lines, cuts SD 20 points, averages 20% wrong",2 standard errors,0.49,,61.4
+boundary,random,direct share 10%,own operations read as the whole product,38.57,0.01,
+boundary,random,direct share 20%,own operations read as the whole product,26.96,0.0063,
+boundary,random,direct share 50%,own operations read as the whole product,10.92,0.0016,
+boundary,random,direct share 80%,own operations read as the whole product,3.34,0.0002,
+boundary,random,direct share 100%,own operations read as the whole product,0.0,0.0,
+silent,random,one bidder sends no social data,neutral for every bidder,39.32,0.0509,
+silent,random,one bidder sends no social data,worst documented score,13.34,0.0094,
+silent,random,one bidder sends no social data,left out,19.68,0.0161,
+backfire,main,"worker-focused weights; improved supplier chosen in 24.3%, truly best in 100.0%",spend,97.0,,
+backfire,main,"worker-focused weights; improved supplier chosen in 68.9%, truly best in 100.0%",neutral,84.14,,
+backfire,pay_linked,"worker-focused weights; improved supplier chosen in 24.3%, truly best in 86.7%",spend,86.56,,
+backfire,pay_linked,"worker-focused weights; improved supplier chosen in 68.6%, truly best in 86.7%",neutral,68.37,,

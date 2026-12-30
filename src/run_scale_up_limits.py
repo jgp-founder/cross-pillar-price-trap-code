@@ -1,0 +1,207 @@
+"""Limits of scaling up a supplier's own documented lines (Eq. 11; Online Resource 1, Section S22).
+
+  averages   errors in the sector averages of the lines, which the buyer uses for every fill; also the mean of the bidders'
+             own documented impacts in place of a sector average
+  noise      coverage by measurement noise, for the five main profiles and for random profiles
+  precision  a rule that ranks bidders only if the first beats every rival by a multiple of the standard error of the score gap
+  boundary   exact data on suppliers' own operations read as data on the whole product, by direct share
+  silent     one bidder sends no social data, for random profiles
+  backfire   complete footprints and spend-based social scores (as in run_backfire_check.py) for the pay-linked profiles
+  example    a worked example with two bids and five documented lines of ten (illustrative inputs)
+Truth and choices use the scores of run_fill_comparison.py: S2 = 1, no freight, tax or jitter, except "backfire", which uses the
+full simulation. Writes data/sim_scale_up_limits.csv and data/worked_example_scale_up.csv.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import run_lcsa_smaa_simulation as sim  # noqa: E402
+from run_fill_comparison import FILLS, judge  # noqa: E402
+from run_pay_profiles import pay_limits, profile_set  # noqa: E402
+
+N, LINES, SPREAD = 50_000, 20, 0.5
+MAIN = tuple(np.array([s[i] for s in sim.SUPPLIERS])[None, :] for i in (2, 3, 4))
+
+
+def random_profiles(rng, n=N):
+    """Improvements from -30% to +50% and premiums from -12% to +18%, all independent (as in run_claim_limits.py)."""
+    return rng.uniform(-0.3, 0.5, (n, 5)), rng.uniform(-0.3, 0.5, (n, 5)), rng.uniform(-0.12, 0.18, (n, 5))
+
+
+def score(w, e, s, pi):
+    return w[:, [0]] * e + w[:, [1]] * (1 + pi) + w[:, [2]] * s
+
+
+def average_errors(w, sd, same, line_sd, rng, common=0.0):
+    """Half of the lines documented exactly; the buyer's sector averages carry log-normal errors."""
+    n, pi = len(w), MAIN[2]
+    d = np.broadcast_to(rng.random((n, 1 if same else 5, LINES)).argsort(2).argsort(2) < LINES // 2, (n, 5, LINES))
+    true, seen = [], {k: [] for k in (*FILLS, "bidders_mean")}
+    for cut in MAIN[:2]:
+        base = np.exp(SPREAD * rng.standard_normal((n, 1, LINES)))
+        base /= base.mean(2, keepdims=True)
+        used = base * np.exp(sd * rng.standard_normal((n, 1, LINES))) * (1 + common)
+        impact = base * (1 - cut[:, :, None] - line_sd * rng.standard_normal((n, 5, LINES)))
+        own, rest = (d * impact).sum(2), (~d * used).sum(2)
+        true.append(impact.mean(2))
+        # all fills are put on the buyer's scale: the sector average of the whole order, as the buyer sees it
+        whole = used.sum(2)
+        seen["spend"].append((own + rest * (1 + pi)) / whole)
+        seen["neutral"].append((own + rest) / whole)
+        seen["own_lines"].append(own / (d * used).sum(2))
+        seen["bidders_mean"].append(own / own.mean(1, keepdims=True))
+    return {k: judge(w, score(w, *v, pi), score(w, *true, pi)) for k, v in seen.items() if same or k != "bidders_mean"}
+
+
+def noisy(w, prof, p, sd, z):
+    alpha, beta, pi = prof
+    e, s = ((1 - c) * np.exp(sd / np.sqrt(p) * x) for c, x in zip((alpha, beta), z))
+    true = score(w, 1 - alpha, 1 - beta, pi)
+    fill = {"spend": 1 + pi, "neutral": 1.0}
+    return {k: judge(w, score(w, e, s, pi) if k == "own_lines" else score(w, p * e + (1 - p) * fill[k], p * s + (1 - p) * fill[k], pi), true)
+            for k in FILLS}
+
+
+def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0):
+    """Wrong choices with no rule and among the awards made when the first must beat every rival by k standard errors.
+
+    The buyer chooses the lines. The standard error is the usual linearised one for a ratio, applied to the difference of two
+    bidders' scores, with the finite-population correction 1 - documented/lines.
+    """
+    n, pi = len(w), prof[2]
+    ratio, resid, true = [], 0.0, []
+    for cut, weight in zip(prof[:2], (w[:, [0], None], w[:, [2], None])):
+        base = np.exp(SPREAD * rng.standard_normal((n, 1, lines)))
+        impact = base * (1 - cut[:, :, None] - line_sd * rng.standard_normal((n, 5, lines)))
+        true.append(impact.sum(2) / base.sum(2))
+        b, x = (base * np.exp(average_sd * rng.standard_normal(base.shape)))[..., :documented], impact[..., :documented]  # lines are exchangeable
+        r = x.sum(2) / b.sum(2)
+        ratio.append(r)
+        resid = resid + weight * (x - r[:, :, None] * b) / b.sum(2, keepdims=True)
+    seen, truth, row = score(w, *ratio, pi), score(w, *true, pi), np.arange(n)
+    pick = seen.argmin(1)
+    gap = seen - seen[row, pick][:, None]
+    diff = resid - resid[row, pick][:, None, :]
+    se = np.sqrt(documented * (1 - documented / lines) * diff.var(2, ddof=1))
+    wrong = pick != truth.argmin(1)
+    out = {"no rule": (100 * wrong.mean(), 100.0)}
+    for k in (1, 2):
+        rival = np.ones_like(gap, bool)
+        rival[row, pick] = False
+        clear = ((gap > k * se) | ~rival).all(1)
+        out[f"{k} standard error{'s' if k > 1 else ''}"] = (100 * wrong[clear].mean(), 100 * clear.mean())
+    return out
+
+
+def silent(w, prof, rng):
+    alpha, beta, pi = prof
+    row, i = np.arange(len(w)), rng.integers(0, 5, len(w))
+    true, known = score(w, 1 - alpha, 1 - beta, pi), w[:, [0]] * (1 - alpha) + w[:, [1]] * (1 + pi)
+    others = 1 - beta.copy()
+    others[row, i] = -np.inf
+    worst = 1 - beta.copy()
+    worst[row, i] = others.max(1)
+    out = true.copy()
+    out[row, i] = np.inf
+    return {"neutral for every bidder": judge(w, known + w[:, [2]], true),
+            "worst documented score": judge(w, known + w[:, [2]] * worst, true), "left out": judge(w, out, true)}
+
+
+def backfire():
+    exio, keep, rows = pd.read_csv(sim.EXIO_CSV), sim.SUPPLIERS, []
+    limits = pay_limits(exio)
+    try:
+        for name in ("main", "pay_linked"):
+            rng = np.random.default_rng(sim.SEED)
+            for arch in sim.ARCHETYPES:
+                sim.SUPPLIERS = profile_set(name, limits[arch])
+                mats = sim.simulate_archetype(rng, exio, "WA", arch, n_trials=5_000, tier05_acc=0.88, pQ_override=1.0, pL_override=0.0)
+                w = sim.sample_stakeholder_weights(rng, 5_000, "Worker_MSME_Advocate")
+                env, cost, social = mats["Tier2_UBL_Quantity"]
+                best = sim.evaluate_smaa_winners(*mats["Truth"], w)
+                for k, s in (("spend", social), ("neutral", np.ones_like(social))):
+                    pick = sim.evaluate_smaa_winners(env, cost, s, w)
+                    rows.append((name, arch, k, 100 * np.mean(pick >= 2), 100 * np.mean(best >= 2), 100 * np.mean(pick != best)))
+    finally:
+        sim.SUPPLIERS = keep
+    return pd.DataFrame(rows, columns=["profiles", "group", "fill", "improved", "improved_true", "wrong"])
+
+
+def worked_example() -> pd.DataFrame:
+    """Two bids for ten lines; the buyer asks for data on lines 1-5. Sector averages are quantity times a factor per unit."""
+    avg = {"E": np.array([4000.0, 2500, 1500, 1200, 800]), "H": np.array([120.0, 200, 80, 60, 40])}
+    bids = {"A": (100.0, [4300.0, 2400, 1700, 1150, 850], [125.0, 190, 95, 60, 40]),
+            "B": (110.0, [3000.0, 1600, 1150, 750, 600], [80.0, 150, 50, 45, 30])}
+    w, rows, z = {"E": 0.3, "C": 0.4, "H": 0.3}, [], {}
+    mean_h = {k: np.mean([np.sum(bids[b][i]) for b in bids]) for i, k in ((1, "E"), (2, "H"))}
+    for name, (price, e, h) in bids.items():
+        ratio, z[name] = {}, 0.0
+        for key, x in (("E", np.array(e)), ("H", np.array(h))):
+            b = avg[key]
+            ratio[key] = x.sum() / b.sum()
+            z[name] = z[name] + w[key] * (x - ratio[key] * b) / b.sum()
+        rows.append({"bid": name, "price_eur": price, "emissions_kg": sum(e), "hours": sum(h),
+                     "emissions_ratio": ratio["E"], "hours_ratio": ratio["H"],
+                     "score": w["E"] * ratio["E"] + w["C"] * price / 100 + w["H"] * ratio["H"],
+                     "score_with_bidders_mean": w["E"] * sum(e) / mean_h["E"] + w["C"] * price / 100 + w["H"] * sum(h) / mean_h["H"]})
+    d = z["A"] - z["B"]
+    df = pd.DataFrame(rows)
+    df["gap"] = df.score.max() - df.score.min()
+    df["standard_error_of_gap"] = float(np.sqrt(5 * (1 - 5 / 10) * d.var(ddof=1)))
+    return df.round(4)
+
+
+def main() -> None:
+    rows = []
+
+    def add(test, profiles, setting, method, wrong, regret=np.nan, decided=np.nan):
+        rows.append({"test": test, "profiles": profiles, "setting": setting, "method": method, "wrong_choice_pct": round(wrong, 2),
+                     "mean_regret": round(regret, 4), "awards_made_pct": round(decided, 1)})
+
+    w = sim.sample_stakeholder_weights(np.random.default_rng(sim.SEED + 101), N, "Global_Simplex")
+    for line_sd in (0.0, 0.10):
+        for same in (True, False):
+            for sd, common in ((0.0, 0.0), (0.1, 0.0), (0.2, 0.0), (0.3, 0.0), (0.5, 0.0), (0.0, 0.5)):
+                label = f"{'same' if same else 'different'} lines, cuts SD {line_sd:.2f}, " + ("all averages 50% too high" if common else f"error {sd:.0%}")
+                for k, r in average_errors(w, sd, same, line_sd, np.random.default_rng(sim.SEED + 211), common).items():
+                    add("averages", "main", label, k, *r)
+    z = np.random.default_rng(sim.SEED + 212).standard_normal((2, N, 5))
+    rand = random_profiles(np.random.default_rng(sim.SEED + 213))
+    for name, prof in (("main", MAIN), ("random", rand)):
+        for p in (0.05, 0.10, 0.25, 0.50, 0.75):
+            for sd in (0.04, 0.10, 0.20):
+                for k, r in noisy(w, prof, p, sd, z).items():
+                    add("noise", name, f"{p:.0%} coverage, {sd:.0%} noise", k, *r)
+        for m in (3, 5, 10, 20):
+            for label, sd, avg in (("cuts SD 10 points", 0.10, 0.0), ("cuts SD 20 points", 0.20, 0.0), ("cuts SD 20 points, averages 20% wrong", 0.20, 0.2)):
+                for k, (wrong, decided) in precision(w, prof, m, 40, sd, np.random.default_rng(sim.SEED + 214), avg).items():
+                    add("precision", name, f"{m} of 40 lines, {label}", k, wrong, decided=decided)
+        alpha, beta, pi = prof
+        for theta in (0.1, 0.2, 0.5, 0.8, 1.0):
+            true = score(w, 1 - theta * alpha, 1 - theta * beta, pi)
+            add("boundary", name, f"direct share {theta:.0%}", "own operations read as the whole product", *judge(w, score(w, 1 - alpha, 1 - beta, pi), true))
+    for k, r in silent(w, rand, np.random.default_rng(sim.SEED + 215)).items():
+        add("silent", "random", "one bidder sends no social data", k, *r)
+    b = backfire()
+    for (name, fill), d in b.groupby(["profiles", "fill"], sort=False):
+        add("backfire", name, f"worker-focused weights; improved supplier chosen in {d.improved.mean():.1f}%, truly best in {d.improved_true.mean():.1f}%",
+            fill, d.wrong.mean())
+    df = pd.DataFrame(rows)
+    exact = df[(df.test == "averages") & df.setting.str.endswith("cuts SD 0.00, error 0%") & (df.method == "own_lines")]
+    assert len(exact) == 2 and (exact.wrong_choice_pct == 0).all(), "exact averages and equal cuts must return the true choice"
+    df.to_csv(sim.DATA_DIR / "sim_scale_up_limits.csv", index=False)
+    ex = worked_example()
+    ex.to_csv(sim.DATA_DIR / "worked_example_scale_up.csv", index=False)
+    print(ex.to_string(index=False))
+    df["v"] = df.wrong_choice_pct.map("{:.1f}".format) + np.where(df.awards_made_pct.notna(), " of " + df.awards_made_pct.astype(str), "")
+    for t, d in df.groupby("test", sort=False):
+        print(t, d.pivot_table(index=["profiles", "setting"], columns="method", values="v", aggfunc="first", sort=False).to_string(), sep="\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -94,6 +94,9 @@ def run_period(args: tuple[str, str]) -> list[dict]:
                 own = g(pay / (line * median)) / ref
                 for f, s in zip(FILLS, (share * own + (1 - share) * cost, share * own + 1 - share, own)):
                     res.setdefault((t, f), []).append(judge(s))
+                known = own / own.mean(1, keepdims=True)  # reference a buyer has: the mean documented score
+                for f, s in zip(FILLS, (share * known + (1 - share) * cost, share * known + 1 - share, known)):
+                    res.setdefault((t, f + ", mean documented score as reference"), []).append(judge(s))
         res = {k: np.array(v) for k, v in res.items()}
         for group, keep in groups.items():
             o = pd.factorize(office[keep])[0]
