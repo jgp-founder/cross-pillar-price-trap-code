@@ -1,17 +1,19 @@
-"""Three ways of filling the gaps in partial supplier data (Section 3.3; Online Resource 1, Section S21).
+"""Three ways of filling the gaps in partial supplier data (Section 3.3; Online Resource 1, Section S10).
 
 Every row uses all weight draws; where the cheapest supplier is truly best the Eq. (9) threshold is zero.
 Uncovered lines are scored (1) from spending (Eq. 9), (2) with the same neutral score for every bidder, or (3) by scaling up
-the supplier's own covered lines (Proposition 4, Section S1.6). The five profiles are compared without freight, tax or jitter.
+the supplier's own covered lines (Proposition 4, Section S2.6). The five profiles are compared without freight, tax or jitter.
   margin      coverage 0.20 above each fill's own threshold (scaling up has none and uses the Eq. 9 coverage), 4% noise,
               with and without a 10% log-normal error in the spend-based scores; noise and ratio to S2 as in
               run_threshold_margin.py; six profile sets.
-  lines       covered lines differ from the rest, no noise; as in run_claim_limits.py (Table S48).
+  lines       covered lines differ from the rest, no noise; as in run_claim_limits.py (Table S42).
   flat        the same share for every bidder; noise of 4%, or of 4% divided by the root of the covered share, which
               stands for a documented part that holds fewer lines.
   unequal     shares that differ between bidders, 4% noise, all weight draws; also with random line differences.
   mix         an order of 20 lines with equal spend whose sector-average impacts differ (log-normal); every bidder documents
-              half the lines, the same or its own; no noise. Scaling up divides by the sector average of the same lines
+              half the lines, the same or its own; no noise. Every fill knows the sector averages of the lines: undocumented lines
+              count as their sector average (neutral) or that times the bidder's price ratio (spending). Scaling up divides by the
+              sector average of the documented lines
               ("own_lines", Eq. 11) or by the documented share of spend ("own_lines_spend_share").
   silent      one bidder sends no social data, all other data are exact and complete. The silent bidder's gap is filled
               with a neutral score for every bidder, with the worst documented score, or by leaving it out.
@@ -68,8 +70,9 @@ def mixed_order(w, prof, spread, line_sd, same_lines, rng, lines=20) -> dict[str
         impact = base * (1 - cut[None, :, None] - line_sd * rng.standard_normal((n, 5, lines)))
         own = (documented * impact).sum(axis=2)
         true.append(impact.mean(axis=2))
-        ratios["spend"].append(own / lines + 0.5 * (1 + pi))
-        ratios["neutral"].append(own / lines + 0.5)
+        rest = (~documented * base).sum(axis=2)  # every fill uses the sector averages of the lines it has to fill
+        ratios["spend"].append((own + rest * (1 + pi)) / lines)
+        ratios["neutral"].append((own + rest) / lines)
         ratios["own_lines"].append(own / (documented * base).sum(axis=2))
         ratios["own_lines_spend_share"].append(own / lines / 0.5)
 

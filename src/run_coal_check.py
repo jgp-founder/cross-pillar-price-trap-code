@@ -1,4 +1,4 @@
-"""Observed check: is the cheapest coal mine supplying a power plant also the best one? (Online Resource 1, Section S10)
+"""Observed check: is the cheapest coal mine supplying a power plant also the best one? (Online Resource 1, Section S9)
 
 Mines are compared when they deliver to the same plant in the same month and share a coal region and mine type
 (surface or underground). For each comparison the script asks whether the cheapest mine (delivered price per unit

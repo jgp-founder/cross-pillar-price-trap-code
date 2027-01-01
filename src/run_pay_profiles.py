@@ -1,6 +1,6 @@
-"""Supplier profiles whose social changes come from pay (Section 3.3, Table 3; Online Resource 1, Section S20).
+"""Supplier profiles whose social changes come from pay (Section 3.3, Table 3; Online Resource 1, Section S4).
 
-The main profiles cut hours at risk of low pay by up to 46%. Under the sector indicator (Section S4) pay acts on
+The main profiles cut hours at risk of low pay by up to 46%. Under the sector indicator (Section S3) pay acts on
 low-skilled hours only, so pay alone cannot deliver that. Two further profile sets test whether the results need it:
   pay_capped  the social changes of S1, S4 and S5 are limited to what pay alone can do in each product group;
   pay_linked  social change and price both follow from pay. S2 pays 60% of the living wage, S1 pays 25% less than S2,

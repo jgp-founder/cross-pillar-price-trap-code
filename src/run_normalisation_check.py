@@ -1,4 +1,4 @@
-"""Table 2 of the main text under other ways of scaling scores (Online Resource 1, Section S21).
+"""Table 2 of the main text under other ways of scaling scores (Online Resource 1, Section S8).
 
 Truth and every data level are rescaled in the same way, then weighted and compared:
   ratio_to_conventional  divided by S2 (Table 2; reproduces its wrong-choice column)

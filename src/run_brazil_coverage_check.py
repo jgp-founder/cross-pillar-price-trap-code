@@ -1,4 +1,4 @@
-"""Does the lowest recorded cost pick the right contractor once hours and pay are known? (Online Resource 1, Section S20)
+"""Does the lowest recorded cost pick the right contractor once hours and pay are known? (Online Resource 1, Section S9)
 
 Applies the cost and social scores of Section 2 to the contractors of run_brazil_pay_check.py: same occupation, weekly
 hours and agency office, supplier medians. The service is one worker-month, so hours are equal by construction and the

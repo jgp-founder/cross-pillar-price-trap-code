@@ -1,4 +1,4 @@
-"""Tier 1 errors when the link between price and performance changes (Section 3.2; Online Resource 1, Section S9).
+"""Tier 1 errors when the link between price and performance changes (Section 3.2; Online Resource 1, Section S6).
 
 Tier 1 always picks the cheapest supplier, so Eq. (3) makes its error rate the share of choices in which the
 cheapest supplier is not truly best. Each scenario changes supplier premiums only; improvements stay as in the

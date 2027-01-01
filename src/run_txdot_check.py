@@ -1,4 +1,4 @@
-"""Observed check: bid prices against bidders' wage-violation and injury records (Online Resource 1, Section S10).
+"""Observed check: bid prices against bidders' wage-violation and injury records (Online Resource 1, Section S9).
 
 Not part of run_all.py, because the federal files must be downloaded by hand (osha.gov refuses automated
 downloads). Put these three ZIP files in one folder and run  python src/run_txdot_check.py <folder>

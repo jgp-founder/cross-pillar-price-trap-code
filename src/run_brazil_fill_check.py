@@ -1,4 +1,4 @@
-"""Do the three ways of filling gaps pick the right contractor when only some workers are documented? (Section S21)
+"""Do the three ways of filling gaps pick the right contractor when only some workers are documented? (Section S10)
 
 Uses the comparisons of run_brazil_pay_check.py (same occupation, weekly hours and agency office) and the scores of
 run_brazil_coverage_check.py: recorded cost and g(r), hours equal, no emissions, weights uniform over all splits between

@@ -1,4 +1,4 @@
-"""Limits of scaling up a supplier's own documented lines (Eq. 11; Online Resource 1, Section S22).
+"""Limits of scaling up a supplier's own documented lines (Eq. 11; Online Resource 1, Section S10).
 
   averages   errors in the sector averages of the lines, which the buyer uses for every fill; also the mean of the bidders'
              own documented impacts in place of a sector average
@@ -6,6 +6,7 @@
   precision  a rule that ranks bidders only if the first beats every rival by a multiple of the standard error of the score gap
   boundary   exact data on suppliers' own operations read as data on the whole product, by direct share
   silent     one bidder sends no social data, for random profiles
+  choice     bidders with the worst social scores choose silence and receive the worst documented score
   backfire   complete footprints and spend-based social scores (as in run_backfire_check.py) for the pay-linked profiles
   example    a worked example with two bids and five documented lines of ten (illustrative inputs)
 Truth and choices use the scores of run_fill_comparison.py: S2 = 1, no freight, tax or jitter, except "backfire", which uses the
@@ -112,6 +113,18 @@ def silent(w, prof, rng):
             "worst documented score": judge(w, known + w[:, [2]] * worst, true), "left out": judge(w, out, true)}
 
 
+def silent_by_choice(w, prof, movers):
+    """The `movers` bidders with the worst social scores stay silent and get the worst score that is still documented.
+
+    The worst documented bidder never scores worse by falling silent, because it then gets the next-worst score. With four of five
+    bidders silent, all five carry the best bidder's score, which is a neutral score.
+    """
+    alpha, beta, pi = (np.broadcast_to(x, (len(w), 5)) for x in prof)
+    social = 1 - beta
+    worst_documented = -np.sort(-social, axis=1)[:, [movers]]
+    return judge(w, score(w, 1 - alpha, np.minimum(social, worst_documented), pi), score(w, 1 - alpha, social, pi))
+
+
 def backfire():
     exio, keep, rows = pd.read_csv(sim.EXIO_CSV), sim.SUPPLIERS, []
     limits = pay_limits(exio)
@@ -187,6 +200,9 @@ def main() -> None:
             add("boundary", name, f"direct share {theta:.0%}", "own operations read as the whole product", *judge(w, score(w, 1 - alpha, 1 - beta, pi), true))
     for k, r in silent(w, rand, np.random.default_rng(sim.SEED + 215)).items():
         add("silent", "random", "one bidder sends no social data", k, *r)
+    for name, prof in (("main", MAIN), ("random", rand)):
+        for movers in range(5):
+            add("choice", name, f"{movers} worst bidders silent", "worst documented score", *silent_by_choice(w, prof, movers))
     b = backfire()
     for (name, fill), d in b.groupby(["profiles", "fill"], sort=False):
         add("backfire", name, f"worker-focused weights; improved supplier chosen in {d.improved.mean():.1f}%, truly best in {d.improved_true.mean():.1f}%",

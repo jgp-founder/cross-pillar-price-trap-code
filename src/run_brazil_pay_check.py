@@ -1,4 +1,4 @@
-"""Observed check: does the cheapest supplier of outsourced labour pay its workers the least? (Online Resource 1, Section S10)
+"""Observed check: does the cheapest supplier of outsourced labour pay its workers the least? (Online Resource 1, Section S9)
 
 Brazil's federal agencies report the monthly salary and total monthly cost of every outsourced worker. Suppliers are
 compared when they provide the same occupation at the same weekly hours to the same agency office. Pay and cost are

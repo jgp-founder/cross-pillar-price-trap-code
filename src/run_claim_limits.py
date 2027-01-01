@@ -1,4 +1,4 @@
-"""Limits of the headline results (main text Sections 3.2-3.3 and 4.1; Online Resource 1, Section S21).
+"""Limits of the headline results (main text Sections 3.2-3.3 and 4.1; Online Resource 1, Sections S8 and S11).
 
 Seven checks on the five main profiles unless stated otherwise:
 1. cost_weight: Tier 1 wrong choices by cost weight, full simulator (four product groups, all weights).
@@ -14,7 +14,7 @@ Seven checks on the five main profiles unless stated otherwise:
 6. normalization: wrong choices just above Eq. (9), and 0.20 above, when scores are divided by the best bidder, scaled
    min-max or divided by the vector norm instead of by a fixed reference. The truth uses the same scaling. No noise.
 7. hydrogen: who wins the published hydrogen case under different ways of combining the 23 PSILCA rows (same 10,000
-   weight draws as Table S40).
+   weight draws as Table S55).
 Writes data/sim_claim_limits.csv (one row per result).
 """
 from __future__ import annotations

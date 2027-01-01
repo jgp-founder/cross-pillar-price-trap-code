@@ -1,10 +1,10 @@
 """Generate publication-grade, colour-blind-safe figures (vector PDF + 600-DPI PNG).
 
 Figures produced (manuscript number in brackets):
-  - figures/fig1_rec20_audit_and_exiobase_space.{pdf,png} [Fig. S1]
+  - figures/fig1_rec20_audit_and_exiobase_space.{pdf,png} [Fig. S3]
   - figures/fig2_ai_paradox_and_social_backfire.{pdf,png} [Fig. 1]
-  - figures/fig3_ternary_smaa_simplex.{pdf,png} [Fig. S2]
-  - figures/fig4_completeness_surface_and_regions.{pdf,png} [Fig. S3]
+  - figures/fig3_ternary_smaa_simplex.{pdf,png} [Fig. S1]
+  - figures/fig4_completeness_surface_and_regions.{pdf,png} [Fig. S2]
 """
 from __future__ import annotations
 
