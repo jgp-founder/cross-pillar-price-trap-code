@@ -368,6 +368,154 @@ choice,random,1 worst bidders silent,worst documented score,2.09,0.0008,
 choice,random,2 worst bidders silent,worst documented score,7.93,0.0048,
 choice,random,3 worst bidders silent,worst documented score,20.12,0.0185,
 choice,random,4 worst bidders silent,worst documented score,39.32,0.0509,
+upstream,main,"direct share 20%, upstream SD 5%",spend,58.63,0.0461,
+upstream,main,"direct share 20%, upstream SD 5%",rule,35.9,0.01,
+upstream,main,"direct share 20%, upstream SD 10%",spend,62.47,0.0642,
+upstream,main,"direct share 20%, upstream SD 10%",rule,47.83,0.0281,
+upstream,main,"direct share 20%, upstream SD 20%",spend,66.53,0.1076,
+upstream,main,"direct share 20%, upstream SD 20%",rule,58.24,0.0716,
+outsourced,main,"direct share 20%, up to 25% of own work outsourced",spend,49.32,0.0295,
+outsourced,main,"direct share 20%, up to 25% of own work outsourced",rule,29.22,0.0028,
+outsourced,main,"direct share 20%, up to 50% of own work outsourced",spend,45.83,0.024,
+outsourced,main,"direct share 20%, up to 50% of own work outsourced",rule,45.46,0.0081,
+upstream,main,"direct share 50%, upstream SD 5%",spend,79.2,0.144,
+upstream,main,"direct share 50%, upstream SD 5%",rule,20.02,0.0029,
+upstream,main,"direct share 50%, upstream SD 10%",spend,80.26,0.1504,
+upstream,main,"direct share 50%, upstream SD 10%",rule,31.66,0.0092,
+upstream,main,"direct share 50%, upstream SD 20%",spend,81.7,0.1687,
+upstream,main,"direct share 50%, upstream SD 20%",rule,45.06,0.0275,
+outsourced,main,"direct share 50%, up to 25% of own work outsourced",spend,75.27,0.1187,
+outsourced,main,"direct share 50%, up to 25% of own work outsourced",rule,40.07,0.0084,
+outsourced,main,"direct share 50%, up to 50% of own work outsourced",spend,71.88,0.0991,
+outsourced,main,"direct share 50%, up to 50% of own work outsourced",rule,63.48,0.0254,
+upstream,main,"direct share 80%, upstream SD 5%",spend,87.61,0.262,
+upstream,main,"direct share 80%, upstream SD 5%",rule,6.76,0.0004,
+upstream,main,"direct share 80%, upstream SD 10%",spend,87.75,0.263,
+upstream,main,"direct share 80%, upstream SD 10%",rule,12.42,0.0014,
+upstream,main,"direct share 80%, upstream SD 20%",spend,88.14,0.2663,
+upstream,main,"direct share 80%, upstream SD 20%",rule,20.92,0.0047,
+outsourced,main,"direct share 80%, up to 25% of own work outsourced",spend,85.41,0.223,
+outsourced,main,"direct share 80%, up to 25% of own work outsourced",rule,42.65,0.0136,
+outsourced,main,"direct share 80%, up to 50% of own work outsourced",spend,83.04,0.1886,
+outsourced,main,"direct share 80%, up to 50% of own work outsourced",rule,69.71,0.0425,
+shared,main,"10 of 40 lines, cuts SD 10 points, shared error 5%",no rule,18.68,,100.0
+shared,main,"10 of 40 lines, cuts SD 10 points, shared error 5%",1 standard error,10.92,,73.3
+shared,main,"10 of 40 lines, cuts SD 10 points, shared error 5%",2 standard errors,5.57,,50.4
+shared,main,"10 of 40 lines, cuts SD 10 points, shared error 5%",2 standard errors with the shared error,1.75,,29.9
+shared,main,"10 of 40 lines, cuts SD 10 points, shared error 10%",no rule,27.17,,100.0
+shared,main,"10 of 40 lines, cuts SD 10 points, shared error 10%",1 standard error,21.11,,76.2
+shared,main,"10 of 40 lines, cuts SD 10 points, shared error 10%",2 standard errors,15.73,,55.5
+shared,main,"10 of 40 lines, cuts SD 10 points, shared error 10%",2 standard errors with the shared error,3.47,,13.6
+shared,main,"10 of 40 lines, cuts SD 20 points, shared error 5%",no rule,24.42,,100.0
+shared,main,"10 of 40 lines, cuts SD 20 points, shared error 5%",1 standard error,12.95,,57.6
+shared,main,"10 of 40 lines, cuts SD 20 points, shared error 5%",2 standard errors,6.55,,28.3
+shared,main,"10 of 40 lines, cuts SD 20 points, shared error 5%",2 standard errors with the shared error,4.51,,20.5
+shared,main,"10 of 40 lines, cuts SD 20 points, shared error 10%",no rule,29.69,,100.0
+shared,main,"10 of 40 lines, cuts SD 20 points, shared error 10%",1 standard error,19.78,,60.2
+shared,main,"10 of 40 lines, cuts SD 20 points, shared error 10%",2 standard errors,12.38,,32.1
+shared,main,"10 of 40 lines, cuts SD 20 points, shared error 10%",2 standard errors with the shared error,4.67,,12.3
+shared,main,"20 of 40 lines, cuts SD 10 points, shared error 5%",no rule,16.29,,100.0
+shared,main,"20 of 40 lines, cuts SD 10 points, shared error 5%",1 standard error,10.62,,82.6
+shared,main,"20 of 40 lines, cuts SD 10 points, shared error 5%",2 standard errors,6.46,,66.6
+shared,main,"20 of 40 lines, cuts SD 10 points, shared error 5%",2 standard errors with the shared error,1.06,,35.5
+shared,main,"20 of 40 lines, cuts SD 10 points, shared error 10%",no rule,26.09,,100.0
+shared,main,"20 of 40 lines, cuts SD 10 points, shared error 10%",1 standard error,21.95,,85.0
+shared,main,"20 of 40 lines, cuts SD 10 points, shared error 10%",2 standard errors,18.25,,70.8
+shared,main,"20 of 40 lines, cuts SD 10 points, shared error 10%",2 standard errors with the shared error,3.03,,14.4
+shared,main,"20 of 40 lines, cuts SD 20 points, shared error 5%",no rule,18.45,,100.0
+shared,main,"20 of 40 lines, cuts SD 20 points, shared error 5%",1 standard error,9.53,,70.5
+shared,main,"20 of 40 lines, cuts SD 20 points, shared error 5%",2 standard errors,4.16,,45.4
+shared,main,"20 of 40 lines, cuts SD 20 points, shared error 5%",2 standard errors with the shared error,1.58,,29.3
+shared,main,"20 of 40 lines, cuts SD 20 points, shared error 10%",no rule,26.37,,100.0
+shared,main,"20 of 40 lines, cuts SD 20 points, shared error 10%",1 standard error,19.05,,73.1
+shared,main,"20 of 40 lines, cuts SD 20 points, shared error 10%",2 standard errors,12.95,,50.1
+shared,main,"20 of 40 lines, cuts SD 20 points, shared error 10%",2 standard errors with the shared error,2.94,,14.5
+scale,main,kappa 0.5,own_lines,16.1,0.0042,
+scale,main,kappa 0.5,bidders_mean_social,2.92,0.0001,
+scale,main,kappa 0.8,own_lines,4.8,0.0003,
+scale,main,kappa 0.8,bidders_mean_social,2.92,0.0001,
+scale,main,kappa 1.0,own_lines,0.0,0.0,
+scale,main,kappa 1.0,bidders_mean_social,2.92,0.0001,
+scale,main,kappa 1.2,own_lines,3.88,0.0002,
+scale,main,kappa 1.2,bidders_mean_social,2.92,0.0001,
+scale,main,kappa 1.5,own_lines,8.19,0.0008,
+scale,main,kappa 1.5,bidders_mean_social,2.92,0.0001,
+scale,main,kappa 2.0,own_lines,13.61,0.0022,
+scale,main,kappa 2.0,bidders_mean_social,2.92,0.0001,
+upstream,random,"direct share 20%, upstream SD 5%",spend,50.49,0.024,
+upstream,random,"direct share 20%, upstream SD 5%",rule,29.82,0.0073,
+upstream,random,"direct share 20%, upstream SD 10%",spend,56.41,0.0405,
+upstream,random,"direct share 20%, upstream SD 10%",rule,45.16,0.0237,
+upstream,random,"direct share 20%, upstream SD 20%",spend,63.89,0.0827,
+upstream,random,"direct share 20%, upstream SD 20%",rule,58.5,0.0658,
+outsourced,random,"direct share 20%, up to 25% of own work outsourced",spend,44.82,0.014,
+outsourced,random,"direct share 20%, up to 25% of own work outsourced",rule,18.06,0.0018,
+outsourced,random,"direct share 20%, up to 50% of own work outsourced",spend,42.97,0.0117,
+outsourced,random,"direct share 20%, up to 50% of own work outsourced",rule,35.74,0.0069,
+upstream,random,"direct share 50%, upstream SD 5%",spend,60.09,0.0552,
+upstream,random,"direct share 50%, upstream SD 5%",rule,11.37,0.0015,
+upstream,random,"direct share 50%, upstream SD 10%",spend,60.85,0.0597,
+upstream,random,"direct share 50%, upstream SD 10%",rule,21.39,0.0059,
+upstream,random,"direct share 50%, upstream SD 20%",spend,62.95,0.0752,
+upstream,random,"direct share 50%, upstream SD 20%",rule,36.43,0.0213,
+outsourced,random,"direct share 50%, up to 25% of own work outsourced",spend,58.25,0.046,
+outsourced,random,"direct share 50%, up to 25% of own work outsourced",rule,22.83,0.0054,
+outsourced,random,"direct share 50%, up to 50% of own work outsourced",spend,56.61,0.0394,
+outsourced,random,"direct share 50%, up to 50% of own work outsourced",rule,45.62,0.0207,
+upstream,random,"direct share 80%, upstream SD 5%",spend,65.27,0.0943,
+upstream,random,"direct share 80%, upstream SD 5%",rule,3.2,0.0002,
+upstream,random,"direct share 80%, upstream SD 10%",spend,65.31,0.0948,
+upstream,random,"direct share 80%, upstream SD 10%",rule,6.23,0.0007,
+upstream,random,"direct share 80%, upstream SD 20%",spend,65.61,0.0967,
+upstream,random,"direct share 80%, upstream SD 20%",rule,12.41,0.0026,
+outsourced,random,"direct share 80%, up to 25% of own work outsourced",spend,64.1,0.0812,
+outsourced,random,"direct share 80%, up to 25% of own work outsourced",rule,24.89,0.0091,
+outsourced,random,"direct share 80%, up to 50% of own work outsourced",spend,62.73,0.0701,
+outsourced,random,"direct share 80%, up to 50% of own work outsourced",rule,49.78,0.0352,
+shared,random,"10 of 40 lines, cuts SD 10 points, shared error 5%",no rule,12.3,,100.0
+shared,random,"10 of 40 lines, cuts SD 10 points, shared error 5%",1 standard error,6.29,,82.8
+shared,random,"10 of 40 lines, cuts SD 10 points, shared error 5%",2 standard errors,2.81,,67.3
+shared,random,"10 of 40 lines, cuts SD 10 points, shared error 5%",2 standard errors with the shared error,0.45,,49.7
+shared,random,"10 of 40 lines, cuts SD 10 points, shared error 10%",no rule,19.58,,100.0
+shared,random,"10 of 40 lines, cuts SD 10 points, shared error 10%",1 standard error,13.81,,83.2
+shared,random,"10 of 40 lines, cuts SD 10 points, shared error 10%",2 standard errors,9.56,,68.3
+shared,random,"10 of 40 lines, cuts SD 10 points, shared error 10%",2 standard errors with the shared error,0.86,,28.6
+shared,random,"10 of 40 lines, cuts SD 20 points, shared error 5%",no rule,17.54,,100.0
+shared,random,"10 of 40 lines, cuts SD 20 points, shared error 5%",1 standard error,7.38,,68.5
+shared,random,"10 of 40 lines, cuts SD 20 points, shared error 5%",2 standard errors,2.38,,44.0
+shared,random,"10 of 40 lines, cuts SD 20 points, shared error 5%",2 standard errors with the shared error,1.11,,35.9
+shared,random,"10 of 40 lines, cuts SD 20 points, shared error 10%",no rule,22.82,,100.0
+shared,random,"10 of 40 lines, cuts SD 20 points, shared error 10%",1 standard error,13.0,,69.3
+shared,random,"10 of 40 lines, cuts SD 20 points, shared error 10%",2 standard errors,6.69,,45.3
+shared,random,"10 of 40 lines, cuts SD 20 points, shared error 10%",2 standard errors with the shared error,1.34,,23.3
+shared,random,"20 of 40 lines, cuts SD 10 points, shared error 5%",no rule,10.57,,100.0
+shared,random,"20 of 40 lines, cuts SD 10 points, shared error 5%",1 standard error,6.5,,89.2
+shared,random,"20 of 40 lines, cuts SD 10 points, shared error 5%",2 standard errors,3.75,,79.3
+shared,random,"20 of 40 lines, cuts SD 10 points, shared error 5%",2 standard errors with the shared error,0.3,,54.7
+shared,random,"20 of 40 lines, cuts SD 10 points, shared error 10%",no rule,18.73,,100.0
+shared,random,"20 of 40 lines, cuts SD 10 points, shared error 10%",1 standard error,15.14,,89.7
+shared,random,"20 of 40 lines, cuts SD 10 points, shared error 10%",2 standard errors,11.9,,79.8
+shared,random,"20 of 40 lines, cuts SD 10 points, shared error 10%",2 standard errors with the shared error,0.84,,30.3
+shared,random,"20 of 40 lines, cuts SD 20 points, shared error 5%",no rule,13.07,,100.0
+shared,random,"20 of 40 lines, cuts SD 20 points, shared error 5%",1 standard error,5.97,,79.7
+shared,random,"20 of 40 lines, cuts SD 20 points, shared error 5%",2 standard errors,2.22,,61.9
+shared,random,"20 of 40 lines, cuts SD 20 points, shared error 5%",2 standard errors with the shared error,0.51,,47.3
+shared,random,"20 of 40 lines, cuts SD 20 points, shared error 10%",no rule,20.01,,100.0
+shared,random,"20 of 40 lines, cuts SD 20 points, shared error 10%",1 standard error,13.27,,80.3
+shared,random,"20 of 40 lines, cuts SD 20 points, shared error 10%",2 standard errors,8.24,,62.9
+shared,random,"20 of 40 lines, cuts SD 20 points, shared error 10%",2 standard errors with the shared error,0.78,,28.1
+scale,random,kappa 0.5,own_lines,12.77,0.0037,
+scale,random,kappa 0.5,bidders_mean_social,2.65,0.0002,
+scale,random,kappa 0.8,own_lines,4.29,0.0004,
+scale,random,kappa 0.8,bidders_mean_social,2.65,0.0002,
+scale,random,kappa 1.0,own_lines,0.0,0.0,
+scale,random,kappa 1.0,bidders_mean_social,2.65,0.0002,
+scale,random,kappa 1.2,own_lines,3.68,0.0003,
+scale,random,kappa 1.2,bidders_mean_social,2.65,0.0002,
+scale,random,kappa 1.5,own_lines,8.13,0.0013,
+scale,random,kappa 1.5,bidders_mean_social,2.65,0.0002,
+scale,random,kappa 2.0,own_lines,13.47,0.0037,
+scale,random,kappa 2.0,bidders_mean_social,2.65,0.0002,
 backfire,main,"worker-focused weights; improved supplier chosen in 24.3%, truly best in 100.0%",spend,97.0,,
 backfire,main,"worker-focused weights; improved supplier chosen in 68.9%, truly best in 100.0%",neutral,84.14,,
 backfire,pay_linked,"worker-focused weights; improved supplier chosen in 24.3%, truly best in 86.7%",spend,86.56,,

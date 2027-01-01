@@ -11,6 +11,10 @@
   silent     one bidder sends no social data, for random profiles
   choice     bidders with the worst social scores choose silence and receive the worst documented score
   backfire   complete footprints and spend-based social scores (as in run_backfire_check.py) for the pay-linked profiles
+  upstream   the own-operations rule theta * (1 - cut) + 1 - theta when upstream impacts differ between suppliers
+  outsourced the same rule when an unrecorded part of each supplier's own work is done by others at the sector average
+  shared     the precision rule when all lines of a bidder carry one common error, with and without that error in the standard error
+  scale      supplier social measure equal to kappa times the sector scale, exact data, divided by the sector average or the bidders' mean
   example    a worked example with two bids and five documented lines of ten (illustrative inputs)
 Truth and choices use the scores of run_fill_comparison.py: S2 = 1, no freight, tax or jitter, except "backfire", which uses the
 full simulation, and the "itemized amounts" rows of "direct". Writes data/sim_scale_up_limits.csv and data/worked_example_scale_up.csv.
@@ -81,21 +85,25 @@ def noisy(w, prof, p, sd, z, theta=1.0):
             for k in FILLS}
 
 
-def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0):
+def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0.0, rng_shared=None):
     """Wrong choices with no rule and among the awards made when the first must beat every rival by k standard errors.
 
     The buyer chooses the lines. The standard error is the usual linearised one for a ratio, applied to the difference of two
-    bidders' scores, with the finite-population correction 1 - documented/lines.
+    bidders' scores, with the finite-population correction 1 - documented/lines. `shared` is the log-normal SD of one error per
+    bidder and score, common to all its lines; the last rule adds its variance, taken as known, to the sampling variance.
     """
     n, pi = len(w), prof[2]
-    ratio, resid, true = [], 0.0, []
+    ratio, resid, true, extra = [], 0.0, [], 0.0
     for cut, weight in zip(prof[:2], (w[:, [0], None], w[:, [2], None])):
         base = np.exp(SPREAD * rng.standard_normal((n, 1, lines)))
         impact = base * (1 - cut[:, :, None] - line_sd * rng.standard_normal((n, 5, lines)))
         true.append(impact.sum(2) / base.sum(2))
+        if shared:
+            impact = impact * np.exp(shared * rng_shared.standard_normal((n, 5, 1)))
         b, x = (base * np.exp(average_sd * rng.standard_normal(base.shape)))[..., :documented], impact[..., :documented]  # lines are exchangeable
         r = x.sum(2) / b.sum(2)
         ratio.append(r)
+        extra = extra + (weight[:, :, 0] * shared * r) ** 2
         resid = resid + weight * (x - r[:, :, None] * b) / b.sum(2, keepdims=True)
     seen, truth, row = score(w, *ratio, pi), score(w, *true, pi), np.arange(n)
     pick = seen.argmin(1)
@@ -104,12 +112,33 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0):
     se = np.sqrt(documented * (1 - documented / lines) * diff.var(2, ddof=1))
     wrong = pick != truth.argmin(1)
     out = {"no rule": (100 * wrong.mean(), 100.0)}
-    for k in (1, 2):
+    rules = [(1, se, "1 standard error"), (2, se, "2 standard errors")]
+    if shared:
+        rules.append((2, np.sqrt(se**2 + extra + extra[row, pick][:, None]), "2 standard errors with the shared error"))
+    for k, size, label in rules:
         rival = np.ones_like(gap, bool)
         rival[row, pick] = False
-        clear = ((gap > k * se) | ~rival).all(1)
-        out[f"{k} standard error{'s' if k > 1 else ''}"] = (100 * wrong[clear].mean(), 100 * clear.mean())
+        clear = ((gap > k * size) | ~rival).all(1)
+        out[label] = (100 * wrong[clear].mean(), 100 * clear.mean())
     return out
+
+
+def own_operations_rule(w, prof, theta, upstream_sd, outsourced, rng):
+    """Exact data on own operations, upstream taken at the sector average. Returns spending alone and the rule."""
+    alpha, beta, pi = prof
+    up = 1 + upstream_sd * rng.standard_normal((2, len(w), 5))
+    q = outsourced * rng.random((len(w), 5))
+    true, seen = zip(*((theta * ((1 - q) * (1 - c) + q) + (1 - theta) * u, theta * (1 - q) * (1 - c) + 1 - theta) for c, u in zip((alpha, beta), up)))
+    truth, price = score(w, *true, pi), np.broadcast_to(1 + pi, up[0].shape)
+    return {"spend": judge(w, price, truth), "rule": judge(w, score(w, *seen, pi), truth)}
+
+
+def scale_mismatch(w, prof, kappa):
+    alpha, beta, pi = prof
+    true = score(w, 1 - alpha, 1 - beta, pi)
+    e, s = 1 - alpha, kappa * (1 - beta)
+    return {"own_lines": judge(w, score(w, e, s, pi), true),
+            "bidders_mean_social": judge(w, score(w, e, s / s.mean(1, keepdims=True), pi), true)}
 
 
 def silent(w, prof, rng):
@@ -263,6 +292,23 @@ def main() -> None:
     for name, prof in (("main", MAIN), ("random", rand)):
         for movers in range(5):
             add("choice", name, f"{movers} worst bidders silent", "worst documented score", *silent_by_choice(w, prof, movers))
+    for name, prof in (("main", MAIN), ("random", rand)):
+        for theta in (0.2, 0.5, 0.8):
+            for sd in (0.05, 0.10, 0.20):
+                for k, r in own_operations_rule(w, prof, theta, sd, 0.0, np.random.default_rng(sim.SEED + 217)).items():
+                    add("upstream", name, f"direct share {theta:.0%}, upstream SD {sd:.0%}", k, *r)
+            for most in (0.25, 0.50):
+                for k, r in own_operations_rule(w, prof, theta, 0.0, most, np.random.default_rng(sim.SEED + 217)).items():
+                    add("outsourced", name, f"direct share {theta:.0%}, up to {most:.0%} of own work outsourced", k, *r)
+        for m in (10, 20):
+            for sd in (0.10, 0.20):
+                for shared in (0.05, 0.10):
+                    for k, (wrong, decided) in precision(w, prof, m, 40, sd, np.random.default_rng(sim.SEED + 214), 0.0, shared,
+                                                         np.random.default_rng(sim.SEED + 218)).items():
+                        add("shared", name, f"{m} of 40 lines, cuts SD {100 * sd:.0f} points, shared error {shared:.0%}", k, wrong, decided=decided)
+        for kappa in (0.5, 0.8, 1.0, 1.2, 1.5, 2.0):
+            for k, r in scale_mismatch(w, prof, kappa).items():
+                add("scale", name, f"kappa {kappa}", k, *r)
     b = backfire()
     for (name, fill), d in b.groupby(["profiles", "fill"], sort=False):
         add("backfire", name, f"worker-focused weights; improved supplier chosen in {d.improved.mean():.1f}%, truly best in {d.improved_true.mean():.1f}%",

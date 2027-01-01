@@ -1,4 +1,4 @@
-"""Limits of the headline results (main text Sections 3.2-3.3 and 4.1; Online Resource 1, Sections S8 and S11).
+"""Limits of the headline results (main text Sections 3.1-3.2 and 4.1; Online Resource 1, Sections S8 and S11).
 
 Seven checks on the five main profiles unless stated otherwise:
 1. cost_weight: Tier 1 wrong choices by cost weight, full simulator (four product groups, all weights).
@@ -10,11 +10,11 @@ Seven checks on the five main profiles unless stated otherwise:
    threshold plus 0.20, without measurement noise.
 4. ranges: how often the range rule of Section 4.1 settles the choice, when improvements are known to within +/- h,
    and how often a buyer errs who instead trusts point guesses with standard deviation 0.10.
-5. worker_focused: thresholds and Tier 3 errors of worker-focused buyers for the profile sets of Table 3.
+5. worker_focused: thresholds and Tier 3 errors of worker-focused buyers for the profile sets of Table S27.
 6. normalization: wrong choices just above Eq. (9), and 0.20 above, when scores are divided by the best bidder, scaled
    min-max or divided by the vector norm instead of by a fixed reference. The truth uses the same scaling. No noise.
 7. hydrogen: who wins the published hydrogen case under different ways of combining the 23 PSILCA rows (same 10,000
-   weight draws as Table S55).
+   weight draws as Table S36).
 Writes data/sim_claim_limits.csv (one row per result).
 """
 from __future__ import annotations

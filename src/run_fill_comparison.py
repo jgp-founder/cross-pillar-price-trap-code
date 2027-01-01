@@ -1,4 +1,4 @@
-"""Three ways of filling the gaps in partial supplier data (Section 3.3; Online Resource 1, Section S10).
+"""Three ways of filling the gaps in partial supplier data (Section 3.2; Online Resource 1, Section S10).
 
 Every row uses all weight draws; where the cheapest supplier is truly best the Eq. (9) threshold is zero.
 Uncovered lines are scored (1) from spending (Eq. 9), (2) with the same neutral score for every bidder, or (3) by scaling up
@@ -6,7 +6,7 @@ the supplier's own covered lines (Proposition 4, Section S2.6). The five profile
   margin      coverage 0.20 above each fill's own threshold (scaling up has none and uses the Eq. 9 coverage), 4% noise,
               with and without a 10% log-normal error in the spend-based scores; noise and ratio to S2 as in
               run_threshold_margin.py; six profile sets.
-  lines       covered lines differ from the rest, no noise; as in run_claim_limits.py (Table S42).
+  lines       covered lines differ from the rest, no noise; as in run_claim_limits.py (Table S19).
   flat        the same share for every bidder; noise of 4%, or of 4% divided by the root of the covered share, which
               stands for a documented part that holds fewer lines.
   unequal     shares that differ between bidders, 4% noise, all weight draws; also with random line differences.
