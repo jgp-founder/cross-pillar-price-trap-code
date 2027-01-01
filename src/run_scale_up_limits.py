@@ -5,17 +5,22 @@
   noise      coverage by measurement noise, for the five main profiles and for random profiles
   precision  a rule that ranks bidders only if the first beats every rival by a multiple of the standard error of the score gap
   boundary   exact data on suppliers' own operations read as data on the whole product, by direct share
+  direct     suppliers' cuts apply to their own operations only, a share of the product's impact, and the rest is at the sector
+             average: wrong choices from spending alone in the full simulation of Table 2, and the three fills at low coverage
+  premium    noisy data for random profiles whose prices rise or fall with performance (copula of run_scope_checks.py)
   silent     one bidder sends no social data, for random profiles
   choice     bidders with the worst social scores choose silence and receive the worst documented score
   backfire   complete footprints and spend-based social scores (as in run_backfire_check.py) for the pay-linked profiles
   example    a worked example with two bids and five documented lines of ten (illustrative inputs)
 Truth and choices use the scores of run_fill_comparison.py: S2 = 1, no freight, tax or jitter, except "backfire", which uses the
-full simulation. Writes data/sim_scale_up_limits.csv and data/worked_example_scale_up.csv.
+full simulation, and the "itemized amounts" rows of "direct". Writes data/sim_scale_up_limits.csv and data/worked_example_scale_up.csv.
 """
 from __future__ import annotations
 
+import copy
 import sys
 from pathlib import Path
+from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
@@ -23,7 +28,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_lcsa_smaa_simulation as sim  # noqa: E402
 from run_fill_comparison import FILLS, judge  # noqa: E402
-from run_pay_profiles import pay_limits, profile_set  # noqa: E402
+from run_pay_profiles import REGIMES, pay_limits, profile_set  # noqa: E402
 
 N, LINES, SPREAD = 50_000, 20, 0.5
 MAIN = tuple(np.array([s[i] for s in sim.SUPPLIERS])[None, :] for i in (2, 3, 4))
@@ -32,6 +37,14 @@ MAIN = tuple(np.array([s[i] for s in sim.SUPPLIERS])[None, :] for i in (2, 3, 4)
 def random_profiles(rng, n=N):
     """Improvements from -30% to +50% and premiums from -12% to +18%, all independent (as in run_claim_limits.py)."""
     return rng.uniform(-0.3, 0.5, (n, 5)), rng.uniform(-0.3, 0.5, (n, 5)), rng.uniform(-0.12, 0.18, (n, 5))
+
+
+def correlated_profiles(rng, rho, n=N):
+    """Random profiles whose premium has a latent correlation rho with the mean of the two improvements (as in run_scope_checks.py)."""
+    za, zb, ze = rng.standard_normal((3, n, 5))
+    cdf = np.vectorize(NormalDist().cdf, otypes=[float])
+    return (-0.3 + 0.8 * cdf(za), -0.3 + 0.8 * cdf(zb),
+            -0.12 + 0.30 * cdf(rho * (za + zb) / np.sqrt(2) + np.sqrt(1 - rho**2) * ze))
 
 
 def score(w, e, s, pi):
@@ -59,10 +72,10 @@ def average_errors(w, sd, same, line_sd, rng, common=0.0):
     return {k: judge(w, score(w, *v, pi), score(w, *true, pi)) for k, v in seen.items() if same or k != "bidders_mean"}
 
 
-def noisy(w, prof, p, sd, z):
+def noisy(w, prof, p, sd, z, theta=1.0):
     alpha, beta, pi = prof
-    e, s = ((1 - c) * np.exp(sd / np.sqrt(p) * x) for c, x in zip((alpha, beta), z))
-    true = score(w, 1 - alpha, 1 - beta, pi)
+    e, s = (theta * (1 - c) * np.exp(sd / np.sqrt(p) * x) + 1 - theta for c, x in zip((alpha, beta), z))
+    true = score(w, 1 - theta * alpha, 1 - theta * beta, pi)
     fill = {"spend": 1 + pi, "neutral": 1.0}
     return {k: judge(w, score(w, e, s, pi) if k == "own_lines" else score(w, p * e + (1 - p) * fill[k], p * s + (1 - p) * fill[k], pi), true)
             for k in FILLS}
@@ -145,6 +158,38 @@ def backfire():
     return pd.DataFrame(rows, columns=["profiles", "group", "fill", "improved", "improved_true", "wrong"])
 
 
+def direct_share_simulated(name, exio, limits, shares):
+    """Itemized amounts (Tier 1) in the full simulation when a supplier's own operations are only a share of the product's impact.
+
+    Cuts and random supplier variation apply to the own-operations share; the rest is at the sector average, and freight is unchanged.
+    The random sequence is that of the main run, so a share of 1 gives the all-weights rates of Table 2.
+    """
+    keep, rng, out = sim.SUPPLIERS, np.random.default_rng(sim.SEED), {t: [] for t in shares}
+    try:
+        for arch, cfg in sim.ARCHETYPES.items():
+            sim.SUPPLIERS, twin = profile_set(name, limits[arch]), copy.deepcopy(rng)
+            mats = sim.simulate_archetype(rng, exio, "WA", arch, n_trials=5_000, tier05_acc=0.88)
+            sim.SUPPLIERS = [(i, n, 1.0, 1.0, p) for i, n, _, _, p in sim.SUPPLIERS]  # no own impact: only freight is left
+            freight = sim.simulate_archetype(twin, exio, "WA", arch, n_trials=5_000, tier05_acc=0.88)["Truth"]
+            sector = sim.get_sector_params(exio, "WA", cfg["exio_sector"])
+            e, c, h = mats["Truth"]
+            for regime in REGIMES:
+                w = sim.sample_stakeholder_weights(rng, 5_000, regime)
+                if regime != "Global_Simplex":
+                    continue  # drawn only to keep the random sequence of the main run
+                pick = sim.evaluate_smaa_winners(*mats["Tier1_UBL_Monetary"], w)
+                for t in shares:
+                    whole = (t * e + (1 - t) * (10_000 * sector["ghg"] + freight[0]), c, t * h + (1 - t) * (10_000 * sector["slca"] + freight[2]))
+                    out[t].append(judge_pick(pick, sum(w[:, [k]] * m / m[:, [1]] for k, m in enumerate(whole))))
+    finally:
+        sim.SUPPLIERS = keep
+    return {t: np.mean(v, axis=0) for t, v in out.items()}
+
+
+def judge_pick(pick, true):
+    return 100 * np.mean(pick != true.argmin(1)), np.mean(true[np.arange(len(true)), pick] - true.min(1))
+
+
 def worked_example() -> pd.DataFrame:
     """Two bids for ten lines; the buyer asks for data on lines 1-5. Sector averages are quantity times a factor per unit."""
     avg = {"E": np.array([4000.0, 2500, 1500, 1200, 800]), "H": np.array([120.0, 200, 80, 60, 40])}
@@ -198,6 +243,21 @@ def main() -> None:
         for theta in (0.1, 0.2, 0.5, 0.8, 1.0):
             true = score(w, 1 - theta * alpha, 1 - theta * beta, pi)
             add("boundary", name, f"direct share {theta:.0%}", "own operations read as the whole product", *judge(w, score(w, 1 - alpha, 1 - beta, pi), true))
+    exio = pd.read_csv(sim.EXIO_CSV)
+    limits = pay_limits(exio)
+    for name in ("main", "pay_linked"):
+        for theta, r in direct_share_simulated(name, exio, limits, (0.1, 0.2, 0.5, 0.8, 1.0)).items():
+            add("direct", name, f"direct share {theta:.0%}", "itemized amounts", *r)
+    for theta in (0.2, 0.5, 1.0):
+        for p in (0.25, 0.50):
+            for k, r in noisy(w, MAIN, p, 0.04, z, theta).items():
+                add("direct", "main", f"direct share {theta:.0%}, {p:.0%} coverage, 4% noise", k, *r)
+    for rho in (-0.9, -0.5, 0.0, 0.5):
+        prof = correlated_profiles(np.random.default_rng(sim.SEED + 216), rho)
+        for p in (0.25, 0.50):
+            for sd in (0.04, 0.10, 0.20):
+                for k, r in noisy(w, prof, p, sd, z).items():
+                    add("premium", f"random, correlation {rho:+.1f}", f"{p:.0%} coverage, {sd:.0%} noise", k, *r)
     for k, r in silent(w, rand, np.random.default_rng(sim.SEED + 215)).items():
         add("silent", "random", "one bidder sends no social data", k, *r)
     for name, prof in (("main", MAIN), ("random", rand)):
