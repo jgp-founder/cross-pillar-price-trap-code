@@ -14,6 +14,9 @@
   upstream   the own-operations rule theta * (1 - cut) + 1 - theta when upstream impacts differ between suppliers
   outsourced the same rule when an unrecorded part of each supplier's own work is done by others at the sector average
   shared     the precision rule when all lines of a bidder carry one common error, with and without that error in the standard error
+  award      the precision rule when data cover own operations only and upstream impacts differ, with and without the upstream variance
+  line_size  the precision rule with the largest lines in place of random ones, when a bidder's cuts may follow line size
+  together   the three fills when own operations are a share of the impact, upstream impacts differ and data are noisy, all at once
   scale      supplier social measure equal to kappa times the sector scale, exact data, divided by the sector average or the bidders' mean
   example    a worked example with two bids and five documented lines of ten (illustrative inputs)
 Truth and choices use the scores of run_fill_comparison.py: S2 = 1, no freight, tax or jitter, except "backfire", which uses the
@@ -85,26 +88,41 @@ def noisy(w, prof, p, sd, z, theta=1.0):
             for k in FILLS}
 
 
-def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0.0, rng_shared=None):
+def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0.0, rng_shared=None,
+              theta=1.0, upstream_sd=0.0, assumed_sd=None, slope=0.0, largest=False, rng_more=None):
     """Wrong choices with no rule and among the awards made when the first must beat every rival by k standard errors.
 
     The buyer chooses the lines. The standard error is the usual linearised one for a ratio, applied to the difference of two
     bidders' scores, with the finite-population correction 1 - documented/lines. `shared` is the log-normal SD of one error per
     bidder and score, common to all its lines; the last rule adds its variance, taken as known, to the sampling variance.
+    With `theta` below 1 the lines describe own operations only and the buyer sets upstream impacts at the sector average; they
+    truly differ by `upstream_sd`, and the last rule adds the variance for `assumed_sd` (by default the true SD). `slope` is the
+    SD between bidders of the change in the cut per SD of log line impact; `largest` documents the largest lines.
     """
     n, pi = len(w), prof[2]
     ratio, resid, true, extra = [], 0.0, [], 0.0
+    assumed = upstream_sd if assumed_sd is None else assumed_sd
     for cut, weight in zip(prof[:2], (w[:, [0], None], w[:, [2], None])):
         base = np.exp(SPREAD * rng.standard_normal((n, 1, lines)))
         impact = base * (1 - cut[:, :, None] - line_sd * rng.standard_normal((n, 5, lines)))
-        true.append(impact.sum(2) / base.sum(2))
+        if slope:
+            impact = impact - base * slope * rng_more.standard_normal((n, 5, 1)) * np.log(base) / SPREAD
+        whole = impact.sum(2) / base.sum(2)
+        if upstream_sd:
+            whole = theta * whole + (1 - theta) * (1 + upstream_sd * rng_more.standard_normal((n, 5)))
+        elif theta < 1:
+            whole = theta * whole + 1 - theta
+        true.append(whole)
+        if largest:
+            order = np.argsort(-base, axis=2)
+            base, impact = np.take_along_axis(base, order, 2), np.take_along_axis(impact, order, 2)
         if shared:
             impact = impact * np.exp(shared * rng_shared.standard_normal((n, 5, 1)))
         b, x = (base * np.exp(average_sd * rng.standard_normal(base.shape)))[..., :documented], impact[..., :documented]  # lines are exchangeable
         r = x.sum(2) / b.sum(2)
-        ratio.append(r)
-        extra = extra + (weight[:, :, 0] * shared * r) ** 2
-        resid = resid + weight * (x - r[:, :, None] * b) / b.sum(2, keepdims=True)
+        ratio.append(r if theta == 1 else theta * r + 1 - theta)
+        extra = extra + (weight[:, :, 0] * shared * r) ** 2 + (weight[:, :, 0] * (1 - theta) * assumed) ** 2
+        resid = resid + theta * weight * (x - r[:, :, None] * b) / b.sum(2, keepdims=True)
     seen, truth, row = score(w, *ratio, pi), score(w, *true, pi), np.arange(n)
     pick = seen.argmin(1)
     gap = seen - seen[row, pick][:, None]
@@ -115,6 +133,9 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
     rules = [(1, se, "1 standard error"), (2, se, "2 standard errors")]
     if shared:
         rules.append((2, np.sqrt(se**2 + extra + extra[row, pick][:, None]), "2 standard errors with the shared error"))
+    if assumed:
+        both = np.broadcast_to(extra, gap.shape)
+        rules.append((2, np.sqrt(se**2 + both + both[row, pick][:, None]), "2 standard errors with the upstream variance"))
     for k, size, label in rules:
         rival = np.ones_like(gap, bool)
         rival[row, pick] = False
@@ -131,6 +152,19 @@ def own_operations_rule(w, prof, theta, upstream_sd, outsourced, rng):
     true, seen = zip(*((theta * ((1 - q) * (1 - c) + q) + (1 - theta) * u, theta * (1 - q) * (1 - c) + 1 - theta) for c, u in zip((alpha, beta), up)))
     truth, price = score(w, *true, pi), np.broadcast_to(1 + pi, up[0].shape)
     return {"spend": judge(w, price, truth), "rule": judge(w, score(w, *seen, pi), truth)}
+
+
+def together(w, prof, p, theta, upstream_sd, sd, rng):
+    """Own operations are a share theta of the impact, true upstream impacts differ, and the noise of own data grows as coverage falls."""
+    pi = prof[2]
+    fill, true, seen = {"spend": 1 + pi, "neutral": 1.0}, [], {k: [] for k in ("spending alone", *FILLS)}
+    for c in prof[:2]:
+        true.append(theta * (1 - c) + (1 - theta) * (1 + upstream_sd * rng.standard_normal((len(w), 5))))
+        own = theta * (1 - c) * np.exp(sd / np.sqrt(p) * rng.standard_normal((len(w), 5))) + 1 - theta
+        for k in FILLS:
+            seen[k].append(own if k == "own_lines" else p * own + (1 - p) * fill[k])
+        seen["spending alone"].append(np.broadcast_to(1 + pi, own.shape))
+    return {k: judge(w, score(w, *v, pi), score(w, *true, pi)) for k, v in seen.items()}
 
 
 def scale_mismatch(w, prof, kappa):
@@ -309,6 +343,21 @@ def main() -> None:
         for kappa in (0.5, 0.8, 1.0, 1.2, 1.5, 2.0):
             for k, r in scale_mismatch(w, prof, kappa).items():
                 add("scale", name, f"kappa {kappa}", k, *r)
+    for name, prof in (("main", MAIN), ("random", rand)):
+        new = lambda k: np.random.default_rng(sim.SEED + k)  # noqa: E731
+        for theta in (0.2, 0.5, 0.8):
+            for true_sd, assumed in ((0.0, None), (0.02, None), (0.05, None), (0.10, None), (0.10, 0.05)):
+                label = f"direct share {theta:.0%}, upstream SD {true_sd:.0%}" + (f", assumed {assumed:.0%}" if assumed else "")
+                for k, (wrong, decided) in precision(w, prof, 10, 40, 0.10, new(214), theta=theta, upstream_sd=true_sd,
+                                                     assumed_sd=assumed, rng_more=new(219)).items():
+                    add("award", name, label, k, wrong, decided=decided)
+        for slope in (0.0, 0.10):
+            for largest in (False, True):
+                for k, (wrong, decided) in precision(w, prof, 10, 40, 0.10, new(214), slope=slope, largest=largest, rng_more=new(219)).items():
+                    add("line_size", name, f"slope {100 * slope:.0f} points, {'largest' if largest else 'random'} lines", k, wrong, decided=decided)
+        for theta, up, sd in ((0.2, 0.0, 0.04), (0.2, 0.05, 0.04), (0.2, 0.05, 0.10), (0.2, 0.10, 0.10), (0.5, 0.05, 0.10)):
+            for k, r in together(w, prof, 0.50, theta, up, sd, new(220)).items():
+                add("together", name, f"50% coverage, direct share {theta:.0%}, upstream SD {up:.0%}, noise {sd:.0%}", k, *r)
     b = backfire()
     for (name, fill), d in b.groupby(["profiles", "fill"], sort=False):
         add("backfire", name, f"worker-focused weights; improved supplier chosen in {d.improved.mean():.1f}%, truly best in {d.improved_true.mean():.1f}%",
