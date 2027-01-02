@@ -8,6 +8,9 @@
   shared      the three choices when one unknown error is shared by all of a bidder's lines in a score
   supplier_upstream  cradle-to-gate data in which the supplier's upstream impacts carry a share of its price premium (own operations exact,
               true upstream impacts equal)
+  upstream_rises  the three choices when true upstream impacts rise with a bidder's price, which the buyer does not know
+  line_spread  the three choices by how unequal the lines are (SD of log line impact), and the share of clear leads that are wrong
+  pay_linked_fills  the three fills at 50% coverage with the pay-linked profiles (mean of the four product groups), by noise and own share
   no_social   no bidder has social data and emissions are exact: a neutral social score or one from spending, by how price relates to performance
 Draws, scores and functions are those of run_scale_up_limits.py. Writes data/sim_decision_cost.csv.
 """
@@ -23,8 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_lcsa_smaa_simulation as sim  # noqa: E402
 from run_award_limits import BANDS, RULE  # noqa: E402
 from run_fill_comparison import judge  # noqa: E402
-from run_pay_profiles import pay_limits  # noqa: E402
-from run_scale_up_limits import MAIN, N, correlated_profiles, direct_share_simulated, precision, random_profiles, score  # noqa: E402
+from run_pay_profiles import pay_limits, profile_set  # noqa: E402
+from run_scale_up_limits import MAIN, N, correlated_profiles, direct_share_simulated, noisy, precision, random_profiles, score  # noqa: E402
 
 
 def main() -> None:
@@ -40,9 +43,9 @@ def main() -> None:
     half = {f"{k}, improvements halved": (p[0] / 2, p[1] / 2, p[2]) for k, p in sets.items()}
     linked = {f"correlation {rho:+.1f}": correlated_profiles(new(221), rho) for rho in (-0.9, -0.5, 0.5)}
 
-    def decide(name, prof, setting, documented=10, line_sd=0.10, theta=1.0, sd=0.0, bands=False, test="decide", shared=0.0):
+    def decide(name, prof, setting, documented=10, line_sd=0.10, theta=1.0, sd=0.0, bands=False, test="decide", shared=0.0, **other):
         who = {}
-        precision(w, prof, documented, 40, line_sd, new(214), theta=theta, upstream_sd=sd, rng_more=new(219), shared=shared, rng_shared=new(223), who=who)
+        precision(w, prof, documented, 40, line_sd, new(214), theta=theta, upstream_sd=sd, rng_more=new(219), shared=shared, rng_shared=new(223), who=who, **other)
         p = who["picks"]
         first, cheap, truth, clear = p["first"], p["cheapest"], p["truth"], p[RULE if sd else "2 standard errors"]
         best, dear = truth.argmin(1), first != cheap
@@ -57,6 +60,8 @@ def main() -> None:
                     more = {"dearer_pick_not_best_pct": 100 * (first != best)[d].mean(), "dearer_pick_worse_than_cheapest_pct": 100 * (truth[row, first] > truth[row, cheap])[d].mean()}
                 if test != "decide" and method == "always rank":
                     more = {"first_is_cheapest_pct": 100 * (first == cheap)[m].mean()}
+                if test == "line_spread" and method.startswith("2"):
+                    more |= {"clear_leads_wrong_pct": 100 * (first != best)[m & clear].mean()}
                 add(test, name, label, method, 100 * (pick != best)[m].mean(), (truth[row, pick] - truth.min(1))[m].mean(), **more)
 
     for name, prof in sets.items():
@@ -120,6 +125,24 @@ def main() -> None:
                 up = (1 - theta) * k * pi
                 add("supplier_upstream", name, f"own share {theta:.0%}, upstream impacts carry {k:.0%} of the premium", "rank on cradle-to-gate data",
                     *judge(w, score(w, 1 - theta * a + up, 1 - theta * b + up, pi), true))
+
+    for name, prof in sets.items():
+        for theta in (0.2, 0.5):
+            for k in (0.25, 0.5, 1.0):
+                decide(name, prof, f"10 of 40 lines, own share {theta:.0%}, upstream SD 5%, true upstream rises by {k:.0%} of the premium", theta=theta, sd=0.05,
+                       test="upstream_rises", link=-k)
+        for m in (10, 20):
+            for spread in (0.5, 1.0, 1.5, 2.0):
+                decide(name, prof, f"{m} of 40 lines, SD of log line impact {spread}", m, test="line_spread", spread=spread)
+    z = new(224).standard_normal((2, N, 5))
+    for theta in (1.0, 0.2):
+        for sd in (0.04, 0.10, 0.15, 0.20):
+            parts = []
+            for a in sim.ARCHETYPES:
+                own = profile_set("pay_linked", limits[a])
+                parts.append(noisy(w, tuple(np.array([[s[i] for s in own]]) for i in (2, 3, 4)), 0.5, sd, z, theta))
+            for f in parts[0]:
+                add("pay_linked_fills", "pay_linked", f"50% coverage, own share {theta:.0%}, noise {sd:.0%} at full coverage", f, *np.mean([p[f] for p in parts], axis=0))
 
     df = pd.DataFrame(rows)
     df.to_csv(sim.DATA_DIR / "sim_decision_cost.csv", index=False)

@@ -287,6 +287,150 @@ January 2024,1.5 x median pay,at least 10 workers each,53,35,"best paid 50%, che
 January 2024,1.5 x median pay,at least 10 workers each,53,35,"best paid 50%, cheapest","spend, mean documented score as reference",23.3,16.8,30.9,0.0313,,,
 January 2024,1.5 x median pay,at least 10 workers each,53,35,"best paid 50%, cheapest","neutral, mean documented score as reference",13.2,8.5,19.4,0.0114,,,
 January 2024,1.5 x median pay,at least 10 workers each,53,35,"best paid 50%, cheapest","own_lines, mean documented score as reference",6.3,2.0,11.9,0.0063,,,
+January 2024,2/3 of median pay,all,170,87,"random, 25%; truth from the other workers",random pick,57.3,55.1,59.2,0.088,,,
+January 2024,2/3 of median pay,all,170,87,"random, 25%; truth from the other workers",spend,35.2,30.3,40.3,0.0645,22.5,18.5,26.8
+January 2024,2/3 of median pay,all,170,87,"random, 25%; truth from the other workers",neutral,24.6,20.8,28.4,0.0269,11.8,9.4,14.3
+January 2024,2/3 of median pay,all,170,87,"random, 25%; truth from the other workers",own_lines,12.7,9.4,16.4,0.0123,,,
+January 2024,2/3 of median pay,all,170,87,"random, 50%; truth from the other workers",random pick,57.3,55.1,59.2,0.0883,,,
+January 2024,2/3 of median pay,all,170,87,"random, 50%; truth from the other workers",spend,27.4,23.3,31.6,0.0367,16.3,13.0,19.7
+January 2024,2/3 of median pay,all,170,87,"random, 50%; truth from the other workers",neutral,17.7,14.8,20.7,0.0143,6.5,5.0,8.1
+January 2024,2/3 of median pay,all,170,87,"random, 50%; truth from the other workers",own_lines,11.2,8.6,14.0,0.0099,,,
+January 2024,2/3 of median pay,all,170,87,"random, 25%-75%; truth from the other workers",random pick,57.3,55.1,59.2,0.0885,,,
+January 2024,2/3 of median pay,all,170,87,"random, 25%-75%; truth from the other workers",spend,28.3,24.3,32.1,0.0391,16.4,13.4,19.4
+January 2024,2/3 of median pay,all,170,87,"random, 25%-75%; truth from the other workers",neutral,18.7,15.6,22.0,0.0163,6.8,5.3,8.5
+January 2024,2/3 of median pay,all,170,87,"random, 25%-75%; truth from the other workers",own_lines,11.9,9.0,15.0,0.0112,,,
+January 2024,2/3 of median pay,all,170,87,"best paid 50%, all; truth from the other workers",random pick,57.3,55.1,59.2,0.086,,,
+January 2024,2/3 of median pay,all,170,87,"best paid 50%, all; truth from the other workers",spend,24.4,20.3,28.6,0.0293,11.3,8.0,14.9
+January 2024,2/3 of median pay,all,170,87,"best paid 50%, all; truth from the other workers",neutral,16.8,13.5,20.0,0.0111,3.6,2.1,5.4
+January 2024,2/3 of median pay,all,170,87,"best paid 50%, all; truth from the other workers",own_lines,13.1,9.6,16.7,0.0085,,,
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",random pick,55.6,52.9,58.2,0.0824,,,
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",spend,33.1,25.8,40.7,0.0513,11.2,5.0,17.3
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",neutral,27.6,21.7,33.8,0.0334,5.6,2.3,8.9
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",own_lines,21.9,16.1,28.9,0.0263,,,
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",random pick,55.6,52.9,58.2,0.0817,,,
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",spend,28.1,22.0,34.1,0.0382,9.2,4.5,14.0
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",neutral,21.9,16.9,27.4,0.0221,3.0,1.1,4.9
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",own_lines,18.9,13.6,24.9,0.0195,,,
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",random pick,55.6,52.9,58.2,0.0823,,,
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",spend,29.7,24.2,35.3,0.0392,9.4,5.2,13.5
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",neutral,23.4,18.3,29.1,0.0252,3.0,1.2,4.9
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",own_lines,20.3,14.7,26.7,0.0228,,,
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",random pick,55.6,52.9,58.2,0.0749,,,
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",spend,20.4,14.5,26.2,0.0192,7.2,2.4,11.3
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",neutral,14.5,10.3,19.1,0.008,1.3,-0.8,3.0
+January 2024,2/3 of median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",own_lines,13.2,9.2,18.1,0.0068,,,
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",random pick,58.0,54.4,61.4,0.0886,,,
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",spend,33.3,24.6,41.5,0.0543,23.9,15.5,32.8
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",neutral,22.7,17.1,28.1,0.0217,13.4,8.7,18.0
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",own_lines,9.3,4.9,14.8,0.0075,,,
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",random pick,58.0,54.4,61.4,0.0893,,,
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",spend,26.9,20.1,33.1,0.0336,18.2,11.8,24.6
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",neutral,16.0,11.7,20.8,0.0117,7.3,4.7,9.8
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",own_lines,8.7,4.3,14.1,0.0079,,,
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",random pick,58.0,54.4,61.4,0.0893,,,
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",spend,27.3,21.4,32.9,0.0338,18.4,12.8,24.0
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",neutral,16.5,12.1,21.3,0.0125,7.6,4.9,10.2
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",own_lines,8.9,4.5,14.3,0.0081,,,
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",random pick,58.0,54.4,61.4,0.0897,,,
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",spend,26.3,18.7,33.0,0.032,12.0,6.0,17.3
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",neutral,18.3,12.4,24.2,0.0134,4.0,1.3,6.5
+January 2024,2/3 of median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",own_lines,14.3,7.8,21.0,0.0108,,,
+January 2024,median pay,all,170,87,"random, 25%; truth from the other workers",random pick,57.3,55.1,59.1,0.0756,,,
+January 2024,median pay,all,170,87,"random, 25%; truth from the other workers",spend,28.4,25.0,32.1,0.0419,17.4,14.0,21.0
+January 2024,median pay,all,170,87,"random, 25%; truth from the other workers",neutral,20.7,18.2,23.4,0.0164,9.7,7.6,11.9
+January 2024,median pay,all,170,87,"random, 25%; truth from the other workers",own_lines,11.0,8.6,13.9,0.0062,,,
+January 2024,median pay,all,170,87,"random, 50%; truth from the other workers",random pick,57.3,55.1,59.1,0.0759,,,
+January 2024,median pay,all,170,87,"random, 50%; truth from the other workers",spend,25.0,22.0,27.9,0.0262,15.3,12.3,18.2
+January 2024,median pay,all,170,87,"random, 50%; truth from the other workers",neutral,15.3,13.3,17.4,0.0082,5.5,4.2,6.8
+January 2024,median pay,all,170,87,"random, 50%; truth from the other workers",own_lines,9.8,7.7,12.2,0.0052,,,
+January 2024,median pay,all,170,87,"random, 25%-75%; truth from the other workers",random pick,57.3,55.1,59.1,0.076,,,
+January 2024,median pay,all,170,87,"random, 25%-75%; truth from the other workers",spend,25.5,22.6,28.3,0.0272,15.1,12.5,17.8
+January 2024,median pay,all,170,87,"random, 25%-75%; truth from the other workers",neutral,16.3,14.2,18.7,0.0096,6.0,4.6,7.4
+January 2024,median pay,all,170,87,"random, 25%-75%; truth from the other workers",own_lines,10.4,8.2,12.9,0.0058,,,
+January 2024,median pay,all,170,87,"best paid 50%, all; truth from the other workers",random pick,57.3,55.1,59.1,0.0751,,,
+January 2024,median pay,all,170,87,"best paid 50%, all; truth from the other workers",spend,22.5,19.4,25.4,0.0232,10.3,7.2,13.6
+January 2024,median pay,all,170,87,"best paid 50%, all; truth from the other workers",neutral,15.0,12.3,17.4,0.0089,2.7,1.2,4.3
+January 2024,median pay,all,170,87,"best paid 50%, all; truth from the other workers",own_lines,12.2,9.2,15.1,0.0077,,,
+January 2024,median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",random pick,55.6,52.9,58.2,0.0703,,,
+January 2024,median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",spend,27.1,21.9,32.5,0.0305,8.9,3.5,14.1
+January 2024,median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",neutral,22.7,18.4,27.1,0.0167,4.5,1.4,7.4
+January 2024,median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",own_lines,18.2,13.4,23.3,0.0116,,,
+January 2024,median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",random pick,55.6,52.9,58.2,0.0701,,,
+January 2024,median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",spend,24.4,20.0,28.4,0.0217,8.4,4.0,12.5
+January 2024,median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",neutral,18.3,14.8,22.0,0.0104,2.3,0.5,3.9
+January 2024,median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",own_lines,16.0,11.8,20.6,0.0088,,,
+January 2024,median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",random pick,55.6,52.9,58.2,0.0704,,,
+January 2024,median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",spend,25.7,21.4,29.8,0.0232,8.6,4.5,12.4
+January 2024,median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",neutral,19.7,16.1,23.7,0.0121,2.6,0.8,4.3
+January 2024,median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",own_lines,17.1,12.6,21.9,0.0102,,,
+January 2024,median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",random pick,55.6,52.9,58.2,0.0649,,,
+January 2024,median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",spend,19.1,14.4,23.2,0.0137,7.4,3.1,11.5
+January 2024,median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",neutral,12.6,9.0,16.1,0.0054,1.0,-0.9,2.7
+January 2024,median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",own_lines,11.7,7.7,15.7,0.0054,,,
+January 2024,median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",random pick,58.0,54.4,61.4,0.0839,,,
+January 2024,median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",spend,29.3,23.1,35.4,0.0475,21.4,14.5,28.0
+January 2024,median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",neutral,20.1,16.4,23.9,0.0167,12.1,8.2,15.9
+January 2024,median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",own_lines,8.0,4.6,12.3,0.0038,,,
+January 2024,median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",random pick,58.0,54.4,61.4,0.0843,,,
+January 2024,median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",spend,25.1,20.1,29.6,0.0258,18.0,12.4,23.1
+January 2024,median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",neutral,13.8,11.1,17.1,0.007,6.7,4.6,8.8
+January 2024,median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",own_lines,7.1,3.8,11.2,0.0034,,,
+January 2024,median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",random pick,58.0,54.4,61.4,0.0843,,,
+January 2024,median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",spend,25.5,20.5,30.1,0.0271,18.1,12.7,23.1
+January 2024,median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",neutral,14.8,11.8,18.2,0.008,7.4,5.1,9.6
+January 2024,median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",own_lines,7.4,4.1,11.6,0.0036,,,
+January 2024,median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",random pick,58.0,54.4,61.4,0.0834,,,
+January 2024,median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",spend,24.2,17.5,29.9,0.0282,9.1,2.7,15.2
+January 2024,median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",neutral,17.9,12.3,23.8,0.0141,2.8,-0.0,5.4
+January 2024,median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",own_lines,15.1,8.3,22.6,0.0134,,,
+January 2024,1.5 x median pay,all,170,87,"random, 25%; truth from the other workers",random pick,57.3,55.0,59.2,0.0671,,,
+January 2024,1.5 x median pay,all,170,87,"random, 25%; truth from the other workers",spend,22.4,19.0,25.6,0.0245,12.8,9.6,15.9
+January 2024,1.5 x median pay,all,170,87,"random, 25%; truth from the other workers",neutral,17.1,14.5,19.4,0.011,7.5,5.5,9.3
+January 2024,1.5 x median pay,all,170,87,"random, 25%; truth from the other workers",own_lines,9.6,7.2,12.2,0.0044,,,
+January 2024,1.5 x median pay,all,170,87,"random, 50%; truth from the other workers",random pick,57.3,55.0,59.2,0.0673,,,
+January 2024,1.5 x median pay,all,170,87,"random, 50%; truth from the other workers",spend,20.8,18.0,23.3,0.0191,12.4,9.7,15.0
+January 2024,1.5 x median pay,all,170,87,"random, 50%; truth from the other workers",neutral,12.8,10.8,14.6,0.0056,4.4,3.2,5.6
+January 2024,1.5 x median pay,all,170,87,"random, 50%; truth from the other workers",own_lines,8.3,6.3,10.5,0.0035,,,
+January 2024,1.5 x median pay,all,170,87,"random, 25%-75%; truth from the other workers",random pick,57.3,55.0,59.2,0.0674,,,
+January 2024,1.5 x median pay,all,170,87,"random, 25%-75%; truth from the other workers",spend,21.4,18.6,23.8,0.0191,12.5,10.0,14.9
+January 2024,1.5 x median pay,all,170,87,"random, 25%-75%; truth from the other workers",neutral,13.6,11.5,15.6,0.0063,4.7,3.5,5.9
+January 2024,1.5 x median pay,all,170,87,"random, 25%-75%; truth from the other workers",own_lines,8.9,6.7,11.3,0.0039,,,
+January 2024,1.5 x median pay,all,170,87,"best paid 50%, all; truth from the other workers",random pick,57.3,55.0,59.2,0.0671,,,
+January 2024,1.5 x median pay,all,170,87,"best paid 50%, all; truth from the other workers",spend,18.8,15.5,22.0,0.017,8.7,6.0,11.5
+January 2024,1.5 x median pay,all,170,87,"best paid 50%, all; truth from the other workers",neutral,12.4,9.6,15.1,0.0067,2.3,0.9,3.6
+January 2024,1.5 x median pay,all,170,87,"best paid 50%, all; truth from the other workers",own_lines,10.1,7.3,12.8,0.006,,,
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",random pick,55.6,52.8,58.3,0.0646,,,
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",spend,23.0,17.0,29.5,0.0289,7.5,2.1,13.1
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",neutral,19.6,15.2,24.3,0.0139,4.2,0.8,7.4
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 25%; truth from the other workers",own_lines,15.5,11.4,19.6,0.0075,,,
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",random pick,55.6,52.8,58.3,0.0645,,,
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",spend,20.7,16.1,25.6,0.0187,7.3,2.6,12.0
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",neutral,15.5,12.2,18.7,0.0072,2.1,0.3,3.9
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 50%; truth from the other workers",own_lines,13.4,9.9,17.0,0.0053,,,
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",random pick,55.6,52.8,58.3,0.0646,,,
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",spend,22.1,17.2,27.1,0.0194,7.7,3.3,12.0
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",neutral,16.9,13.3,20.4,0.0082,2.5,0.5,4.4
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"random, 25%-75%; truth from the other workers",own_lines,14.4,10.6,18.3,0.0061,,,
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",random pick,55.6,52.8,58.3,0.063,,,
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",spend,16.6,11.8,22.1,0.016,7.1,3.5,10.4
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",neutral,11.0,7.0,15.8,0.0071,1.5,-0.3,3.1
+January 2024,1.5 x median pay,pay varies within every supplier,61,44,"best paid 50%, all; truth from the other workers",own_lines,9.5,5.6,14.3,0.0057,,,
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",random pick,58.0,54.5,61.2,0.0734,,,
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",spend,24.6,17.9,32.0,0.0345,16.8,11.1,22.7
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",neutral,18.0,13.4,23.4,0.0147,10.2,6.7,14.0
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 25%; truth from the other workers",own_lines,7.8,3.8,12.6,0.0044,,,
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",random pick,58.0,54.5,61.2,0.0738,,,
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",spend,22.4,16.9,27.9,0.0245,15.7,10.6,20.9
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",neutral,12.5,9.3,16.4,0.0062,5.9,3.9,7.9
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 50%; truth from the other workers",own_lines,6.6,3.3,10.7,0.0031,,,
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",random pick,58.0,54.5,61.2,0.0737,,,
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",spend,22.7,17.2,28.4,0.0232,15.8,10.7,20.7
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",neutral,13.4,9.8,17.6,0.0069,6.5,4.3,8.7
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"random, 25%-75%; truth from the other workers",own_lines,7.0,3.5,11.1,0.0035,,,
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",random pick,58.0,54.5,61.2,0.0744,,,
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",spend,21.3,14.8,28.1,0.026,8.8,3.2,14.7
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",neutral,15.3,9.7,22.5,0.0128,2.8,0.4,5.3
+January 2024,1.5 x median pay,at least 10 workers each,53,35,"best paid 50%, all; truth from the other workers",own_lines,12.5,5.8,20.7,0.0114,,,
 January 2025,2/3 of median pay,all,163,64,none,spend,39.0,33.9,43.9,0.0697,,,
 January 2025,2/3 of median pay,all,163,64,random pick,-,57.6,55.5,59.4,0.0835,,,
 January 2025,2/3 of median pay,all,163,64,"random, 25%",spend,33.4,28.8,37.7,0.056,25.3,20.7,29.3
@@ -575,6 +719,150 @@ January 2025,1.5 x median pay,at least 10 workers each,58,33,"best paid 50%, che
 January 2025,1.5 x median pay,at least 10 workers each,58,33,"best paid 50%, cheapest","spend, mean documented score as reference",22.3,16.0,27.8,0.0251,,,
 January 2025,1.5 x median pay,at least 10 workers each,58,33,"best paid 50%, cheapest","neutral, mean documented score as reference",12.4,8.3,16.2,0.0108,,,
 January 2025,1.5 x median pay,at least 10 workers each,58,33,"best paid 50%, cheapest","own_lines, mean documented score as reference",5.7,2.6,8.8,0.008,,,
+January 2025,2/3 of median pay,all,163,64,"random, 25%; truth from the other workers",random pick,57.6,55.3,59.4,0.0859,,,
+January 2025,2/3 of median pay,all,163,64,"random, 25%; truth from the other workers",spend,34.9,30.4,39.3,0.0602,22.4,17.9,26.5
+January 2025,2/3 of median pay,all,163,64,"random, 25%; truth from the other workers",neutral,24.6,21.3,27.8,0.0264,12.1,9.4,14.5
+January 2025,2/3 of median pay,all,163,64,"random, 25%; truth from the other workers",own_lines,12.5,9.4,16.0,0.0127,,,
+January 2025,2/3 of median pay,all,163,64,"random, 50%; truth from the other workers",random pick,57.6,55.3,59.4,0.0858,,,
+January 2025,2/3 of median pay,all,163,64,"random, 50%; truth from the other workers",spend,28.0,24.0,31.9,0.0344,16.6,13.5,19.7
+January 2025,2/3 of median pay,all,163,64,"random, 50%; truth from the other workers",neutral,18.3,14.9,21.5,0.0146,7.0,5.5,8.4
+January 2025,2/3 of median pay,all,163,64,"random, 50%; truth from the other workers",own_lines,11.4,8.2,14.7,0.0108,,,
+January 2025,2/3 of median pay,all,163,64,"random, 25%-75%; truth from the other workers",random pick,57.6,55.3,59.4,0.0869,,,
+January 2025,2/3 of median pay,all,163,64,"random, 25%-75%; truth from the other workers",spend,28.7,24.8,32.2,0.0366,16.7,13.6,19.4
+January 2025,2/3 of median pay,all,163,64,"random, 25%-75%; truth from the other workers",neutral,19.1,15.9,21.9,0.0172,7.0,5.4,8.5
+January 2025,2/3 of median pay,all,163,64,"random, 25%-75%; truth from the other workers",own_lines,12.0,9.0,15.3,0.013,,,
+January 2025,2/3 of median pay,all,163,64,"best paid 50%, all; truth from the other workers",random pick,57.6,55.3,59.4,0.0849,,,
+January 2025,2/3 of median pay,all,163,64,"best paid 50%, all; truth from the other workers",spend,26.0,21.9,29.8,0.0339,10.6,6.8,14.2
+January 2025,2/3 of median pay,all,163,64,"best paid 50%, all; truth from the other workers",neutral,19.1,15.3,22.7,0.0179,3.7,2.0,5.4
+January 2025,2/3 of median pay,all,163,64,"best paid 50%, all; truth from the other workers",own_lines,15.4,11.1,19.4,0.0163,,,
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",random pick,55.1,52.3,58.2,0.0756,,,
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",spend,31.9,23.7,40.5,0.0526,12.2,5.0,19.0
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",neutral,25.9,19.3,32.9,0.0315,6.1,2.4,9.6
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",own_lines,19.8,13.4,27.5,0.0232,,,
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",random pick,55.1,52.3,58.2,0.0755,,,
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",spend,27.4,20.2,34.3,0.0341,10.1,4.6,15.8
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",neutral,21.4,15.5,27.9,0.0218,4.1,1.8,6.5
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",own_lines,17.3,11.7,23.7,0.0197,,,
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",random pick,55.1,52.3,58.2,0.0768,,,
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",spend,28.3,21.5,35.2,0.037,9.1,3.7,14.6
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",neutral,22.6,16.6,29.2,0.0255,3.5,1.1,5.7
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",own_lines,19.2,12.9,26.7,0.0236,,,
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",random pick,55.1,52.3,58.2,0.0726,,,
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",spend,21.5,14.2,28.6,0.0271,5.0,-1.0,10.8
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",neutral,18.0,11.7,25.3,0.0184,1.5,-1.0,4.0
+January 2025,2/3 of median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",own_lines,16.5,9.8,24.7,0.0177,,,
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",random pick,55.9,51.7,59.5,0.0779,,,
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",spend,30.8,22.8,38.6,0.0463,22.1,14.6,29.1
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",neutral,21.0,15.7,26.0,0.0198,12.3,8.2,16.2
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",own_lines,8.7,4.5,13.4,0.0086,,,
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",random pick,55.9,51.7,59.5,0.0781,,,
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",spend,25.3,19.0,31.3,0.0275,17.0,11.8,22.6
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",neutral,15.1,11.0,19.0,0.0119,6.8,4.7,9.0
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",own_lines,8.3,4.3,12.2,0.009,,,
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",random pick,55.9,51.7,59.5,0.0782,,,
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",spend,26.0,19.8,31.9,0.0281,17.6,12.4,22.8
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",neutral,15.5,11.2,19.8,0.0122,7.2,4.8,9.6
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",own_lines,8.4,4.4,12.9,0.0088,,,
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",random pick,55.9,51.7,59.5,0.0784,,,
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",spend,21.7,15.6,27.5,0.0266,10.7,4.8,16.0
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",neutral,15.0,10.6,19.6,0.0137,4.0,1.5,6.2
+January 2025,2/3 of median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",own_lines,11.0,6.1,16.6,0.012,,,
+January 2025,median pay,all,163,64,"random, 25%; truth from the other workers",random pick,57.6,55.4,59.6,0.0719,,,
+January 2025,median pay,all,163,64,"random, 25%; truth from the other workers",spend,32.0,28.1,35.2,0.0464,19.9,15.8,23.4
+January 2025,median pay,all,163,64,"random, 25%; truth from the other workers",neutral,23.2,20.1,25.6,0.0197,11.1,8.6,13.1
+January 2025,median pay,all,163,64,"random, 25%; truth from the other workers",own_lines,12.1,9.1,15.1,0.0085,,,
+January 2025,median pay,all,163,64,"random, 50%; truth from the other workers",random pick,57.6,55.4,59.6,0.0718,,,
+January 2025,median pay,all,163,64,"random, 50%; truth from the other workers",spend,27.7,24.0,30.7,0.0282,16.7,13.8,19.6
+January 2025,median pay,all,163,64,"random, 50%; truth from the other workers",neutral,17.7,14.7,20.2,0.0104,6.6,5.4,7.8
+January 2025,median pay,all,163,64,"random, 50%; truth from the other workers",own_lines,11.1,7.8,14.0,0.0071,,,
+January 2025,median pay,all,163,64,"random, 25%-75%; truth from the other workers",random pick,57.6,55.4,59.6,0.0725,,,
+January 2025,median pay,all,163,64,"random, 25%-75%; truth from the other workers",spend,28.3,24.7,31.1,0.0297,16.7,13.8,19.2
+January 2025,median pay,all,163,64,"random, 25%-75%; truth from the other workers",neutral,18.2,15.3,20.7,0.0119,6.6,5.2,7.8
+January 2025,median pay,all,163,64,"random, 25%-75%; truth from the other workers",own_lines,11.6,8.5,14.5,0.0083,,,
+January 2025,median pay,all,163,64,"best paid 50%, all; truth from the other workers",random pick,57.6,55.4,59.6,0.0712,,,
+January 2025,median pay,all,163,64,"best paid 50%, all; truth from the other workers",spend,25.4,20.8,29.2,0.0285,10.9,7.6,14.2
+January 2025,median pay,all,163,64,"best paid 50%, all; truth from the other workers",neutral,17.5,13.5,20.8,0.0148,3.0,1.5,4.5
+January 2025,median pay,all,163,64,"best paid 50%, all; truth from the other workers",own_lines,14.5,10.0,18.3,0.0142,,,
+January 2025,median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",random pick,55.1,52.2,58.3,0.0617,,,
+January 2025,median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",spend,31.6,25.3,37.8,0.0443,11.9,5.1,17.6
+January 2025,median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",neutral,25.2,19.9,30.7,0.0206,5.5,2.0,8.4
+January 2025,median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",own_lines,19.7,13.6,26.9,0.0118,,,
+January 2025,median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",random pick,55.1,52.2,58.3,0.062,,,
+January 2025,median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",spend,27.0,21.4,32.5,0.0252,10.6,6.0,15.1
+January 2025,median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",neutral,20.3,15.5,25.4,0.0121,3.9,2.0,5.7
+January 2025,median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",own_lines,16.4,11.1,22.6,0.0099,,,
+January 2025,median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",random pick,55.1,52.2,58.3,0.0629,,,
+January 2025,median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",spend,28.5,22.9,33.9,0.0281,10.0,4.7,14.3
+January 2025,median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",neutral,22.0,16.8,27.8,0.0146,3.5,1.3,5.2
+January 2025,median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",own_lines,18.5,12.6,25.5,0.0121,,,
+January 2025,median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",random pick,55.1,52.2,58.3,0.0587,,,
+January 2025,median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",spend,21.6,14.2,28.5,0.0209,6.3,-0.0,11.8
+January 2025,median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",neutral,16.1,10.4,22.3,0.012,0.8,-1.7,3.0
+January 2025,median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",own_lines,15.2,9.2,22.2,0.0127,,,
+January 2025,median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",random pick,55.9,51.7,59.3,0.0657,,,
+January 2025,median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",spend,29.3,22.7,34.7,0.0383,21.2,14.1,26.8
+January 2025,median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",neutral,20.3,16.1,24.0,0.0145,12.1,8.0,15.4
+January 2025,median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",own_lines,8.1,4.7,12.4,0.004,,,
+January 2025,median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",random pick,55.9,51.7,59.3,0.066,,,
+January 2025,median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",spend,25.4,19.9,30.2,0.0225,17.9,12.6,22.2
+January 2025,median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",neutral,14.5,11.2,17.6,0.007,7.1,5.0,8.8
+January 2025,median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",own_lines,7.5,4.3,11.0,0.0041,,,
+January 2025,median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",random pick,55.9,51.7,59.3,0.0661,,,
+January 2025,median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",spend,26.0,20.6,30.4,0.0234,18.5,13.2,22.5
+January 2025,median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",neutral,14.7,11.4,18.0,0.0074,7.2,4.9,9.2
+January 2025,median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",own_lines,7.5,4.3,11.3,0.0041,,,
+January 2025,median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",random pick,55.9,51.7,59.3,0.0639,,,
+January 2025,median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",spend,22.5,15.0,28.2,0.0184,11.7,4.6,17.0
+January 2025,median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",neutral,14.1,9.8,17.9,0.0062,3.4,0.4,5.7
+January 2025,median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",own_lines,10.7,6.6,15.2,0.0055,,,
+January 2025,1.5 x median pay,all,163,64,"random, 25%; truth from the other workers",random pick,57.6,55.5,59.5,0.0622,,,
+January 2025,1.5 x median pay,all,163,64,"random, 25%; truth from the other workers",spend,25.6,20.9,30.2,0.026,14.9,10.9,18.2
+January 2025,1.5 x median pay,all,163,64,"random, 25%; truth from the other workers",neutral,19.5,16.0,22.8,0.013,8.7,6.3,10.5
+January 2025,1.5 x median pay,all,163,64,"random, 25%; truth from the other workers",own_lines,10.8,7.8,13.6,0.0065,,,
+January 2025,1.5 x median pay,all,163,64,"random, 50%; truth from the other workers",random pick,57.6,55.5,59.5,0.062,,,
+January 2025,1.5 x median pay,all,163,64,"random, 50%; truth from the other workers",spend,23.9,20.1,27.3,0.0197,14.5,11.6,16.9
+January 2025,1.5 x median pay,all,163,64,"random, 50%; truth from the other workers",neutral,15.0,12.0,17.5,0.0066,5.6,4.3,6.6
+January 2025,1.5 x median pay,all,163,64,"random, 50%; truth from the other workers",own_lines,9.4,6.7,11.9,0.0044,,,
+January 2025,1.5 x median pay,all,163,64,"random, 25%-75%; truth from the other workers",random pick,57.6,55.5,59.5,0.0625,,,
+January 2025,1.5 x median pay,all,163,64,"random, 25%-75%; truth from the other workers",spend,24.8,20.7,28.3,0.0204,14.6,11.7,16.9
+January 2025,1.5 x median pay,all,163,64,"random, 25%-75%; truth from the other workers",neutral,15.6,12.6,18.3,0.008,5.4,4.1,6.4
+January 2025,1.5 x median pay,all,163,64,"random, 25%-75%; truth from the other workers",own_lines,10.2,7.3,13.0,0.0058,,,
+January 2025,1.5 x median pay,all,163,64,"best paid 50%, all; truth from the other workers",random pick,57.6,55.5,59.5,0.0615,,,
+January 2025,1.5 x median pay,all,163,64,"best paid 50%, all; truth from the other workers",spend,21.1,16.9,24.7,0.0176,8.5,5.7,11.3
+January 2025,1.5 x median pay,all,163,64,"best paid 50%, all; truth from the other workers",neutral,14.3,10.6,17.5,0.0086,1.7,0.3,3.1
+January 2025,1.5 x median pay,all,163,64,"best paid 50%, all; truth from the other workers",own_lines,12.6,8.1,16.5,0.0089,,,
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",random pick,55.1,52.4,58.2,0.0532,,,
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",spend,28.8,21.8,36.3,0.0333,10.8,3.6,18.3
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",neutral,23.0,18.1,28.4,0.0156,5.0,1.1,8.9
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 25%; truth from the other workers",own_lines,18.0,13.4,23.8,0.0078,,,
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",random pick,55.1,52.4,58.2,0.0534,,,
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",spend,25.4,20.3,30.7,0.0216,10.6,5.7,15.2
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",neutral,18.4,14.6,22.9,0.0079,3.7,1.6,5.7
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 50%; truth from the other workers",own_lines,14.7,10.7,19.7,0.0057,,,
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",random pick,55.1,52.4,58.2,0.0537,,,
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",spend,26.5,21.2,32.0,0.0229,9.7,4.4,14.6
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",neutral,19.9,15.7,24.7,0.0095,3.1,0.8,5.2
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"random, 25%-75%; truth from the other workers",own_lines,16.8,12.2,22.6,0.0071,,,
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",random pick,55.1,52.4,58.2,0.0512,,,
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",spend,19.8,13.1,26.1,0.0159,5.3,0.2,9.5
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",neutral,14.4,9.4,20.0,0.0085,-0.0,-2.0,1.8
+January 2025,1.5 x median pay,pay varies within every supplier,52,33,"best paid 50%, all; truth from the other workers",own_lines,14.5,9.2,20.2,0.0098,,,
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",random pick,55.9,51.9,59.5,0.0594,,,
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",spend,24.5,17.8,30.3,0.0256,16.3,10.1,21.5
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",neutral,17.9,13.1,22.0,0.0117,9.7,5.9,12.7
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 25%; truth from the other workers",own_lines,8.2,4.8,11.7,0.0041,,,
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",random pick,55.9,51.9,59.5,0.0595,,,
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",spend,22.9,17.3,27.5,0.0184,15.6,11.0,19.6
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",neutral,13.2,9.6,16.5,0.0053,5.9,4.0,7.5
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 50%; truth from the other workers",own_lines,7.3,4.0,10.4,0.003,,,
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",random pick,55.9,51.9,59.5,0.0595,,,
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",spend,23.4,17.9,27.8,0.0184,15.9,11.1,19.7
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",neutral,13.5,9.7,16.9,0.0058,6.0,3.9,7.7
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"random, 25%-75%; truth from the other workers",own_lines,7.5,4.1,10.9,0.0034,,,
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",random pick,55.9,51.9,59.5,0.0575,,,
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",spend,19.5,12.6,25.1,0.0141,8.7,3.6,13.1
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",neutral,12.5,7.7,16.6,0.0068,1.7,-0.5,3.7
+January 2025,1.5 x median pay,at least 10 workers each,58,33,"best paid 50%, all; truth from the other workers",own_lines,10.8,5.9,15.3,0.0076,,,
 May 2026,2/3 of median pay,all,145,59,none,spend,37.3,32.1,43.3,0.0739,,,
 May 2026,2/3 of median pay,all,145,59,random pick,-,57.9,55.5,60.3,0.0898,,,
 May 2026,2/3 of median pay,all,145,59,"random, 25%",spend,33.1,28.6,38.0,0.0614,25.1,20.9,29.3
@@ -863,3 +1151,147 @@ May 2026,1.5 x median pay,at least 10 workers each,51,27,"best paid 50%, cheapes
 May 2026,1.5 x median pay,at least 10 workers each,51,27,"best paid 50%, cheapest","spend, mean documented score as reference",22.7,15.2,29.0,0.0268,,,
 May 2026,1.5 x median pay,at least 10 workers each,51,27,"best paid 50%, cheapest","neutral, mean documented score as reference",13.2,7.9,18.1,0.0112,,,
 May 2026,1.5 x median pay,at least 10 workers each,51,27,"best paid 50%, cheapest","own_lines, mean documented score as reference",6.3,2.3,10.6,0.0079,,,
+May 2026,2/3 of median pay,all,145,59,"random, 25%; truth from the other workers",random pick,57.9,55.4,60.4,0.0919,,,
+May 2026,2/3 of median pay,all,145,59,"random, 25%; truth from the other workers",spend,33.7,29.1,39.3,0.0643,21.5,17.0,25.8
+May 2026,2/3 of median pay,all,145,59,"random, 25%; truth from the other workers",neutral,23.8,20.4,28.2,0.028,11.6,9.1,14.1
+May 2026,2/3 of median pay,all,145,59,"random, 25%; truth from the other workers",own_lines,12.2,9.2,16.4,0.014,,,
+May 2026,2/3 of median pay,all,145,59,"random, 50%; truth from the other workers",random pick,57.9,55.4,60.4,0.0927,,,
+May 2026,2/3 of median pay,all,145,59,"random, 50%; truth from the other workers",spend,26.1,22.1,30.9,0.0358,15.8,12.5,19.4
+May 2026,2/3 of median pay,all,145,59,"random, 50%; truth from the other workers",neutral,16.5,13.9,19.9,0.0149,6.3,4.9,7.5
+May 2026,2/3 of median pay,all,145,59,"random, 50%; truth from the other workers",own_lines,10.2,7.6,13.8,0.011,,,
+May 2026,2/3 of median pay,all,145,59,"random, 25%-75%; truth from the other workers",random pick,57.9,55.4,60.4,0.0932,,,
+May 2026,2/3 of median pay,all,145,59,"random, 25%-75%; truth from the other workers",spend,26.5,22.7,31.1,0.0372,15.3,12.3,18.6
+May 2026,2/3 of median pay,all,145,59,"random, 25%-75%; truth from the other workers",neutral,17.9,15.0,21.6,0.0173,6.6,5.3,8.0
+May 2026,2/3 of median pay,all,145,59,"random, 25%-75%; truth from the other workers",own_lines,11.2,8.4,15.0,0.0128,,,
+May 2026,2/3 of median pay,all,145,59,"best paid 50%, all; truth from the other workers",random pick,57.9,55.4,60.4,0.0904,,,
+May 2026,2/3 of median pay,all,145,59,"best paid 50%, all; truth from the other workers",spend,25.0,21.2,29.3,0.0312,10.2,7.5,13.8
+May 2026,2/3 of median pay,all,145,59,"best paid 50%, all; truth from the other workers",neutral,17.7,14.5,21.2,0.0141,3.0,1.8,4.5
+May 2026,2/3 of median pay,all,145,59,"best paid 50%, all; truth from the other workers",own_lines,14.7,10.9,18.7,0.0122,,,
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",random pick,56.8,53.6,60.7,0.0822,,,
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",spend,31.5,21.2,42.5,0.0555,11.8,2.6,21.1
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",neutral,25.3,17.6,34.2,0.0314,5.6,0.6,10.5
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",own_lines,19.7,12.3,29.8,0.0234,,,
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",random pick,56.8,53.6,60.7,0.0829,,,
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",spend,24.6,16.7,33.1,0.0313,8.2,2.1,14.3
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",neutral,19.3,13.0,27.3,0.0204,2.9,0.2,5.5
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",own_lines,16.4,9.9,25.2,0.0185,,,
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",random pick,56.8,53.6,60.7,0.0836,,,
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",spend,26.2,17.9,35.4,0.0359,8.1,2.4,14.0
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",neutral,21.6,14.7,30.3,0.0242,3.5,0.7,6.4
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",own_lines,18.1,11.1,27.6,0.0213,,,
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",random pick,56.8,53.6,60.7,0.0805,,,
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",spend,21.1,13.0,30.4,0.0176,6.9,2.0,11.9
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",neutral,15.2,8.8,23.6,0.0068,1.0,-1.0,2.9
+May 2026,2/3 of median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",own_lines,14.2,8.1,22.6,0.0056,,,
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",random pick,56.6,53.8,59.6,0.0812,,,
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",spend,31.4,23.0,39.6,0.0578,25.8,16.7,34.1
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",neutral,20.3,15.3,25.1,0.0204,14.6,9.1,19.6
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",own_lines,5.7,3.3,8.7,0.0046,,,
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",random pick,56.6,53.8,59.6,0.0817,,,
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",spend,23.6,16.7,29.5,0.0305,18.9,11.4,25.3
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",neutral,12.5,9.5,15.2,0.0085,7.8,4.9,10.3
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",own_lines,4.7,2.6,7.5,0.0042,,,
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",random pick,56.6,53.8,59.6,0.0817,,,
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",spend,23.1,16.5,29.1,0.0307,17.9,10.8,24.3
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",neutral,13.3,10.0,16.4,0.0098,8.1,5.0,11.1
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",own_lines,5.2,2.9,8.1,0.0048,,,
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",random pick,56.6,53.8,59.6,0.078,,,
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",spend,21.6,14.7,27.7,0.027,11.8,7.7,15.9
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",neutral,12.9,8.5,17.0,0.0096,3.0,1.0,5.5
+May 2026,2/3 of median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",own_lines,9.8,4.5,15.0,0.0073,,,
+May 2026,median pay,all,145,59,"random, 25%; truth from the other workers",random pick,57.9,55.5,60.5,0.0768,,,
+May 2026,median pay,all,145,59,"random, 25%; truth from the other workers",spend,29.7,25.5,33.5,0.0441,18.3,14.6,21.3
+May 2026,median pay,all,145,59,"random, 25%; truth from the other workers",neutral,21.8,18.7,24.8,0.0186,10.4,8.1,12.2
+May 2026,median pay,all,145,59,"random, 25%; truth from the other workers",own_lines,11.4,8.8,14.7,0.0084,,,
+May 2026,median pay,all,145,59,"random, 50%; truth from the other workers",random pick,57.9,55.5,60.5,0.0777,,,
+May 2026,median pay,all,145,59,"random, 50%; truth from the other workers",spend,25.7,22.4,28.7,0.0277,15.6,12.7,18.1
+May 2026,median pay,all,145,59,"random, 50%; truth from the other workers",neutral,15.9,13.4,18.5,0.0108,5.9,4.7,6.8
+May 2026,median pay,all,145,59,"random, 50%; truth from the other workers",own_lines,10.1,7.6,12.9,0.0079,,,
+May 2026,median pay,all,145,59,"random, 25%-75%; truth from the other workers",random pick,57.9,55.5,60.5,0.0779,,,
+May 2026,median pay,all,145,59,"random, 25%-75%; truth from the other workers",spend,25.9,22.6,29.1,0.0285,15.2,12.5,17.6
+May 2026,median pay,all,145,59,"random, 25%-75%; truth from the other workers",neutral,16.9,14.3,19.7,0.0117,6.2,4.9,7.2
+May 2026,median pay,all,145,59,"random, 25%-75%; truth from the other workers",own_lines,10.7,8.2,13.7,0.0085,,,
+May 2026,median pay,all,145,59,"best paid 50%, all; truth from the other workers",random pick,57.9,55.5,60.5,0.0766,,,
+May 2026,median pay,all,145,59,"best paid 50%, all; truth from the other workers",spend,23.8,20.5,26.8,0.0237,10.5,7.6,13.7
+May 2026,median pay,all,145,59,"best paid 50%, all; truth from the other workers",neutral,15.8,13.0,18.2,0.0103,2.4,1.2,4.0
+May 2026,median pay,all,145,59,"best paid 50%, all; truth from the other workers",own_lines,13.4,9.9,16.3,0.0093,,,
+May 2026,median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",random pick,56.8,53.6,60.4,0.0648,,,
+May 2026,median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",spend,27.2,20.4,34.6,0.0319,8.5,1.7,14.7
+May 2026,median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",neutral,23.2,17.8,30.1,0.0185,4.5,0.4,8.3
+May 2026,median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",own_lines,18.7,13.0,26.7,0.0147,,,
+May 2026,median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",random pick,56.8,53.6,60.4,0.0664,,,
+May 2026,median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",spend,24.3,18.2,31.4,0.0219,7.4,2.0,13.0
+May 2026,median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",neutral,19.1,14.1,25.7,0.0151,2.2,-0.1,4.5
+May 2026,median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",own_lines,16.9,11.4,24.4,0.0149,,,
+May 2026,median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",random pick,56.8,53.6,60.4,0.0666,,,
+May 2026,median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",spend,25.5,19.2,32.7,0.023,7.4,2.6,12.3
+May 2026,median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",neutral,20.6,15.3,27.4,0.016,2.6,0.5,4.7
+May 2026,median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",own_lines,18.0,12.3,25.8,0.0155,,,
+May 2026,median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",random pick,56.8,53.6,60.4,0.0671,,,
+May 2026,median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",spend,20.3,13.8,27.5,0.0147,6.7,2.4,10.7
+May 2026,median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",neutral,14.0,8.7,20.8,0.0081,0.4,-1.3,1.9
+May 2026,median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",own_lines,13.6,8.1,20.9,0.0079,,,
+May 2026,median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",random pick,56.6,53.9,59.5,0.0675,,,
+May 2026,median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",spend,29.4,22.2,35.9,0.044,23.1,16.0,30.3
+May 2026,median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",neutral,20.0,15.5,23.7,0.0184,13.8,9.4,18.0
+May 2026,median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",own_lines,6.2,3.8,8.5,0.0069,,,
+May 2026,median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",random pick,56.6,53.9,59.5,0.0687,,,
+May 2026,median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",spend,24.7,18.7,29.2,0.0292,18.8,12.8,24.3
+May 2026,median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",neutral,13.5,10.2,16.0,0.0111,7.6,5.2,9.7
+May 2026,median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",own_lines,5.9,2.9,8.8,0.0086,,,
+May 2026,median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",random pick,56.6,53.9,59.5,0.0684,,,
+May 2026,median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",spend,24.4,18.7,28.8,0.0291,18.5,12.7,23.8
+May 2026,median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",neutral,13.9,10.8,16.5,0.0115,8.0,5.5,10.4
+May 2026,median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",own_lines,5.9,3.2,8.6,0.0082,,,
+May 2026,median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",random pick,56.6,53.9,59.5,0.0675,,,
+May 2026,median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",spend,23.4,16.7,28.0,0.0255,14.9,9.3,20.0
+May 2026,median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",neutral,12.4,8.7,15.1,0.0085,3.9,1.2,6.5
+May 2026,median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",own_lines,8.5,4.6,11.7,0.0061,,,
+May 2026,1.5 x median pay,all,145,59,"random, 25%; truth from the other workers",random pick,57.9,55.5,60.3,0.0674,,,
+May 2026,1.5 x median pay,all,145,59,"random, 25%; truth from the other workers",spend,25.0,19.8,29.0,0.0296,14.9,10.9,18.0
+May 2026,1.5 x median pay,all,145,59,"random, 25%; truth from the other workers",neutral,19.0,15.1,22.0,0.0133,8.9,6.5,10.8
+May 2026,1.5 x median pay,all,145,59,"random, 25%; truth from the other workers",own_lines,10.1,7.4,12.5,0.0057,,,
+May 2026,1.5 x median pay,all,145,59,"random, 50%; truth from the other workers",random pick,57.9,55.5,60.3,0.0681,,,
+May 2026,1.5 x median pay,all,145,59,"random, 50%; truth from the other workers",spend,22.6,18.6,25.6,0.0219,13.9,11.1,16.0
+May 2026,1.5 x median pay,all,145,59,"random, 50%; truth from the other workers",neutral,14.0,10.9,16.5,0.0077,5.4,4.1,6.4
+May 2026,1.5 x median pay,all,145,59,"random, 50%; truth from the other workers",own_lines,8.6,6.0,10.8,0.0055,,,
+May 2026,1.5 x median pay,all,145,59,"random, 25%-75%; truth from the other workers",random pick,57.9,55.5,60.3,0.068,,,
+May 2026,1.5 x median pay,all,145,59,"random, 25%-75%; truth from the other workers",spend,23.0,18.9,26.3,0.0209,13.7,10.8,15.8
+May 2026,1.5 x median pay,all,145,59,"random, 25%-75%; truth from the other workers",neutral,14.8,11.6,17.4,0.0081,5.5,4.1,6.5
+May 2026,1.5 x median pay,all,145,59,"random, 25%-75%; truth from the other workers",own_lines,9.3,6.7,11.6,0.0056,,,
+May 2026,1.5 x median pay,all,145,59,"best paid 50%, all; truth from the other workers",random pick,57.9,55.5,60.3,0.0681,,,
+May 2026,1.5 x median pay,all,145,59,"best paid 50%, all; truth from the other workers",spend,21.3,17.8,24.1,0.0196,8.6,6.1,11.4
+May 2026,1.5 x median pay,all,145,59,"best paid 50%, all; truth from the other workers",neutral,14.7,11.4,17.2,0.0103,1.9,0.6,3.5
+May 2026,1.5 x median pay,all,145,59,"best paid 50%, all; truth from the other workers",own_lines,12.7,8.8,15.7,0.0103,,,
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",random pick,56.8,53.5,60.4,0.0603,,,
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",spend,25.2,19.0,30.5,0.0326,7.7,1.7,12.4
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",neutral,21.6,16.0,26.9,0.0177,4.1,0.4,7.1
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 25%; truth from the other workers",own_lines,17.6,11.5,24.0,0.0118,,,
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",random pick,56.8,53.5,60.4,0.0615,,,
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",spend,22.5,17.2,27.1,0.0221,7.3,2.7,11.7
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",neutral,17.5,12.5,22.4,0.0123,2.3,0.3,4.2
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 50%; truth from the other workers",own_lines,15.2,9.6,21.2,0.0112,,,
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",random pick,56.8,53.5,60.4,0.0611,,,
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",spend,23.9,18.2,29.0,0.021,7.2,2.9,11.2
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",neutral,19.2,13.7,24.6,0.0126,2.6,0.6,4.3
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"random, 25%-75%; truth from the other workers",own_lines,16.6,10.8,23.1,0.0114,,,
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",random pick,56.8,53.5,60.4,0.0612,,,
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",spend,19.0,13.1,24.1,0.0154,4.1,0.2,7.7
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",neutral,14.4,8.3,20.2,0.0138,-0.6,-2.5,1.3
+May 2026,1.5 x median pay,pay varies within every supplier,53,31,"best paid 50%, all; truth from the other workers",own_lines,15.0,7.8,22.0,0.016,,,
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",random pick,56.6,53.8,59.4,0.0635,,,
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",spend,25.2,17.4,31.8,0.0312,18.1,12.5,24.0
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",neutral,18.2,12.5,23.1,0.0159,11.1,7.6,14.7
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 25%; truth from the other workers",own_lines,7.1,3.0,11.8,0.0081,,,
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",random pick,56.6,53.8,59.4,0.0644,,,
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",spend,22.4,15.6,27.8,0.0252,16.1,11.4,20.7
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",neutral,12.7,8.0,17.1,0.0103,6.3,4.5,8.2
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 50%; truth from the other workers",own_lines,6.3,2.2,11.0,0.0084,,,
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",random pick,56.6,53.8,59.4,0.0638,,,
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",spend,22.4,15.6,27.8,0.0226,15.5,11.1,20.0
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",neutral,13.3,8.5,17.8,0.0099,6.4,4.6,8.4
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"random, 25%-75%; truth from the other workers",own_lines,6.8,2.5,11.8,0.008,,,
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",random pick,56.6,53.8,59.4,0.0614,,,
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",spend,20.6,14.0,25.9,0.0205,11.5,7.2,16.2
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",neutral,11.9,6.9,16.1,0.0091,2.8,0.7,5.1
+May 2026,1.5 x median pay,at least 10 workers each,51,27,"best paid 50%, all; truth from the other workers",own_lines,9.1,3.8,13.4,0.0089,,,

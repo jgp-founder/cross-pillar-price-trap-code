@@ -12,6 +12,9 @@ the social score is the mean over the suppliers compared, for every fill. Suppli
   best paid, all          every supplier documents its best-paid half
   best paid, cheapest     only the lowest-cost supplier does; the others document a random half
 
+Rows marked "truth from the other workers" are the fairer test: the right choice comes only from each supplier's undocumented
+workers, and scores are divided by the suppliers' mean documented score, so nothing the buyer cannot see enters the choice.
+
   python src/run_brazil_fill_check.py <folder>     needs python-calamine; same files as run_brazil_pay_check.py
 
 PRIVACY: names and tax numbers are dropped on reading. Only summary results are written
@@ -35,6 +38,7 @@ OUT = Path(__file__).resolve().parents[1] / "data" / "observed_brazil_fill_check
 MIN_WORKERS, REPS, SEED = 4, 100, 20261231
 TESTS = ["random, 25%", "random, 50%", "random, 25%-100%", "best paid 50%, all", "best paid 50%, cheapest"]
 FILLS = ["spend", "neutral", "own_lines"]
+HELD_OUT = ["random, 25%", "random, 50%", "random, 25%-75%", "best paid 50%, all"]
 
 
 def documented(workers: list[np.ndarray], cost: np.ndarray, test: str, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
@@ -51,6 +55,17 @@ def documented(workers: list[np.ndarray], cost: np.ndarray, test: str, rng: np.r
             for k in np.unique(m):
                 pay[m == k, j] = np.median(order[m == k, :k], axis=1)
     return pay, share
+
+
+def held_out(x: np.ndarray, test: str, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Median hourly pay of the documented and of the other workers, and the share documented, each (REPS,)."""
+    want = rng.uniform(0.25, 0.75, REPS) if test == "random, 25%-75%" else np.full(REPS, 0.25 if test == "random, 25%" else 0.5)
+    m = np.clip(np.rint(want * len(x)).astype(int), 1, len(x) - 1)
+    order = np.tile(np.sort(x)[::-1], (REPS, 1)) if test.startswith("best paid") else rng.permuted(np.tile(x, (REPS, 1)), axis=1)
+    pay, rest = np.empty(REPS), np.empty(REPS)
+    for k in np.unique(m):
+        pay[m == k], rest[m == k] = np.median(order[m == k, :k], axis=1), np.median(order[m == k, k:], axis=1)
+    return pay, rest, m / len(x)
 
 
 def run_period(args: tuple[str, str]) -> list[dict]:
@@ -114,6 +129,39 @@ def run_period(args: tuple[str, str]) -> list[dict]:
                 if f in ("spend", "neutral") and t != "none":
                     gap = a[:, 0] - res[t, "own_lines"][keep][:, 0]
                     row |= dict(zip(("gap_to_own_lines", "gap_low", "gap_high"), (gap.mean(), *ci(gap))))
+                rows.append(row)
+
+    rng, boot = np.random.default_rng(SEED + 2), np.random.default_rng(SEED + 3)
+    split = {t: [[np.array(v).T for v in zip(*(held_out(x, t, rng) for x in c[1]))] for c in cells] for t in HELD_OUT}
+    wc = W[:, None, None]
+    for name, line in LINES.items():
+        res = {}
+        for i, (_, _, cost, *_rest) in enumerate(cells):
+            for t in HELD_OUT:
+                pay, rest, share = split[t][i]
+                true, own = g(rest / (line * median)), g(pay / (line * median))
+                own = own / own.mean(1, keepdims=True)
+                u = wc * true / true.mean(1, keepdims=True) + (1 - wc) * cost
+                best = u.min(2, keepdims=True)
+                res.setdefault((t, "random pick"), []).append((100 * (u > best + TOL).mean(), (u - best).mean()))
+                for f, s in zip(FILLS, (share * own + (1 - share) * cost, share * own + 1 - share, own)):
+                    loss = np.take_along_axis(u, (wc * s + (1 - wc) * cost).argmin(2)[..., None], 2) - best
+                    res.setdefault((t, f), []).append((100 * (loss > TOL).mean(), loss.mean()))
+        res = {k: np.array(v) for k, v in res.items()}
+        for group, keep in groups.items():
+            o = pd.factorize(office[keep])[0]
+            n = np.bincount(o)
+            draw = boot.multinomial(len(n), np.full(len(n), 1 / len(n)), N_BOOT)
+            for (t, f), v in res.items():
+                a = v[keep]
+                low, high = np.percentile(draw @ np.bincount(o, a[:, 0]) / (draw @ n), [2.5, 97.5])
+                row = {"period": PERIODS[period], "low_pay_line": name, "comparisons": group, "n": int(keep.sum()), "offices": len(n),
+                       "documented": t + "; truth from the other workers", "fill": f, "wrong_pct": a[:, 0].mean(), "low_pct": low, "high_pct": high,
+                       "mean_regret": a[:, 1].mean()}
+                if f in ("spend", "neutral"):
+                    gap = a[:, 0] - res[t, "own_lines"][keep][:, 0]
+                    row |= dict(zip(("gap_to_own_lines", "gap_low", "gap_high"),
+                                    (gap.mean(), *np.percentile(draw @ np.bincount(o, gap) / (draw @ n), [2.5, 97.5]))))
                 rows.append(row)
     return rows
 

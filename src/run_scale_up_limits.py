@@ -90,7 +90,7 @@ def noisy(w, prof, p, sd, z, theta=1.0):
 
 def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0.0, rng_shared=None,
               theta=1.0, upstream_sd=0.0, assumed_sd=None, slope=0.0, largest=False, rng_more=None,
-              link=0.0, joint=False, who=None):
+              link=0.0, joint=False, who=None, spread=SPREAD):
     """Wrong choices with no rule and among the awards made when the first must beat every rival by k standard errors.
 
     The buyer chooses the lines. The standard error is the usual linearised one for a ratio, applied to the difference of two
@@ -103,7 +103,7 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
     scores the same upstream difference and adds its variance as such. A dict passed as `who` is filled, per rule, with the share of
     awards that go to the cheapest bidder, of cases in which a dearer bidder is truly best, and of these that it is awarded; under
     "picks" it receives the first-ranked and the cheapest bidder, the true scores and, per rule, whether an award is made.
-    `theta` may be a pair: own operations' share of emissions and of the social burden.
+    `theta` may be a pair: own operations' share of emissions and of the social burden. `spread` is the SD of log line impact.
     """
     n, pi = len(w), prof[2]
     ratio, resid, true, extra = [], 0.0, [], 0.0
@@ -111,10 +111,10 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
     common = rng_more.standard_normal((n, 5)) if joint else None
     shares = theta if isinstance(theta, tuple) else (theta, theta)
     for cut, weight, theta in zip(prof[:2], (w[:, [0], None], w[:, [2], None]), shares):
-        base = np.exp(SPREAD * rng.standard_normal((n, 1, lines)))
+        base = np.exp(spread * rng.standard_normal((n, 1, lines)))
         impact = base * (1 - cut[:, :, None] - line_sd * rng.standard_normal((n, 5, lines)))
         if slope:
-            impact = impact - base * slope * rng_more.standard_normal((n, 5, 1)) * np.log(base) / SPREAD
+            impact = impact - base * slope * rng_more.standard_normal((n, 5, 1)) * np.log(base) / spread
         whole = impact.sum(2) / base.sum(2)
         if upstream_sd:
             whole = theta * whole + (1 - theta) * (1 + upstream_sd * (common if joint else rng_more.standard_normal((n, 5))) - link * pi)
