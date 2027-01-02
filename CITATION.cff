@@ -12,7 +12,7 @@ version: "1.21.0"
 doi: "10.5281/zenodo.24648167"
 date-released: "2027-01-02"
 license: MIT
-repository-code: "https://github.com/jgp-founder/cross-pillar-price-trap-code"
+repository-code: "https://github.com/jgp-founder/ubl-lcsa-pricetrap"
 keywords:
   - industrial ecology
   - life cycle sustainability assessment

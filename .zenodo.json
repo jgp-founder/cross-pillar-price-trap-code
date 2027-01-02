@@ -18,7 +18,7 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/jgp-founder/cross-pillar-price-trap-code",
+      "identifier": "https://github.com/jgp-founder/ubl-lcsa-pricetrap",
       "relation": "isSupplementTo",
       "resource_type": "software",
       "scheme": "url"
