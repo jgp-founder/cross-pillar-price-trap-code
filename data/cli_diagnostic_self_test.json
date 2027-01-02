@@ -45,7 +45,7 @@
       "decision_governance": {
         "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",
         "permitted_uses": [
-          "Comparing this supplier with the sector-average reference supplier (Eq. 8); list rival bids with --bid before choosing among several suppliers",
+          "Comparing this supplier with the sector-average reference supplier (Eq. 7); list rival bids with --bid before choosing among several suppliers",
           "Comparison on emissions, cost, and working hours, with wage ratios carried and checked (not yet used in scoring)"
         ],
         "prohibited_uses": [

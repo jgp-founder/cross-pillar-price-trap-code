@@ -1,6 +1,6 @@
 """Two checks behind Online Resource 1, Sections S11 and S3.
 
-1. Choosing among several suppliers (Proposition 3(b), Eq. 9). Noise-free, freight-free comparison of the
+1. Choosing among several suppliers (Proposition 3(b), Eq. 8). Noise-free, freight-free comparison of the
    five supplier profiles when covered data are accurate and all suppliers share one coverage p. Four
    coverage rules are compared on the same weight draws, over the draws in which the truly best supplier
    charges a premium. Output: data/sim_selection_threshold_check.csv
@@ -51,10 +51,10 @@ def run_selection_check() -> pd.DataFrame:
             n += 1
             pairwise = np.array([pi[j] / B[j] if B[j] > pi[j] > 0 else np.nan for j in (2, 3, 4)])
             coverage = {
-                "pairwise": pi[true_best] / B[true_best] + MARGIN,  # Eq. 8 for the truly best supplier
-                "max_pairwise": np.nanmax(pairwise) + MARGIN,       # largest Eq. 8 value among S3-S5
+                "pairwise": pi[true_best] / B[true_best] + MARGIN,  # Eq. 7 for the truly best supplier
+                "max_pairwise": np.nanmax(pairwise) + MARGIN,       # largest Eq. 7 value among S3-S5
                 "default_075": 0.75,
-                "selection": p_sel + MARGIN,                        # Eq. 9
+                "selection": p_sel + MARGIN,                        # Eq. 8
             }
             for rule, p in coverage.items():
                 wrong[rule] += int(np.argmin(1.0 + pi - min(1.0, p) * B)) != true_best

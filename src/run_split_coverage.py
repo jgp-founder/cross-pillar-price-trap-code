@@ -1,10 +1,10 @@
-"""Wrong choices when emissions and social data cover different shares of spend (Eq. 10; Section 3.3; S21).
+"""Wrong choices when emissions and social data cover different shares of spend (Eq. 9; Section 3.3; S21).
 
 Emissions data often arrive first. The five profiles are compared without freight, tax, jitter or measurement noise, with
 the weight draws of run_threshold_margin.py that have a positive threshold.
-1. lag: one kind of data covers the Eq. (9) threshold plus 0.20 (capped at 1), the other covers a fixed amount less.
+1. lag: one kind of data covers the Eq. (8) threshold plus 0.20 (capped at 1), the other covers a fixed amount less.
 2. random_shares: both shares uniform on 0-1, all weights; choices for which the average, or the smaller, of the two shares
-   meets Eq. (9). "eq10_mismatch" counts draws where Eq. (10) and the actual choice disagree (always 0).
+   meets Eq. (8). "eq10_mismatch" counts draws where Eq. (9) and the actual choice disagree (always 0).
 3. spend_error_size: standard deviation of the log error that bundled tax and freight put into spend-based scores, from the
    wedges of the main run. Writes data/sim_split_coverage.csv.
 """
@@ -56,7 +56,7 @@ def main() -> None:
             for name, share in (("average", (q + l) / 2), ("smaller", np.minimum(q, l))):
                 met = share > t
                 rows.append({"test": "random_shares", "scenario": label, "uncovered_lines": fallback, "stakeholder_regime": "Global_Simplex",
-                             "setting": f"{name} share meets Eq. (9)", "draws": int(met.sum()),
+                             "setting": f"{name} share meets Eq. (8)", "draws": int(met.sum()),
                              "wrong_choice_pct": 100 * np.mean(wrong[met]), "eq10_mismatch": mismatch})
     pi = np.array([s[4] for s in sim.SUPPLIERS])
     rng = np.random.default_rng(sim.SEED + 113)

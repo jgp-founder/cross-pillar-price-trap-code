@@ -1,4 +1,4 @@
-"""Limits of scaling up a supplier's own documented lines (Eq. 11; Online Resource 1, Section S10).
+"""Limits of scaling up a supplier's own documented lines (Eq. 10; Online Resource 1, Section S10).
 
   averages   errors in the sector averages of the lines, which the buyer uses for every fill; also the mean of the bidders'
              own documented impacts in place of a sector average
@@ -89,7 +89,8 @@ def noisy(w, prof, p, sd, z, theta=1.0):
 
 
 def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0.0, rng_shared=None,
-              theta=1.0, upstream_sd=0.0, assumed_sd=None, slope=0.0, largest=False, rng_more=None):
+              theta=1.0, upstream_sd=0.0, assumed_sd=None, slope=0.0, largest=False, rng_more=None,
+              link=0.0, joint=False, who=None):
     """Wrong choices with no rule and among the awards made when the first must beat every rival by k standard errors.
 
     The buyer chooses the lines. The standard error is the usual linearised one for a ratio, applied to the difference of two
@@ -98,10 +99,14 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
     With `theta` below 1 the lines describe own operations only and the buyer sets upstream impacts at the sector average; they
     truly differ by `upstream_sd`, and the last rule adds the variance for `assumed_sd` (by default the true SD). `slope` is the
     SD between bidders of the change in the cut per SD of log line impact; `largest` documents the largest lines.
+    `link` lowers a bidder's true upstream impact by that share of its price premium, which the buyer does not know; `joint` gives both
+    scores the same upstream difference and adds its variance as such. A dict passed as `who` is filled, per rule, with the share of
+    awards that go to the cheapest bidder, of cases in which a dearer bidder is truly best, and of these that it is awarded.
     """
     n, pi = len(w), prof[2]
     ratio, resid, true, extra = [], 0.0, [], 0.0
     assumed = upstream_sd if assumed_sd is None else assumed_sd
+    common = rng_more.standard_normal((n, 5)) if joint else None
     for cut, weight in zip(prof[:2], (w[:, [0], None], w[:, [2], None])):
         base = np.exp(SPREAD * rng.standard_normal((n, 1, lines)))
         impact = base * (1 - cut[:, :, None] - line_sd * rng.standard_normal((n, 5, lines)))
@@ -109,7 +114,7 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
             impact = impact - base * slope * rng_more.standard_normal((n, 5, 1)) * np.log(base) / SPREAD
         whole = impact.sum(2) / base.sum(2)
         if upstream_sd:
-            whole = theta * whole + (1 - theta) * (1 + upstream_sd * rng_more.standard_normal((n, 5)))
+            whole = theta * whole + (1 - theta) * (1 + upstream_sd * (common if joint else rng_more.standard_normal((n, 5))) - link * pi)
         elif theta < 1:
             whole = theta * whole + 1 - theta
         true.append(whole)
@@ -134,13 +139,17 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
     if shared:
         rules.append((2, np.sqrt(se**2 + extra + extra[row, pick][:, None]), "2 standard errors with the shared error"))
     if assumed:
-        both = np.broadcast_to(extra, gap.shape)
+        both = np.broadcast_to(((w[:, [0]] + w[:, [2]]) * (1 - theta) * assumed) ** 2 if joint else extra, gap.shape)
         rules.append((2, np.sqrt(se**2 + both + both[row, pick][:, None]), "2 standard errors with the upstream variance"))
     for k, size, label in rules:
         rival = np.ones_like(gap, bool)
         rival[row, pick] = False
         clear = ((gap > k * size) | ~rival).all(1)
         out[label] = (100 * wrong[clear].mean(), 100 * clear.mean())
+        if who is not None:
+            cheapest, best = np.broadcast_to(pi, gap.shape).argmin(1), truth.argmin(1)
+            dearer = best != cheapest
+            who[label] = (100 * (pick == cheapest)[clear].mean(), 100 * dearer.mean(), 100 * (clear & ~wrong)[dearer].mean())
     return out
 
 
@@ -221,16 +230,17 @@ def backfire():
     return pd.DataFrame(rows, columns=["profiles", "group", "fill", "improved", "improved_true", "wrong"])
 
 
-def direct_share_simulated(name, exio, limits, shares):
+def direct_share_simulated(name, exio, limits, shares, cut_scale=1.0, draws=None):
     """Itemized amounts (Tier 1) in the full simulation when a supplier's own operations are only a share of the product's impact.
 
     Cuts and random supplier variation apply to the own-operations share; the rest is at the sector average, and freight is unchanged.
     The random sequence is that of the main run, so a share of 1 gives the all-weights rates of Table 2.
+    `cut_scale` multiplies all cuts; a dict passed as `draws` receives the cost weight, error and regret of every draw, by share.
     """
     keep, rng, out = sim.SUPPLIERS, np.random.default_rng(sim.SEED), {t: [] for t in shares}
     try:
         for arch, cfg in sim.ARCHETYPES.items():
-            sim.SUPPLIERS, twin = profile_set(name, limits[arch]), copy.deepcopy(rng)
+            sim.SUPPLIERS, twin = [(i, n, cut_scale * a, cut_scale * b, p) for i, n, a, b, p in profile_set(name, limits[arch])], copy.deepcopy(rng)
             mats = sim.simulate_archetype(rng, exio, "WA", arch, n_trials=5_000, tier05_acc=0.88)
             sim.SUPPLIERS = [(i, n, 1.0, 1.0, p) for i, n, _, _, p in sim.SUPPLIERS]  # no own impact: only freight is left
             freight = sim.simulate_archetype(twin, exio, "WA", arch, n_trials=5_000, tier05_acc=0.88)["Truth"]
@@ -243,7 +253,10 @@ def direct_share_simulated(name, exio, limits, shares):
                 pick = sim.evaluate_smaa_winners(*mats["Tier1_UBL_Monetary"], w)
                 for t in shares:
                     whole = (t * e + (1 - t) * (10_000 * sector["ghg"] + freight[0]), c, t * h + (1 - t) * (10_000 * sector["slca"] + freight[2]))
-                    out[t].append(judge_pick(pick, sum(w[:, [k]] * m / m[:, [1]] for k, m in enumerate(whole))))
+                    true = sum(w[:, [k]] * m / m[:, [1]] for k, m in enumerate(whole))
+                    out[t].append(judge_pick(pick, true))
+                    if draws is not None:
+                        draws.setdefault(t, []).append((w[:, 1], pick != true.argmin(1), true[np.arange(len(true)), pick] - true.min(1)))
     finally:
         sim.SUPPLIERS = keep
     return {t: np.mean(v, axis=0) for t, v in out.items()}

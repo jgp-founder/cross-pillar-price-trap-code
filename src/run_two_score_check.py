@@ -3,7 +3,7 @@
 The five main profiles are compared without freight, tax or jitter. Weights are uniform over all splits between cost and
 the other score. Covered values carry 4% log-normal noise; uncovered lines follow price. The hours comparison uses the
 part of the social cut that hours alone reveal (55%, as in Tier 2), and takes that part as the truth, because this use
-claims nothing about pay. "spend_error" columns add log-normal error to the spend-based score of uncovered lines. "margin": coverage 0.20 above Eq. (9), capped at 1, over the draws with a
+claims nothing about pay. "spend_error" columns add log-normal error to the spend-based score of uncovered lines. "margin": coverage 0.20 above Eq. (8), capped at 1, over the draws with a
 positive threshold (as in run_threshold_margin.py), like the full-coverage column. Writes data/sim_two_score_check.csv.
 """
 from __future__ import annotations

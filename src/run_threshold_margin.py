@@ -1,11 +1,11 @@
-"""Wrong choices when coverage exceeds the Eq. (9) threshold by a margin and supplier data are noisy (Section 3.3; S12).
+"""Wrong choices when coverage exceeds the Eq. (8) threshold by a margin and supplier data are noisy (Section 3.3; S12).
 
 At the threshold the two best suppliers tie by construction, so small errors decide the choice. The five
 profiles are compared without freight, tax or jitter, at the same coverage for every supplier. Covered emissions and
 social values carry independent log-normal noise; uncovered shares follow price. Weight draws are those of
 run_input_sensitivity.py and run_threshold_range.py; only draws with a positive threshold are used. Coverage is
 capped at 1. The run covers the six profile sets of Table 3 and two ways of scoring uncovered lines: from spending
-(Eq. 9), or with the same value for every bidder (neutral). A last set of rows adds log-normal error to the spend-based
+(Eq. 8), or with the same value for every bidder (neutral). A last set of rows adds log-normal error to the spend-based
 scores of uncovered lines, either one error per supplier for both scores ("shared": bundled tax or freight) or one per score
 ("separate": wrong sector factors). A neutral score has no such error. Regret is the true score of the choice minus the best
 true score (S2 = 1). Writes data/sim_threshold_margin.csv.

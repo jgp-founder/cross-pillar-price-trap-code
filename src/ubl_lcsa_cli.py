@@ -12,11 +12,11 @@ For each UBL 2.1 XML invoice (and aggregated across a batch), the tool:
   3. Audits line-level unitCode semantics against the 2,162-code UN/ECE Rec 20/21 concordance;
   4. Computes spend-weighted environmental completeness (p_Q) and labor/wage completeness (p_L)
      both before (Tier 2 native) and after (Tier 3 AdditionalItemProperty) remediation;
-  5. Compares coverage with the Proposition 3 (Eq. 8) threshold for each claim and reports permitted vs.
+  5. Compares coverage with the Proposition 3 (Eq. 7) threshold for each claim and reports permitted vs.
      prohibited claims. Environment-and-cost comparisons use w_S = 0 and hours-and-cost tracking uses
      w_E = 0, each with the buyer's remaining weights rescaled; three-score ranking uses the buyer's
      weights, with 0.75 as a cautious default floor. Rival bids (--bid) add the several-supplier threshold
-     of Proposition 3(b), Eq. 9.
+     of Proposition 3(b), Eq. 8.
 """
 from __future__ import annotations
 
@@ -134,7 +134,7 @@ def compute_selection_threshold(
     w_e: float,
     w_s: float,
 ) -> float:
-    """Proposition 3(b), Eq. 9: coverage above which the estimate picks the truly best supplier among this
+    """Proposition 3(b), Eq. 8: coverage above which the estimate picks the truly best supplier among this
     supplier (alpha, beta, pi), the sector-average reference (0, 0, 0) and the other bids (alpha, beta, pi)."""
     options = [(alpha, beta, pi), (0.0, 0.0, 0.0), *bids]
     B = [w_e * (a + p) + w_s * (b + p) for a, b, p in options]
@@ -174,9 +174,9 @@ def classify_decision_readiness(
             "achieved_tier": "Tier 3 (Decision-Grade 3-Pillar LCSA)",
             "permitted_uses": [
                 (
-                    "Within-sector selection among the listed bids (Eq. 9)"
+                    "Within-sector selection among the listed bids (Eq. 8)"
                     if has_bids
-                    else "Comparing this supplier with the sector-average reference supplier (Eq. 8); "
+                    else "Comparing this supplier with the sector-average reference supplier (Eq. 7); "
                     "list rival bids with --bid before choosing among several suppliers"
                 ),
                 "Comparison on emissions, cost, and working hours, with wage ratios carried and checked (not yet used in scoring)",
@@ -445,7 +445,7 @@ def main(argv: list[str] | None = None) -> None:
         assert classify_decision_readiness(True, [], 0.65, 0.0, 0.0, t)["achieved_tier"].startswith("Tier 1")
         assert classify_decision_readiness(True, [], 0.0, 0.0, 0.60, t)["achieved_tier"].startswith("Tier 2 (Work")
         assert classify_decision_readiness(True, [], 0.80, 0.80, 0.80, t)["achieved_tier"].startswith("Tier 3")
-        # Eq. 9: with no rival beyond the reference it equals Eq. 8.
+        # Eq. 8: with no rival beyond the reference it equals Eq. 7.
         third = 1.0 / 3.0
         assert compute_selection_threshold([], 0.18, 0.34, 0.44, third, third) == t["p_star_three_score"]
         inv = res["invoice_reports"][0]

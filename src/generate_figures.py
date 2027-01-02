@@ -1,10 +1,11 @@
 """Generate publication-grade, colour-blind-safe figures (vector PDF + 600-DPI PNG).
 
 Figures produced (manuscript number in brackets):
-  - figures/fig1_rec20_audit_and_exiobase_space.{pdf,png} [Fig. S3]
-  - figures/fig2_ai_paradox_and_social_backfire.{pdf,png} [Fig. 1]
+  - figures/fig1_rec20_audit_and_exiobase_space.{pdf,png} [Fig. S4]
+  - figures/fig2_social_backfire.{pdf,png} [Fig. 1]
   - figures/fig3_ternary_smaa_simplex.{pdf,png} [Fig. S1]
-  - figures/fig4_completeness_surface_and_regions.{pdf,png} [Fig. S2]
+  - figures/fig4_completeness_surface_and_regions.{pdf,png} [Fig. S3]
+  - figures/fig5_classifier_accuracy.{pdf,png} [Fig. S2]
 """
 from __future__ import annotations
 
@@ -179,14 +180,12 @@ def make_fig1() -> None:
     save_fig(fig, "fig1_rec20_audit_and_exiobase_space")
 
 
-def make_fig2() -> None:
+def make_fig5() -> None:
+    """Fig. S2: wrong choices by classifier accuracy (Lemma 1)."""
     ai_df = pd.read_csv(DATA_DIR / "sim_tier05_ai_accuracy_sweep.csv")
-    bf_df = pd.read_csv(DATA_DIR / "sim_tier2_social_backfire_curve.csv")
+    fig, ax1 = plt.subplots(figsize=(6.7, 3.3))
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(6.7, 6.2))  # journal: <=174 mm wide
-    fig.subplots_adjust(hspace=0.32)
-
-    # Panel A: Tier 0.5 AI Accuracy Sweep (mean across 4 archetypes)
+    # Tier 0.5 AI accuracy sweep (mean across 4 archetypes)
     ai_agg = ai_df.groupby("classifier_accuracy", as_index=False).mean(numeric_only=True)
     x_acc = ai_agg["classifier_accuracy"] * 100.0
 
@@ -206,10 +205,14 @@ def make_fig2() -> None:
 
     lines = l1 + l2 + l3
     ax1.legend(lines, [ln.get_label() for ln in lines], loc="lower left", frameon=True, facecolor="white", framealpha=0.94, fontsize=8.0)
-    ax1.set_title("a", loc="left", pad=6, fontsize=11.0, fontweight="bold")
     ax1.grid(True, ls=":", alpha=0.4)
+    save_fig(fig, "fig5_classifier_accuracy")
 
-    # Panel B: Corollary 1 — Social-Weighting Backfire in Tier 2 (Agri-Food, pQ=1, pL=0)
+
+def make_fig2() -> None:
+    """Fig. 1 of the main text: Corollary 1, social-weighting backfire in Tier 2 (agri-food, pQ=1, pL=0)."""
+    bf_df = pd.read_csv(DATA_DIR / "sim_tier2_social_backfire_curve.csv")
+    fig, ax2 = plt.subplots(figsize=(6.7, 3.3))  # journal: <=174 mm wide
     tier_styles = [
         ("Truth", "S5, true data", PALETTE["navy"], "-", "o"),
         ("Tier3_UBL_ItemProp", "S5, Tier 3: item details", PALETTE["teal_text"], "--", "s"),
@@ -231,11 +234,10 @@ def make_fig2() -> None:
     ax2.set_ylabel("Share of Tenders Won (%)")
     ax2.set_ylim(-4, 105)
     ax2.set_xlim(0.03, 0.87)
-    ax2.set_title("b", loc="left", pad=6, fontsize=11.0, fontweight="bold")
     ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=True, facecolor="white", framealpha=0.92, fontsize=8.0)
     ax2.grid(True, ls=":", alpha=0.4)
 
-    save_fig(fig, "fig2_ai_paradox_and_social_backfire")
+    save_fig(fig, "fig2_social_backfire")
 
 
 def barycentric_to_xy(w_e: np.ndarray, w_c: np.ndarray, w_s: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -501,7 +503,8 @@ def main() -> None:
     make_fig2()
     make_fig3()
     make_fig4()
-    print("All 4 figures generated cleanly.")
+    make_fig5()
+    print("All 5 figures generated cleanly.")
 
 
 if __name__ == "__main__":

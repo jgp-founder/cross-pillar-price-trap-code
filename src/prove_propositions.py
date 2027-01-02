@@ -29,7 +29,7 @@ def selection_threshold(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi: 
 def selection_thresholds(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi: np.ndarray,
                          fallback: str = "spend") -> tuple[np.ndarray, np.ndarray]:
     """Vectorized over weight draws w (n, 3): truly best supplier and coverage threshold for two ways of scoring
-    uncovered lines. "spend": price times a sector factor, Eq. (9). "neutral": the same sector-average value for
+    uncovered lines. "spend": price times a sector factor, Eq. (8). "neutral": the same sector-average value for
     every bidder, blended ratio p(1 - x_j) + (1 - p), so U_j(p) = const + w_C*pi_j - p*(w_E*alpha_j + w_S*beta_j)."""
     gain = w[:, [0]] * alpha + w[:, [2]] * beta
     cost = w[:, [1]] * pi
@@ -49,7 +49,7 @@ def selection_thresholds(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi:
 
 
 def verify_neutral_threshold(n: int = 20_000, seed: int = 20261126 + 7) -> dict[str, int]:
-    """Brute-force check of the neutral-score threshold, and of agreement with Eq. (9) for the spend fallback."""
+    """Brute-force check of the neutral-score threshold, and of agreement with Eq. (8) for the spend fallback."""
     rng = np.random.default_rng(seed)
     checked = failures = 0
     for _ in range(n):
@@ -94,7 +94,7 @@ def verify_selection_threshold(n: int = 20_000, seed: int = 20261126) -> dict[st
 
 def picks_best_split(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi: np.ndarray, p_q: np.ndarray,
                      p_l: np.ndarray, fallback: str = "spend") -> tuple[np.ndarray, np.ndarray]:
-    """Eq. (10), coverage p_q of emissions and p_l of social data (n,): truly best supplier t, and whether the estimate
+    """Eq. (9), coverage p_q of emissions and p_l of social data (n,): truly best supplier t, and whether the estimate
     picks it, i.e. whether p_q*w_E*(dE) + p_l*w_S*(dS) exceeds the cost gap to t against every rival, cheaper or dearer."""
     best = (w[:, [1]] * pi - w[:, [0]] * alpha - w[:, [2]] * beta).argmin(axis=1)
     spend = fallback == "spend"
@@ -107,8 +107,8 @@ def picks_best_split(w: np.ndarray, alpha: np.ndarray, beta: np.ndarray, pi: np.
 
 
 def verify_split_condition(n: int = 20_000, seed: int = 20261126 + 9) -> dict[str, int]:
-    """Brute-force check of Eq. (10) on random supplier sets with different emissions and social coverage, for both
-    ways of scoring uncovered lines; of its agreement with Eq. (9) at equal coverage; and of two tempting shortcuts."""
+    """Brute-force check of Eq. (9) on random supplier sets with different emissions and social coverage, for both
+    ways of scoring uncovered lines; of its agreement with Eq. (8) at equal coverage; and of two tempting shortcuts."""
     rng = np.random.default_rng(seed)
     failures = equal_failures = cheaper_only = smaller_met = smaller_wrong = 0
     for _ in range(n):
@@ -323,7 +323,7 @@ def main() -> None:
     assert sp.expand(gap - (p * (B_t - B_j) - (pi_t - pi_j))) == 0
     selection_checks = verify_selection_threshold()
 
-    # Different coverage of emissions (p_Q) and social data (p_L): Eq. (10)
+    # Different coverage of emissions (p_Q) and social data (p_L): Eq. (9)
     def _split(pi_x, al_x, be_x):
         return (w_E * (p_Q * (1 - al_x) + (1 - p_Q) * (1 + pi_x)) + w_C3 * (1 + pi_x)
                 + w_S * (p_L * (1 - be_x) + (1 - p_L) * (1 + pi_x)))
@@ -334,7 +334,7 @@ def main() -> None:
     split_checks = verify_split_condition()
 
     # -------------------------------------------------------------------------
-    # PROPOSITION 4: scaling up each supplier's own documented lines (Eq. 11), and the product-mix condition
+    # PROPOSITION 4: scaling up each supplier's own documented lines (Eq. 10), and the product-mix condition
     # -------------------------------------------------------------------------
     # Documented and undocumented lines have sector-average impacts b_D and b_U and hold shares p and 1 - p of spend.
     b_D, b_U = sp.symbols("b_D b_U", positive=True)
@@ -344,12 +344,12 @@ def main() -> None:
     mix = (b_D / p) / (b_D + b_U)
     share_ratio = sp.simplify(b_D * (1 - alpha) / (b_D + b_U) / p)
     assert sp.simplify(share_ratio - mix * (1 - alpha)) == 0
-    # Filling undocumented lines from spending with each line's own factor gives Eq. (8)'s blend with p read as the
+    # Filling undocumented lines from spending with each line's own factor gives Eq. (7)'s blend with p read as the
     # documented share of the order's sector-average impact.
     share_of_impact = b_D / (b_D + b_U)
     line_fill = (b_D * (1 - alpha) + b_U * (1 + pi)) / (b_D + b_U)
     assert sp.simplify(line_fill - (share_of_impact * (1 - alpha) + (1 - share_of_impact) * (1 + pi))) == 0
-    # One factor per euro for the undocumented lines and the same documented lines for all: Eq. (8) with x*alpha and y*beta.
+    # One factor per euro for the undocumented lines and the same documented lines for all: Eq. (7) with x*alpha and y*beta.
     x_E, y_S = sp.symbols("x y", positive=True)
     mixed_gap = (w_E * p * x_E * ((1 - alpha) - 1) + w_S * p * y_S * ((1 - beta) - 1)
                  + (w_E + w_S) * (1 - p) * pi + w_C3 * pi)

@@ -5,7 +5,7 @@ hours and agency office, supplier medians. The service is one worker-month, so h
 social score is g(r), with r the hourly pay divided by a low-pay line. The line is set at 2/3 of median pay, median pay and
 1.5 times median pay in the file, because it is an assumption. There is no emissions measure (w_E = 0), and weights are
 uniform over all splits between cost and social score. Both scores are divided by their mean over the suppliers compared.
-Ties for the lowest cost go to the better payer, which favours the spend-based score. Spending-based coverage follows Eq. (9).
+Ties for the lowest cost go to the better payer, which favours the spend-based score. Spending-based coverage follows Eq. (8).
 
   python src/run_brazil_coverage_check.py <folder>     needs python-calamine; same files as run_brazil_pay_check.py
 
