@@ -63,6 +63,7 @@ CORE_SCRIPTS = [
     "src/run_fill_comparison.py",
     "src/run_scale_up_limits.py",
     "src/run_award_limits.py",
+    "src/run_decision_cost.py",
     "src/run_normalisation_check.py",
     "src/run_coal_check.py",
     "src/build_zenodo_dataset_package.py",

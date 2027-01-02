@@ -101,13 +101,16 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
     SD between bidders of the change in the cut per SD of log line impact; `largest` documents the largest lines.
     `link` lowers a bidder's true upstream impact by that share of its price premium, which the buyer does not know; `joint` gives both
     scores the same upstream difference and adds its variance as such. A dict passed as `who` is filled, per rule, with the share of
-    awards that go to the cheapest bidder, of cases in which a dearer bidder is truly best, and of these that it is awarded.
+    awards that go to the cheapest bidder, of cases in which a dearer bidder is truly best, and of these that it is awarded; under
+    "picks" it receives the first-ranked and the cheapest bidder, the true scores and, per rule, whether an award is made.
+    `theta` may be a pair: own operations' share of emissions and of the social burden.
     """
     n, pi = len(w), prof[2]
     ratio, resid, true, extra = [], 0.0, [], 0.0
     assumed = upstream_sd if assumed_sd is None else assumed_sd
     common = rng_more.standard_normal((n, 5)) if joint else None
-    for cut, weight in zip(prof[:2], (w[:, [0], None], w[:, [2], None])):
+    shares = theta if isinstance(theta, tuple) else (theta, theta)
+    for cut, weight, theta in zip(prof[:2], (w[:, [0], None], w[:, [2], None]), shares):
         base = np.exp(SPREAD * rng.standard_normal((n, 1, lines)))
         impact = base * (1 - cut[:, :, None] - line_sd * rng.standard_normal((n, 5, lines)))
         if slope:
@@ -139,7 +142,7 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
     if shared:
         rules.append((2, np.sqrt(se**2 + extra + extra[row, pick][:, None]), "2 standard errors with the shared error"))
     if assumed:
-        both = np.broadcast_to(((w[:, [0]] + w[:, [2]]) * (1 - theta) * assumed) ** 2 if joint else extra, gap.shape)
+        both = np.broadcast_to(((w[:, [0]] * (1 - shares[0]) + w[:, [2]] * (1 - shares[1])) * assumed) ** 2 if joint else extra, gap.shape)
         rules.append((2, np.sqrt(se**2 + both + both[row, pick][:, None]), "2 standard errors with the upstream variance"))
     for k, size, label in rules:
         rival = np.ones_like(gap, bool)
@@ -149,6 +152,7 @@ def precision(w, prof, documented, lines, line_sd, rng, average_sd=0.0, shared=0
         if who is not None:
             cheapest, best = np.broadcast_to(pi, gap.shape).argmin(1), truth.argmin(1)
             dearer = best != cheapest
+            who.setdefault("picks", {"first": pick, "cheapest": cheapest, "truth": truth})[label] = clear
             who[label] = (100 * (pick == cheapest)[clear].mean(), 100 * dearer.mean(), 100 * (clear & ~wrong)[dearer].mean())
     return out
 

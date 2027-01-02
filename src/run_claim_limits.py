@@ -14,7 +14,7 @@ Seven checks on the five main profiles unless stated otherwise:
 6. normalization: wrong choices just above Eq. (8), and 0.20 above, when scores are divided by the best bidder, scaled
    min-max or divided by the vector norm instead of by a fixed reference. The truth uses the same scaling. No noise.
 7. hydrogen: who wins the published hydrogen case under different ways of combining the 23 PSILCA rows (same 10,000
-   weight draws as Table S26).
+   weight draws as Table S25).
 Writes data/sim_claim_limits.csv (one row per result).
 """
 from __future__ import annotations

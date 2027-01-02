@@ -190,7 +190,7 @@ def make_fig5() -> None:
     x_acc = ai_agg["classifier_accuracy"] * 100.0
 
     l1 = ax1.plot(x_acc, ai_agg["decision_inversion_rate"] * 100.0, "-o", color=PALETTE["vermilion"], lw=2.2, ms=5, label="Wrong supplier choices (%)")
-    l2 = ax1.plot(x_acc, (1.0 - ai_agg["b1_S1_lowcost"]) * 100.0, "--s", color=PALETTE["navy"], lw=1.8, ms=4.5, label="S1 (low-cost, low-standard) not chosen (%)")
+    l2 = ax1.plot(x_acc, (1.0 - ai_agg["b1_S1_lowcost"]) * 100.0, "--s", color=PALETTE["navy"], lw=1.8, ms=4.5, label="P1 (low-cost, low-standard) not chosen (%)")
     ax1.set_xlabel("AI Classification Accuracy of Ledger Entries (%)")
     ax1.set_ylabel("Share of Tenders (%)")
     ax1.set_ylim(0, 105)
@@ -214,19 +214,19 @@ def make_fig2() -> None:
     bf_df = pd.read_csv(DATA_DIR / "sim_tier2_social_backfire_curve.csv")
     fig, ax2 = plt.subplots(figsize=(6.7, 3.3))  # journal: <=174 mm wide
     tier_styles = [
-        ("Truth", "S5, true data", PALETTE["navy"], "-", "o"),
-        ("Tier3_UBL_ItemProp", "S5, Tier 3: item details", PALETTE["teal_text"], "--", "s"),
-        ("Tier2_UBL_Quantity", "S5, Tier 2: supplier footprints, social score from spending", PALETTE["vermilion"], "-", "^"),
+        ("Truth", "P5, true data", PALETTE["navy"], "-", "o"),
+        ("Tier3_UBL_ItemProp", "P5, Tier 3: item details", PALETTE["teal_text"], "--", "s"),
+        ("Tier2_UBL_Quantity", "P5, Tier 2: supplier footprints, social score from spending", PALETTE["vermilion"], "-", "^"),
     ]
     for t_key, lbl, col, ls, mk in tier_styles:
         sub = bf_df[bf_df["tier"] == t_key]
         ax2.plot(sub["w_S"], sub["s5_win_prob_5supplier"] * 100.0, linestyle=ls, marker=mk, color=col, lw=2.1, ms=4.5, label=lbl)
     t2 = bf_df[bf_df["tier"] == "Tier2_UBL_Quantity"]
     ax2.plot(t2["w_S"], t2["improved_win_prob_5supplier"] * 100.0, linestyle="-.", marker="v", color=PALETTE["amber"], lw=2.1, ms=4.5,
-             label="S3–S5 together, Tier 2")
+             label="P3–P5 together, Tier 2")
     neutral = bf_df[bf_df["tier"] == "Tier2_Neutral_Social"]
-    for col_name, mk, lbl in (("s5_win_prob_5supplier", "x", "S5, supplier footprints, neutral social score"),
-                              ("improved_win_prob_5supplier", "+", "S3–S5 together, neutral social score")):
+    for col_name, mk, lbl in (("s5_win_prob_5supplier", "x", "P5, supplier footprints, neutral social score"),
+                              ("improved_win_prob_5supplier", "+", "P3–P5 together, neutral social score")):
         ax2.plot(neutral["w_S"], neutral[col_name] * 100.0, linestyle=(0, (1, 1)), marker=mk, color=PALETTE["purple"] if "purple" in PALETTE else "#7B3294",
                  lw=1.6, ms=6.0, label=lbl)
 
@@ -274,11 +274,11 @@ def make_fig3() -> None:
     gx, gy = barycentric_to_xy(W_grid[:, 0], W_grid[:, 1], W_grid[:, 2])
 
     sup_colors = {
-        0: PALETTE["vermilion"],  # S1 Low-cost, low-standard
-        1: PALETTE["grey"],       # S2 Baseline
-        2: PALETTE["blue"],       # S3 Green-Tech Only
-        3: PALETTE["amber"],      # S4 Fewer Low-Pay Risk Hours
-        4: PALETTE["teal"],       # S5 Small Firm, Cleaner, Fewer Risk Hours
+        0: PALETTE["vermilion"],  # P1 Low-cost, low-standard
+        1: PALETTE["grey"],       # P2 Baseline
+        2: PALETTE["blue"],       # P3 Green-Tech Only
+        3: PALETTE["amber"],      # P4 Fewer Low-Pay Risk Hours
+        4: PALETTE["teal"],       # P5 Small Firm, Cleaner, Fewer Risk Hours
     }
     sup_hatches = {
         0: "///",
@@ -287,7 +287,7 @@ def make_fig3() -> None:
         3: "xxx",
         4: "",
     }
-    sup_codes = {0: "S1", 1: "S2", 2: "S3", 3: "S4", 4: "S5"}
+    sup_codes = {0: "P1", 1: "P2", 2: "P3", 3: "P4", 4: "P5"}
 
     panels = [
         ("Truth", "a"),
@@ -339,7 +339,7 @@ def make_fig3() -> None:
             x2, y2 = barycentric_to_xy(0, 1 - frac, frac)
             ax.plot([x1, x2], [y1, y2], color="white", lw=0.6, alpha=0.55)
 
-        # Direct region labels (S1..S5) at zone centroids for colorblind/grayscale readability
+        # Direct region labels (P1..P5) at zone centroids for colorblind/grayscale readability
         for k in range(5):
             mask_k = dom_winner == k
             if int(mask_k.sum()) >= 15:
@@ -361,7 +361,7 @@ def make_fig3() -> None:
         ax.text(
             -0.06,
             0.73,
-            f"Improved suppliers (S3–S5): {pro_share:.1f}%\nS1 (low-cost, low-standard): {sweat_share:.1f}%",
+            f"Improved suppliers (P3–P5): {pro_share:.1f}%\nP1 (low-cost, low-standard): {sweat_share:.1f}%",
             fontsize=8.0,
             bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor="#CCCCCC", alpha=0.94),
         )
@@ -373,11 +373,11 @@ def make_fig3() -> None:
         ax.axis("off")
 
     legend_handles = [
-        Patch(facecolor=PALETTE["vermilion"], hatch="///", edgecolor="#222222", label="S1: Low-cost, low-standard (12% cheaper, 22% more emissions, 30% more social risk)"),
-        Patch(facecolor=PALETTE["grey"], hatch="...", edgecolor="#222222", label="S2: Conventional (sector average)"),
-        Patch(facecolor=PALETTE["blue"], hatch="\\\\\\", edgecolor="#222222", label="S3: Green technology (36% fewer emissions, 13% dearer)"),
-        Patch(facecolor=PALETTE["amber"], hatch="xxx", edgecolor="#222222", label="S4: Fewer low-pay risk hours (46% less social risk, 14% dearer)"),
-        Patch(facecolor=PALETTE["teal"], edgecolor="#222222", label="S5: Small firm doing both (34% and 44% lower, 18% dearer)"),
+        Patch(facecolor=PALETTE["vermilion"], hatch="///", edgecolor="#222222", label="P1: Low-cost, low-standard (12% cheaper, 22% more emissions, 30% more social risk)"),
+        Patch(facecolor=PALETTE["grey"], hatch="...", edgecolor="#222222", label="P2: Conventional (sector average)"),
+        Patch(facecolor=PALETTE["blue"], hatch="\\\\\\", edgecolor="#222222", label="P3: Green technology (36% fewer emissions, 13% dearer)"),
+        Patch(facecolor=PALETTE["amber"], hatch="xxx", edgecolor="#222222", label="P4: Fewer low-pay risk hours (46% less social risk, 14% dearer)"),
+        Patch(facecolor=PALETTE["teal"], edgecolor="#222222", label="P5: Small firm doing both (34% and 44% lower, 18% dearer)"),
     ]
     fig.legend(handles=legend_handles, loc="lower center", ncol=1, frameon=True, facecolor="white", fontsize=8.0, bbox_to_anchor=(0.5, 0.0))
 

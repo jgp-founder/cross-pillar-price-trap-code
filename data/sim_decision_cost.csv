@@ -1,0 +1,302 @@
+test,profiles,setting,method,wrong_choice_pct,mean_regret,dearer_pick_not_best_pct,dearer_pick_worse_than_cheapest_pct,awards_made_pct
+decide,main,"3 of 40 lines, cuts SD 10 points",always rank,23.04,0.0052,24.7,1.3,
+decide,main,"3 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",64.73,0.2247,,,35.5
+decide,main,"3 of 40 lines, cuts SD 10 points",always the cheapest,90.82,0.3456,,,
+decide,main,"3 of 40 lines, cuts SD 20 points",always rank,34.8,0.0147,36.9,2.4,
+decide,main,"3 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",79.03,0.2822,,,19.9
+decide,main,"3 of 40 lines, cuts SD 20 points",always the cheapest,91.03,0.3478,,,
+decide,main,"5 of 40 lines, cuts SD 10 points",always rank,19.24,0.0035,20.7,1.0,
+decide,main,"5 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",61.16,0.2159,,,37.9
+decide,main,"5 of 40 lines, cuts SD 10 points",always the cheapest,90.82,0.3456,,,
+decide,main,"5 of 40 lines, cuts SD 20 points",always rank,29.53,0.0102,31.5,1.9,
+decide,main,"5 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",77.75,0.2823,,,20.2
+decide,main,"5 of 40 lines, cuts SD 20 points",always the cheapest,91.03,0.3478,,,
+decide,main,"10 of 40 lines, cuts SD 10 points",always rank,13.75,0.0018,14.8,0.6,
+decide,main,"10 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",50.62,0.1787,,,48.3
+decide,main,"10 of 40 lines, cuts SD 10 points",always the cheapest,90.82,0.3456,,,
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.0-0.3",always rank,13.07,0.0022,13.1,0.0,
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.0-0.3","2 standard errors, else the cheapest",50.05,0.2556,,,50.8
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.0-0.3",always the cheapest,100.0,0.5185,,,
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.3-0.5",always rank,15.28,0.0018,15.3,0.0,
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.3-0.5","2 standard errors, else the cheapest",59.11,0.1624,,,41.8
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.3-0.5",always the cheapest,100.0,0.2789,,,
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.5-0.7",always rank,18.93,0.0016,18.4,1.7,
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.5-0.7","2 standard errors, else the cheapest",65.79,0.0626,,,32.0
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.5-0.7",always the cheapest,96.54,0.0979,,,
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.7-1.0",always rank,4.29,0.0003,45.3,41.8,
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.7-1.0","2 standard errors, else the cheapest",4.56,0.0005,,,80.2
+decide,main,"10 of 40 lines, cuts SD 10 points, cost weight 0.7-1.0",always the cheapest,5.56,0.0008,,,
+decide,main,"10 of 40 lines, cuts SD 20 points",always rank,21.88,0.0055,23.4,1.2,
+decide,main,"10 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",71.32,0.2591,,,26.7
+decide,main,"10 of 40 lines, cuts SD 20 points",always the cheapest,91.03,0.3478,,,
+decide,main,"20 of 40 lines, cuts SD 10 points",always rank,8.74,0.0008,9.4,0.3,
+decide,main,"20 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",35.9,0.1281,,,63.3
+decide,main,"20 of 40 lines, cuts SD 10 points",always the cheapest,90.82,0.3456,,,
+decide,main,"20 of 40 lines, cuts SD 20 points",always rank,13.99,0.0022,15.0,0.6,
+decide,main,"20 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",55.02,0.1968,,,43.5
+decide,main,"20 of 40 lines, cuts SD 20 points",always the cheapest,91.03,0.3478,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 2%",always rank,22.68,0.0025,36.5,4.7,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 2%","2 standard errors, else the cheapest",55.02,0.0382,,,33.3
+decide,main,"10 of 40 lines, own share 20%, upstream SD 2%",always the cheapest,55.29,0.0385,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%",always rank,36.31,0.0101,53.3,11.1,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%","2 standard errors, else the cheapest",59.01,0.0463,,,21.0
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%",always the cheapest,59.01,0.0463,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.0-0.3",always rank,52.32,0.0157,52.2,8.8,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.0-0.3","2 standard errors, else the cheapest",96.83,0.0869,,,0.0
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.0-0.3",always the cheapest,96.83,0.0869,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.3-0.5",always rank,39.5,0.0089,70.1,45.1,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.3-0.5","2 standard errors, else the cheapest",40.29,0.0095,,,0.0
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.3-0.5",always the cheapest,40.29,0.0095,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.5-0.7",always rank,1.77,0.0002,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.5-0.7","2 standard errors, else the cheapest",1.77,0.0002,,,73.5
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.5-0.7",always the cheapest,1.77,0.0002,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.7-1.0",always rank,0.0,0.0,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.7-1.0","2 standard errors, else the cheapest",0.0,0.0,,,100.0
+decide,main,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.7-1.0",always the cheapest,0.0,0.0,,,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 10%",always rank,47.66,0.0282,64.6,22.3,
+decide,main,"10 of 40 lines, own share 20%, upstream SD 10%","2 standard errors, else the cheapest",62.5,0.0645,,,11.6
+decide,main,"10 of 40 lines, own share 20%, upstream SD 10%",always the cheapest,62.5,0.0645,,,
+decide,main,"10 of 40 lines, own share 50%, upstream SD 2%",always rank,15.72,0.0015,19.0,1.4,
+decide,main,"10 of 40 lines, own share 50%, upstream SD 2%","2 standard errors, else the cheapest",54.09,0.0907,,,42.2
+decide,main,"10 of 40 lines, own share 50%, upstream SD 2%",always the cheapest,78.66,0.1421,,,
+decide,main,"10 of 40 lines, own share 50%, upstream SD 5%",always rank,22.94,0.0038,27.2,2.0,
+decide,main,"10 of 40 lines, own share 50%, upstream SD 5%","2 standard errors, else the cheapest",72.15,0.1272,,,22.0
+decide,main,"10 of 40 lines, own share 50%, upstream SD 5%",always the cheapest,79.24,0.1444,,,
+decide,main,"10 of 40 lines, own share 50%, upstream SD 10%",always rank,33.14,0.01,38.5,3.4,
+decide,main,"10 of 40 lines, own share 50%, upstream SD 10%","2 standard errors, else the cheapest",80.19,0.1507,,,10.9
+decide,main,"10 of 40 lines, own share 50%, upstream SD 10%",always the cheapest,80.21,0.1507,,,
+decide,main,"10 of 40 lines, own share 15% of emissions and 48% of hours, upstream SD 5%",always rank,34.0,0.0082,44.1,5.5,
+decide,main,"10 of 40 lines, own share 15% of emissions and 48% of hours, upstream SD 5%","2 standard errors, else the cheapest",69.54,0.0923,,,17.5
+decide,main,"10 of 40 lines, own share 15% of emissions and 48% of hours, upstream SD 5%",always the cheapest,69.66,0.0924,,,
+decide,main,"10 of 40 lines, own share 48% of emissions and 15% of hours, upstream SD 5%",always rank,33.08,0.0078,43.8,6.1,
+decide,main,"10 of 40 lines, own share 48% of emissions and 15% of hours, upstream SD 5%","2 standard errors, else the cheapest",67.1,0.0748,,,19.0
+decide,main,"10 of 40 lines, own share 48% of emissions and 15% of hours, upstream SD 5%",always the cheapest,67.2,0.0749,,,
+decide,random,"3 of 40 lines, cuts SD 10 points",always rank,14.66,0.0044,16.7,6.4,
+decide,random,"3 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",37.45,0.0553,,,50.7
+decide,random,"3 of 40 lines, cuts SD 10 points",always the cheapest,67.52,0.1222,,,
+decide,random,"3 of 40 lines, cuts SD 20 points",always rank,26.84,0.0154,30.2,13.4,
+decide,random,"3 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",54.09,0.0894,,,27.0
+decide,random,"3 of 40 lines, cuts SD 20 points",always the cheapest,67.72,0.1234,,,
+decide,random,"5 of 40 lines, cuts SD 10 points",always rank,11.64,0.0027,13.3,5.0,
+decide,random,"5 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",32.51,0.0466,,,56.5
+decide,random,"5 of 40 lines, cuts SD 10 points",always the cheapest,67.52,0.1222,,,
+decide,random,"5 of 40 lines, cuts SD 20 points",always rank,21.82,0.0098,24.7,10.3,
+decide,random,"5 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",50.18,0.0815,,,31.7
+decide,random,"5 of 40 lines, cuts SD 20 points",always the cheapest,67.72,0.1234,,,
+decide,random,"10 of 40 lines, cuts SD 10 points",always rank,7.77,0.0012,8.9,3.3,
+decide,random,"10 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",24.68,0.0338,,,67.0
+decide,random,"10 of 40 lines, cuts SD 10 points",always the cheapest,67.52,0.1222,,,
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.0-0.3",always rank,8.68,0.0017,9.0,2.7,
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.0-0.3","2 standard errors, else the cheapest",28.65,0.0504,,,63.8
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.0-0.3",always the cheapest,77.3,0.1768,,,
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.3-0.5",always rank,8.19,0.0011,9.5,3.7,
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.3-0.5","2 standard errors, else the cheapest",24.94,0.0257,,,65.7
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.3-0.5",always the cheapest,67.84,0.0979,,,
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.5-0.7",always rank,6.35,0.0006,8.1,4.2,
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.5-0.7","2 standard errors, else the cheapest",19.76,0.0116,,,70.3
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.5-0.7",always the cheapest,55.74,0.0487,,,
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.7-1.0",always rank,4.14,0.0002,7.7,5.2,
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.7-1.0","2 standard errors, else the cheapest",10.64,0.0021,,,81.8
+decide,random,"10 of 40 lines, cuts SD 10 points, cost weight 0.7-1.0",always the cheapest,33.29,0.0135,,,
+decide,random,"10 of 40 lines, cuts SD 20 points",always rank,15.11,0.0046,17.2,6.6,
+decide,random,"10 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",41.58,0.0636,,,43.6
+decide,random,"10 of 40 lines, cuts SD 20 points",always the cheapest,67.72,0.1234,,,
+decide,random,"20 of 40 lines, cuts SD 10 points",always rank,4.58,0.0004,5.2,1.8,
+decide,random,"20 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",15.94,0.0208,,,78.7
+decide,random,"20 of 40 lines, cuts SD 10 points",always the cheapest,67.52,0.1222,,,
+decide,random,"20 of 40 lines, cuts SD 20 points",always rank,9.1,0.0017,10.3,3.7,
+decide,random,"20 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",28.63,0.0404,,,61.6
+decide,random,"20 of 40 lines, cuts SD 20 points",always the cheapest,67.72,0.1234,,,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 2%",always rank,15.07,0.0015,21.5,10.6,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 2%","2 standard errors, else the cheapest",37.33,0.0125,,,42.0
+decide,random,"10 of 40 lines, own share 20%, upstream SD 2%",always the cheapest,47.64,0.0179,,,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%",always rank,30.28,0.0076,40.4,22.1,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%","2 standard errors, else the cheapest",50.43,0.0238,,,15.0
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%",always the cheapest,50.77,0.024,,,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.0-0.3",always rank,40.31,0.0116,42.5,20.6,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.0-0.3","2 standard errors, else the cheapest",69.16,0.0388,,,1.2
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.0-0.3",always the cheapest,69.4,0.039,,,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.3-0.5",always rank,27.38,0.0054,36.4,24.8,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.3-0.5","2 standard errors, else the cheapest",43.43,0.0138,,,11.0
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.3-0.5",always the cheapest,43.9,0.0141,,,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.5-0.7",always rank,16.17,0.002,32.9,27.2,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.5-0.7","2 standard errors, else the cheapest",24.79,0.0048,,,34.6
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.5-0.7",always the cheapest,25.27,0.0049,,,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.7-1.0",always rank,7.27,0.0005,31.8,29.8,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.7-1.0","2 standard errors, else the cheapest",10.45,0.001,,,67.4
+decide,random,"10 of 40 lines, own share 20%, upstream SD 5%, cost weight 0.7-1.0",always the cheapest,10.75,0.0011,,,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 10%",always rank,45.61,0.0242,56.2,33.1,
+decide,random,"10 of 40 lines, own share 20%, upstream SD 10%","2 standard errors, else the cheapest",56.75,0.0407,,,5.7
+decide,random,"10 of 40 lines, own share 20%, upstream SD 10%",always the cheapest,56.75,0.0407,,,
+decide,random,"10 of 40 lines, own share 50%, upstream SD 2%",always rank,8.3,0.0008,10.2,4.2,
+decide,random,"10 of 40 lines, own share 50%, upstream SD 2%","2 standard errors, else the cheapest",25.99,0.0179,,,63.7
+decide,random,"10 of 40 lines, own share 50%, upstream SD 2%",always the cheapest,59.92,0.0541,,,
+decide,random,"10 of 40 lines, own share 50%, upstream SD 5%",always rank,13.2,0.0021,15.9,6.6,
+decide,random,"10 of 40 lines, own share 50%, upstream SD 5%","2 standard errors, else the cheapest",38.24,0.0296,,,45.8
+decide,random,"10 of 40 lines, own share 50%, upstream SD 5%",always the cheapest,60.19,0.0554,,,
+decide,random,"10 of 40 lines, own share 50%, upstream SD 10%",always rank,22.48,0.0065,26.3,11.4,
+decide,random,"10 of 40 lines, own share 50%, upstream SD 10%","2 standard errors, else the cheapest",53.71,0.0494,,,22.2
+decide,random,"10 of 40 lines, own share 50%, upstream SD 10%",always the cheapest,61.22,0.0598,,,
+decide,random,"10 of 40 lines, own share 15% of emissions and 48% of hours, upstream SD 5%",always rank,23.01,0.0053,28.4,13.9,
+decide,random,"10 of 40 lines, own share 15% of emissions and 48% of hours, upstream SD 5%","2 standard errors, else the cheapest",46.74,0.0282,,,27.1
+decide,random,"10 of 40 lines, own share 15% of emissions and 48% of hours, upstream SD 5%",always the cheapest,55.38,0.0377,,,
+decide,random,"10 of 40 lines, own share 48% of emissions and 15% of hours, upstream SD 5%",always rank,22.8,0.0054,28.2,14.0,
+decide,random,"10 of 40 lines, own share 48% of emissions and 15% of hours, upstream SD 5%","2 standard errors, else the cheapest",46.72,0.0284,,,27.2
+decide,random,"10 of 40 lines, own share 48% of emissions and 15% of hours, upstream SD 5%",always the cheapest,55.32,0.0378,,,
+decide,"main, improvements halved","10 of 40 lines, cuts SD 10 points",always rank,21.49,0.0029,25.8,2.8,
+decide,"main, improvements halved","10 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",63.27,0.108,,,31.3
+decide,"main, improvements halved","10 of 40 lines, cuts SD 10 points",always the cheapest,78.78,0.1426,,,
+decide,"main, improvements halved","3 of 40 lines, cuts SD 20 points",always rank,46.1,0.0199,52.7,8.9,
+decide,"main, improvements halved","3 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",75.76,0.1334,,,14.1
+decide,"main, improvements halved","3 of 40 lines, cuts SD 20 points",always the cheapest,79.64,0.1462,,,
+decide,"main, improvements halved","10 of 40 lines, own share 20%, upstream SD 5%",always rank,35.89,0.0115,65.9,25.0,
+decide,"main, improvements halved","10 of 40 lines, own share 20%, upstream SD 5%","2 standard errors, else the cheapest",44.65,0.0226,,,25.8
+decide,"main, improvements halved","10 of 40 lines, own share 20%, upstream SD 5%",always the cheapest,44.65,0.0226,,,
+decide,"random, improvements halved","10 of 40 lines, cuts SD 10 points",always rank,13.69,0.0022,17.0,7.4,
+decide,"random, improvements halved","10 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",36.31,0.0272,,,48.5
+decide,"random, improvements halved","10 of 40 lines, cuts SD 10 points",always the cheapest,60.08,0.0544,,,
+decide,"random, improvements halved","3 of 40 lines, cuts SD 20 points",always rank,40.07,0.021,48.4,27.9,
+decide,"random, improvements halved","3 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",56.46,0.051,,,15.1
+decide,"random, improvements halved","3 of 40 lines, cuts SD 20 points",always the cheapest,60.53,0.0566,,,
+decide,"random, improvements halved","10 of 40 lines, own share 20%, upstream SD 5%",always rank,38.15,0.0105,55.1,34.4,
+decide,"random, improvements halved","10 of 40 lines, own share 20%, upstream SD 5%","2 standard errors, else the cheapest",46.31,0.0166,,,12.9
+decide,"random, improvements halved","10 of 40 lines, own share 20%, upstream SD 5%",always the cheapest,46.31,0.0166,,,
+decide,correlation -0.9,"10 of 40 lines, cuts SD 10 points",always rank,7.29,0.0011,14.6,10.5,
+decide,correlation -0.9,"10 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",15.38,0.0088,,,69.9
+decide,correlation -0.9,"10 of 40 lines, cuts SD 10 points",always the cheapest,31.61,0.0288,,,
+decide,correlation -0.9,"3 of 40 lines, cuts SD 20 points",always rank,24.81,0.0145,46.8,38.3,
+decide,correlation -0.9,"3 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",28.46,0.0238,,,31.1
+decide,correlation -0.9,"3 of 40 lines, cuts SD 20 points",always the cheapest,32.41,0.0301,,,
+decide,correlation -0.9,"10 of 40 lines, own share 20%, upstream SD 5%",always rank,26.75,0.0066,45.9,33.7,
+decide,correlation -0.9,"10 of 40 lines, own share 20%, upstream SD 5%","2 standard errors, else the cheapest",32.78,0.0105,,,19.0
+decide,correlation -0.9,"10 of 40 lines, own share 20%, upstream SD 5%",always the cheapest,32.79,0.0105,,,
+decide,correlation -0.5,"10 of 40 lines, cuts SD 10 points",always rank,7.52,0.0012,10.1,5.2,
+decide,correlation -0.5,"10 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",19.98,0.0185,,,68.8
+decide,correlation -0.5,"10 of 40 lines, cuts SD 10 points",always the cheapest,51.37,0.0709,,,
+decide,correlation -0.5,"3 of 40 lines, cuts SD 20 points",always rank,25.79,0.0149,34.6,21.4,
+decide,correlation -0.5,"3 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",42.19,0.0528,,,29.4
+decide,correlation -0.5,"3 of 40 lines, cuts SD 20 points",always the cheapest,51.74,0.0722,,,
+decide,correlation -0.5,"10 of 40 lines, own share 20%, upstream SD 5%",always rank,28.31,0.007,41.6,26.8,
+decide,correlation -0.5,"10 of 40 lines, own share 20%, upstream SD 5%","2 standard errors, else the cheapest",41.43,0.0165,,,17.5
+decide,correlation -0.5,"10 of 40 lines, own share 20%, upstream SD 5%",always the cheapest,41.62,0.0167,,,
+decide,correlation +0.5,"10 of 40 lines, cuts SD 10 points",always rank,8.97,0.0014,9.4,2.1,
+decide,correlation +0.5,"10 of 40 lines, cuts SD 10 points","2 standard errors, else the cheapest",30.93,0.0539,,,63.4
+decide,correlation +0.5,"10 of 40 lines, cuts SD 10 points",always the cheapest,80.63,0.1707,,,
+decide,correlation +0.5,"3 of 40 lines, cuts SD 20 points",always rank,29.98,0.0164,30.9,8.6,
+decide,correlation +0.5,"3 of 40 lines, cuts SD 20 points","2 standard errors, else the cheapest",65.2,0.129,,,23.8
+decide,correlation +0.5,"3 of 40 lines, cuts SD 20 points",always the cheapest,80.71,0.1723,,,
+decide,correlation +0.5,"10 of 40 lines, own share 20%, upstream SD 5%",always rank,34.34,0.0086,43.1,19.7,
+decide,correlation +0.5,"10 of 40 lines, own share 20%, upstream SD 5%","2 standard errors, else the cheapest",58.59,0.0302,,,12.0
+decide,correlation +0.5,"10 of 40 lines, own share 20%, upstream SD 5%",always the cheapest,58.8,0.0303,,,
+two_shares,main,"pairs of shares from EXIOBASE sectors, exact data",mean of the two shares,22.09,0.0031,,,
+two_shares,main,"pairs of shares from EXIOBASE sectors, exact data",emissions share for both,26.32,0.0111,,,
+two_shares,main,"pairs of shares from EXIOBASE sectors, exact data",each score's own share,0.0,0.0,,,
+two_shares,random,"pairs of shares from EXIOBASE sectors, exact data",mean of the two shares,15.13,0.0026,,,
+two_shares,random,"pairs of shares from EXIOBASE sectors, exact data",emissions share for both,17.64,0.0044,,,
+two_shares,random,"pairs of shares from EXIOBASE sectors, exact data",each score's own share,0.0,0.0,,,
+freight,main,"own share 20%, cost weight 0.0-0.3",with freight,97.63,0.0771,,,
+freight,main,"own share 20%, cost weight 0.3-0.4",with freight,58.98,0.0138,,,
+freight,main,"own share 20%, cost weight 0.4-0.5",with freight,25.79,0.0037,,,
+freight,main,"own share 20%, cost weight 0.5-0.6",with freight,8.57,0.001,,,
+freight,main,"own share 20%, cost weight 0.6-0.7",with freight,2.34,0.0003,,,
+freight,main,"own share 20%, cost weight 0.7-0.8",with freight,0.91,0.0001,,,
+freight,main,"own share 20%, cost weight 0.8-1.0",with freight,0.0,0.0,,,
+freight,main,"own share 20%, cost weight 0.0-1.0",with freight,61.09,0.0413,,,
+freight,main,"own share 50%, cost weight 0.0-0.3",with freight,100.0,0.2308,,,
+freight,main,"own share 50%, cost weight 0.3-0.4",with freight,99.93,0.1123,,,
+freight,main,"own share 50%, cost weight 0.4-0.5",with freight,95.51,0.0582,,,
+freight,main,"own share 50%, cost weight 0.5-0.6",with freight,61.97,0.0181,,,
+freight,main,"own share 50%, cost weight 0.6-0.7",with freight,19.66,0.003,,,
+freight,main,"own share 50%, cost weight 0.7-0.8",with freight,4.75,0.0006,,,
+freight,main,"own share 50%, cost weight 0.8-1.0",with freight,0.51,0.0,,,
+freight,main,"own share 50%, cost weight 0.0-1.0",with freight,81.83,0.14,,,
+freight,main,"own share 100%, cost weight 0.0-0.3",with freight,100.0,0.4944,,,
+freight,main,"own share 100%, cost weight 0.3-0.4",with freight,100.0,0.3098,,,
+freight,main,"own share 100%, cost weight 0.4-0.5",with freight,100.0,0.2224,,,
+freight,main,"own share 100%, cost weight 0.5-0.6",with freight,100.0,0.1364,,,
+freight,main,"own share 100%, cost weight 0.6-0.7",with freight,91.27,0.0558,,,
+freight,main,"own share 100%, cost weight 0.7-0.8",with freight,33.57,0.0087,,,
+freight,main,"own share 100%, cost weight 0.8-1.0",with freight,3.08,0.0004,,,
+freight,main,"own share 100%, cost weight 0.0-1.0",with freight,92.33,0.3327,,,
+freight,pay_linked,"own share 20%, cost weight 0.0-0.3",with freight,79.56,0.0386,,,
+freight,pay_linked,"own share 20%, cost weight 0.3-0.4",with freight,32.11,0.0063,,,
+freight,pay_linked,"own share 20%, cost weight 0.4-0.5",with freight,16.49,0.0025,,,
+freight,pay_linked,"own share 20%, cost weight 0.5-0.6",with freight,8.69,0.0012,,,
+freight,pay_linked,"own share 20%, cost weight 0.6-0.7",with freight,4.33,0.0005,,,
+freight,pay_linked,"own share 20%, cost weight 0.7-0.8",with freight,1.92,0.0002,,,
+freight,pay_linked,"own share 20%, cost weight 0.8-1.0",with freight,0.77,0.0,,,
+freight,pay_linked,"own share 20%, cost weight 0.0-1.0",with freight,47.52,0.0207,,,
+freight,pay_linked,"own share 50%, cost weight 0.0-0.3",with freight,96.91,0.1202,,,
+freight,pay_linked,"own share 50%, cost weight 0.3-0.4",with freight,75.59,0.0399,,,
+freight,pay_linked,"own share 50%, cost weight 0.4-0.5",with freight,51.26,0.0171,,,
+freight,pay_linked,"own share 50%, cost weight 0.5-0.6",with freight,27.23,0.0059,,,
+freight,pay_linked,"own share 50%, cost weight 0.6-0.7",with freight,11.43,0.002,,,
+freight,pay_linked,"own share 50%, cost weight 0.7-0.8",with freight,4.95,0.0006,,,
+freight,pay_linked,"own share 50%, cost weight 0.8-1.0",with freight,1.28,0.0001,,,
+freight,pay_linked,"own share 50%, cost weight 0.0-1.0",with freight,68.38,0.0687,,,
+freight,pay_linked,"own share 100%, cost weight 0.0-0.3",with freight,99.76,0.2732,,,
+freight,pay_linked,"own share 100%, cost weight 0.3-0.4",with freight,95.18,0.1375,,,
+freight,pay_linked,"own share 100%, cost weight 0.4-0.5",with freight,85.98,0.0849,,,
+freight,pay_linked,"own share 100%, cost weight 0.5-0.6",with freight,68.65,0.0439,,,
+freight,pay_linked,"own share 100%, cost weight 0.6-0.7",with freight,38.82,0.0142,,,
+freight,pay_linked,"own share 100%, cost weight 0.7-0.8",with freight,15.07,0.0031,,,
+freight,pay_linked,"own share 100%, cost weight 0.8-1.0",with freight,3.21,0.0004,,,
+freight,pay_linked,"own share 100%, cost weight 0.0-1.0",with freight,82.57,0.171,,,
+freight,main,"own share 20%, cost weight 0.0-0.3",without freight,99.14,0.0718,,,
+freight,main,"own share 20%, cost weight 0.3-0.4",without freight,34.5,0.0032,,,
+freight,main,"own share 20%, cost weight 0.4-0.5",without freight,2.07,0.0001,,,
+freight,main,"own share 20%, cost weight 0.5-0.6",without freight,0.11,0.0,,,
+freight,main,"own share 20%, cost weight 0.6-0.7",without freight,0.0,0.0,,,
+freight,main,"own share 20%, cost weight 0.7-0.8",without freight,0.0,0.0,,,
+freight,main,"own share 20%, cost weight 0.8-1.0",without freight,0.0,0.0,,,
+freight,main,"own share 20%, cost weight 0.0-1.0",without freight,54.92,0.0367,,,
+freight,main,"own share 50%, cost weight 0.0-0.3",without freight,100.0,0.2391,,,
+freight,main,"own share 50%, cost weight 0.3-0.4",without freight,100.0,0.1121,,,
+freight,main,"own share 50%, cost weight 0.4-0.5",without freight,98.29,0.0531,,,
+freight,main,"own share 50%, cost weight 0.5-0.6",without freight,51.67,0.0101,,,
+freight,main,"own share 50%, cost weight 0.6-0.7",without freight,3.69,0.0003,,,
+freight,main,"own share 50%, cost weight 0.7-0.8",without freight,0.1,0.0,,,
+freight,main,"own share 50%, cost weight 0.8-1.0",without freight,0.0,0.0,,,
+freight,main,"own share 50%, cost weight 0.0-1.0",without freight,79.85,0.1426,,,
+freight,main,"own share 100%, cost weight 0.0-0.3",without freight,100.0,0.5194,,,
+freight,main,"own share 100%, cost weight 0.3-0.4",without freight,100.0,0.3233,,,
+freight,main,"own share 100%, cost weight 0.4-0.5",without freight,100.0,0.2306,,,
+freight,main,"own share 100%, cost weight 0.5-0.6",without freight,100.0,0.1399,,,
+freight,main,"own share 100%, cost weight 0.6-0.7",without freight,92.19,0.0511,,,
+freight,main,"own share 100%, cost weight 0.7-0.8",without freight,21.74,0.0041,,,
+freight,main,"own share 100%, cost weight 0.8-1.0",without freight,0.13,0.0,,,
+freight,main,"own share 100%, cost weight 0.0-1.0",without freight,91.69,0.3478,,,
+freight,pay_linked,"own share 20%, cost weight 0.0-0.3",without freight,78.35,0.0324,,,
+freight,pay_linked,"own share 20%, cost weight 0.3-0.4",without freight,13.77,0.0011,,,
+freight,pay_linked,"own share 20%, cost weight 0.4-0.5",without freight,3.68,0.0002,,,
+freight,pay_linked,"own share 20%, cost weight 0.5-0.6",without freight,1.11,0.0001,,,
+freight,pay_linked,"own share 20%, cost weight 0.6-0.7",without freight,0.57,0.0,,,
+freight,pay_linked,"own share 20%, cost weight 0.7-0.8",without freight,0.1,0.0,,,
+freight,pay_linked,"own share 20%, cost weight 0.8-1.0",without freight,0.0,0.0,,,
+freight,pay_linked,"own share 20%, cost weight 0.0-1.0",without freight,41.94,0.0165,,,
+freight,pay_linked,"own share 50%, cost weight 0.0-0.3",without freight,97.16,0.1228,,,
+freight,pay_linked,"own share 50%, cost weight 0.3-0.4",without freight,73.93,0.038,,,
+freight,pay_linked,"own share 50%, cost weight 0.4-0.5",without freight,46.77,0.0135,,,
+freight,pay_linked,"own share 50%, cost weight 0.5-0.6",without freight,18.37,0.0027,,,
+freight,pay_linked,"own share 50%, cost weight 0.6-0.7",without freight,4.83,0.0004,,,
+freight,pay_linked,"own share 50%, cost weight 0.7-0.8",without freight,1.52,0.0001,,,
+freight,pay_linked,"own share 50%, cost weight 0.8-1.0",without freight,0.26,0.0,,,
+freight,pay_linked,"own share 50%, cost weight 0.0-1.0",without freight,66.31,0.0689,,,
+freight,pay_linked,"own share 100%, cost weight 0.0-0.3",without freight,99.81,0.2869,,,
+freight,pay_linked,"own share 100%, cost weight 0.3-0.4",without freight,95.69,0.1442,,,
+freight,pay_linked,"own share 100%, cost weight 0.4-0.5",without freight,86.75,0.0887,,,
+freight,pay_linked,"own share 100%, cost weight 0.5-0.6",without freight,67.32,0.043,,,
+freight,pay_linked,"own share 100%, cost weight 0.6-0.7",without freight,36.76,0.0119,,,
+freight,pay_linked,"own share 100%, cost weight 0.7-0.8",without freight,11.22,0.0016,,,
+freight,pay_linked,"own share 100%, cost weight 0.8-1.0",without freight,1.16,0.0001,,,
+freight,pay_linked,"own share 100%, cost weight 0.0-1.0",without freight,82.22,0.1789,,,
+no_social,main,"emissions exact, no social data",social score from spending,81.41,0.1833,,,
+no_social,main,"emissions exact, no social data",neutral social score,81.16,0.1318,,,
+no_social,random,"emissions exact, no social data",social score from spending,40.58,0.0541,,,
+no_social,random,"emissions exact, no social data",neutral social score,39.32,0.0509,,,
+no_social,correlation -0.9,"emissions exact, no social data",social score from spending,26.56,0.0239,,,
+no_social,correlation -0.9,"emissions exact, no social data",neutral social score,31.95,0.0365,,,
+no_social,correlation -0.5,"emissions exact, no social data",social score from spending,33.22,0.0366,,,
+no_social,correlation -0.5,"emissions exact, no social data",neutral social score,35.31,0.0424,,,
+no_social,correlation +0.5,"emissions exact, no social data",social score from spending,50.16,0.0766,,,
+no_social,correlation +0.5,"emissions exact, no social data",neutral social score,45.31,0.0616,,,
