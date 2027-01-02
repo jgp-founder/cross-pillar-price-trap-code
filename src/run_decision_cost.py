@@ -4,6 +4,10 @@
               bidder when no lead is clear, and always choosing the cheapest: errors and regret over all cases
   two_shares  one own-operations share used for both scores, or each score's own share (pairs from EXIOBASE, exact data)
   freight     spending alone (Tier 1) by cost weight and own share, in the full simulation with and without freight
+  weight      the three choices of "decide" by cost weight, also with improvements halved, and how often the first-ranked bidder is the cheapest
+  shared      the three choices when one unknown error is shared by all of a bidder's lines in a score
+  supplier_upstream  cradle-to-gate data in which the supplier's upstream impacts carry a share of its price premium (own operations exact,
+              true upstream impacts equal)
   no_social   no bidder has social data and emissions are exact: a neutral social score or one from spending, by how price relates to performance
 Draws, scores and functions are those of run_scale_up_limits.py. Writes data/sim_decision_cost.csv.
 """
@@ -36,22 +40,24 @@ def main() -> None:
     half = {f"{k}, improvements halved": (p[0] / 2, p[1] / 2, p[2]) for k, p in sets.items()}
     linked = {f"correlation {rho:+.1f}": correlated_profiles(new(221), rho) for rho in (-0.9, -0.5, 0.5)}
 
-    def decide(name, prof, setting, documented=10, line_sd=0.10, theta=1.0, sd=0.0, bands=False):
+    def decide(name, prof, setting, documented=10, line_sd=0.10, theta=1.0, sd=0.0, bands=False, test="decide", shared=0.0):
         who = {}
-        precision(w, prof, documented, 40, line_sd, new(214), theta=theta, upstream_sd=sd, rng_more=new(219), who=who)
+        precision(w, prof, documented, 40, line_sd, new(214), theta=theta, upstream_sd=sd, rng_more=new(219), shared=shared, rng_shared=new(223), who=who)
         p = who["picks"]
         first, cheap, truth, clear = p["first"], p["cheapest"], p["truth"], p[RULE if sd else "2 standard errors"]
         best, dear = truth.argmin(1), first != cheap
         every = np.ones(N, bool)
-        for lo, hi in ((0.0, 1.0), *(((0.0, 0.3), (0.3, 0.5), (0.5, 0.7), (0.7, 1.0)) if bands else ())):
-            m = (w[:, 1] >= lo) & (w[:, 1] <= hi) if bands else every
+        for lo, hi in BANDS if test == "weight" else ((0.0, 1.0), *(((0.0, 0.3), (0.3, 0.5), (0.5, 0.7), (0.7, 1.0)) if bands else ())):
+            m = (w[:, 1] >= lo) & (w[:, 1] <= hi) if bands or test == "weight" else every
             label = setting + (f", cost weight {lo:.1f}-{hi:.1f}" if (lo, hi) != (0.0, 1.0) else "")
             for method, pick in (("always rank", first), ("2 standard errors, else the cheapest", np.where(clear, first, cheap)), ("always the cheapest", cheap)):
                 more = {"awards_made_pct": 100 * clear[m].mean()} if method.startswith("2") else {}
                 if method == "always rank":
                     d = dear & m
                     more = {"dearer_pick_not_best_pct": 100 * (first != best)[d].mean(), "dearer_pick_worse_than_cheapest_pct": 100 * (truth[row, first] > truth[row, cheap])[d].mean()}
-                add("decide", name, label, method, 100 * (pick != best)[m].mean(), (truth[row, pick] - truth.min(1))[m].mean(), **more)
+                if test != "decide" and method == "always rank":
+                    more = {"first_is_cheapest_pct": 100 * (first == cheap)[m].mean()}
+                add(test, name, label, method, 100 * (pick != best)[m].mean(), (truth[row, pick] - truth.min(1))[m].mean(), **more)
 
     for name, prof in sets.items():
         for m in (3, 5, 10, 20):
@@ -100,6 +106,20 @@ def main() -> None:
         true = score(w, 1 - a, 1 - b, pi)
         for method, social in (("social score from spending", 1 + pi), ("neutral social score", np.ones((N, 5)))):
             add("no_social", name, "emissions exact, no social data", method, *judge(w, score(w, 1 - a, social, pi), true))
+
+    for name, prof in {**sets, **half}.items():
+        decide(name, prof, "10 of 40 lines", test="weight")
+        decide(name, prof, "10 of 40 lines, own share 20%, upstream SD 5%", theta=0.2, sd=0.05, test="weight")
+    for name, prof in {**sets, **linked}.items():
+        for size in (0.05, 0.10, 0.15, 0.20, 0.30):
+            decide(name, prof, f"10 of 40 lines, shared error {size:.0%}", test="shared", shared=size)
+    for name, (a, b, pi) in {**sets, **linked}.items():
+        for theta in (0.2, 0.5):
+            true = score(w, 1 - theta * a, 1 - theta * b, pi)
+            for k in (0.0, 0.25, 0.5, 1.0):
+                up = (1 - theta) * k * pi
+                add("supplier_upstream", name, f"own share {theta:.0%}, upstream impacts carry {k:.0%} of the premium", "rank on cradle-to-gate data",
+                    *judge(w, score(w, 1 - theta * a + up, 1 - theta * b + up, pi), true))
 
     df = pd.DataFrame(rows)
     df.to_csv(sim.DATA_DIR / "sim_decision_cost.csv", index=False)
